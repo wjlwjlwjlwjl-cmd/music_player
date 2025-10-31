@@ -32,8 +32,7 @@
    <item>
     <widget class="QWidget" name="background" native="true">
      <property name="styleSheet">
-      <string notr="true">background-color:rgb(166, 254, 255);
-margin: 0</string>
+      <string notr="true"/>
      </property>
      <layout class="QVBoxLayout" name="verticalLayout_2">
       <property name="spacing">
@@ -66,8 +65,7 @@ margin: 0</string>
          </size>
         </property>
         <property name="styleSheet">
-         <string notr="true">background-color:rgb(111, 182, 255);
-margin:0</string>
+         <string notr="true"/>
         </property>
         <layout class="QHBoxLayout" name="horizontalLayout_2">
          <property name="spacing">
@@ -86,7 +84,7 @@ margin:0</string>
           <number>0</number>
          </property>
          <item>
-          <widget class="QWidget" name="widget" native="true">
+          <widget class="QWidget" name="headLeft" native="true">
            <property name="minimumSize">
             <size>
              <width>200</width>
@@ -100,17 +98,35 @@ margin:0</string>
             </size>
            </property>
            <property name="styleSheet">
-            <string notr="true">background-color:purple</string>
+            <string notr="true">background-color: #F0F0F0;</string>
            </property>
            <layout class="QHBoxLayout" name="horizontalLayout_3">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
             <item>
-             <widget class="QLabel" name="label">
+             <widget class="QLabel" name="logo">
               <property name="styleSheet">
-               <string notr="true">color:black;
-font-size: 30px</string>
+               <string notr="true">border-radius:0px;
+background-image: url(:/images/Logo.png);
+background-repeat: no-repeat;
+border:none;
+background-position:center center</string>
               </property>
               <property name="text">
-               <string>图标</string>
+               <string/>
               </property>
               <property name="scaledContents">
                <bool>true</bool>
@@ -121,16 +137,16 @@ font-size: 30px</string>
           </widget>
          </item>
          <item>
-          <widget class="QWidget" name="widget_2" native="true">
+          <widget class="QWidget" name="headRight" native="true">
            <property name="styleSheet">
-            <string notr="true">background-color:orange</string>
+            <string notr="true">background-color: #F5F5F5</string>
            </property>
            <layout class="QHBoxLayout" name="horizontalLayout_4">
             <property name="spacing">
              <number>0</number>
             </property>
             <property name="leftMargin">
-             <number>0</number>
+             <number>8</number>
             </property>
             <property name="topMargin">
              <number>0</number>
@@ -156,16 +172,20 @@ font-size: 30px</string>
                </size>
               </property>
               <property name="styleSheet">
-               <string notr="true">color:black;
-background-color:grey</string>
+               <string notr="true">background-color: #e3e3e3;
+border-radius:17px;
+padding-left:17px;
+color: black;
+font-size:20;
+placeholder: &quot;搜索框&quot;;</string>
               </property>
               <property name="text">
-               <string>搜索框</string>
+               <string/>
               </property>
              </widget>
             </item>
             <item>
-             <widget class="QWidget" name="widget_3" native="true">
+             <widget class="QWidget" name="settingBox" native="true">
               <property name="minimumSize">
                <size>
                 <width>500</width>
@@ -177,6 +197,20 @@ background-color:grey</string>
                 <width>500</width>
                 <height>16777215</height>
                </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QPushButton
+{
+	border: none;
+	border-radius:0px;
+	background-repeat:no-repeat;
+	background-position:center center;
+}
+
+QPushButton:hover
+{
+background-color: rgba(230, 0, 0, 0.5);
+}</string>
               </property>
               <layout class="QHBoxLayout" name="horizontalLayout">
                <item>
@@ -201,11 +235,10 @@ background-color:grey</string>
                   </size>
                  </property>
                  <property name="styleSheet">
-                  <string notr="true">background-color:black;
-color:black</string>
+                  <string notr="true">background-image:url(:/images/skin.png)</string>
                  </property>
                  <property name="text">
-                  <string>PushButton</string>
+                  <string/>
                  </property>
                 </widget>
                </item>
@@ -217,8 +250,11 @@ color:black</string>
                    <height>30</height>
                   </size>
                  </property>
+                 <property name="styleSheet">
+                  <string notr="true">background-image: url(:/images/min.png)</string>
+                 </property>
                  <property name="text">
-                  <string>PushButton</string>
+                  <string/>
                  </property>
                 </widget>
                </item>
@@ -230,8 +266,11 @@ color:black</string>
                    <height>30</height>
                   </size>
                  </property>
+                 <property name="styleSheet">
+                  <string notr="true">background-image:url(:/images/max.png)</string>
+                 </property>
                  <property name="text">
-                  <string>PushButton</string>
+                  <string/>
                  </property>
                 </widget>
                </item>
@@ -243,8 +282,11 @@ color:black</string>
                    <height>30</height>
                   </size>
                  </property>
+                 <property name="styleSheet">
+                  <string notr="true">background-image:url(:/images/quit.png)</string>
+                 </property>
                  <property name="text">
-                  <string>PushButton</string>
+                  <string/>
                  </property>
                 </widget>
                </item>
@@ -260,7 +302,7 @@ color:black</string>
       <item>
        <widget class="QWidget" name="body" native="true">
         <property name="styleSheet">
-         <string notr="true">background-color:rgb(189, 255, 234)</string>
+         <string notr="true"/>
         </property>
         <layout class="QHBoxLayout" name="horizontalLayout_5">
          <property name="spacing">
@@ -293,7 +335,9 @@ color:black</string>
             </size>
            </property>
            <property name="styleSheet">
-            <string notr="true">background-color:#f0f0f0</string>
+            <string notr="true">#bodyLeft{
+background-color: #f0f0f0
+}</string>
            </property>
            <layout class="QVBoxLayout" name="verticalLayout_3">
             <property name="spacing">
@@ -326,7 +370,7 @@ color:black</string>
                </size>
               </property>
               <property name="styleSheet">
-               <string notr="true">background-color:pink</string>
+               <string notr="true"/>
               </property>
               <layout class="QVBoxLayout" name="verticalLayout_4">
                <property name="spacing">
@@ -347,7 +391,7 @@ color:black</string>
                <item>
                 <widget class="QWidget" name="onlineMusic" native="true">
                  <property name="styleSheet">
-                  <string notr="true">background-color:yellow</string>
+                  <string notr="true"/>
                  </property>
                  <layout class="QVBoxLayout" name="verticalLayout_5">
                   <item>
@@ -368,9 +412,12 @@ font-size:30px</string>
                    </widget>
                   </item>
                   <item>
-                   <widget class="QWidget" name="recm" native="true">
-                    <property name="styleSheet">
-                     <string notr="true">background-color:blue;</string>
+                   <widget class="BtForm" name="recm" native="true">
+                    <property name="maximumSize">
+                     <size>
+                      <width>16777215</width>
+                      <height>40</height>
+                     </size>
                     </property>
                    </widget>
                   </item>
@@ -380,11 +427,17 @@ font-size:30px</string>
                <item>
                 <widget class="QWidget" name="myMusic" native="true">
                  <property name="styleSheet">
-                  <string notr="true">background-color:green</string>
+                  <string notr="true"/>
                  </property>
                  <layout class="QVBoxLayout" name="verticalLayout_6">
                   <item>
                    <widget class="QLabel" name="label_3">
+                    <property name="maximumSize">
+                     <size>
+                      <width>16777215</width>
+                      <height>60</height>
+                     </size>
+                    </property>
                     <property name="styleSheet">
                      <string notr="true">color:black;
 font-size:30px</string>
@@ -395,23 +448,32 @@ font-size:30px</string>
                    </widget>
                   </item>
                   <item>
-                   <widget class="QWidget" name="like" native="true">
-                    <property name="styleSheet">
-                     <string notr="true">background-color:red</string>
+                   <widget class="BtForm" name="recm_4" native="true">
+                    <property name="maximumSize">
+                     <size>
+                      <width>16777215</width>
+                      <height>40</height>
+                     </size>
                     </property>
                    </widget>
                   </item>
                   <item>
-                   <widget class="QWidget" name="local" native="true">
-                    <property name="styleSheet">
-                     <string notr="true">background-color:lavender;</string>
+                   <widget class="BtForm" name="recm_3" native="true">
+                    <property name="maximumSize">
+                     <size>
+                      <width>16777215</width>
+                      <height>40</height>
+                     </size>
                     </property>
                    </widget>
                   </item>
                   <item>
-                   <widget class="QWidget" name="recent" native="true">
-                    <property name="styleSheet">
-                     <string notr="true">background-color:rgb(176, 43, 255)</string>
+                   <widget class="BtForm" name="recm_2" native="true">
+                    <property name="maximumSize">
+                     <size>
+                      <width>16777215</width>
+                      <height>40</height>
+                     </size>
                     </property>
                    </widget>
                   </item>
@@ -440,7 +502,10 @@ font-size:30px</string>
          <item>
           <widget class="QWidget" name="bodyRight" native="true">
            <property name="styleSheet">
-            <string notr="true">background-color:#e5e5e5</string>
+            <string notr="true">#bodyRight
+{
+background-color:#f5f5f5;
+}</string>
            </property>
            <layout class="QVBoxLayout" name="verticalLayout_7">
             <property name="spacing">
@@ -485,17 +550,18 @@ font-size:30px</string>
                <widget class="QLabel" name="label_5">
                 <property name="geometry">
                  <rect>
-                  <x>360</x>
-                  <y>270</y>
-                  <width>58</width>
-                  <height>16</height>
+                  <x>240</x>
+                  <y>230</y>
+                  <width>201</width>
+                  <height>101</height>
                  </rect>
                 </property>
                 <property name="styleSheet">
-                 <string notr="true">background-color:black</string>
+                 <string notr="true">font-size:30px;
+color:black</string>
                 </property>
                 <property name="text">
-                 <string>likePage</string>
+                 <string>推荐页</string>
                 </property>
                </widget>
               </widget>
@@ -552,8 +618,20 @@ font-size:30px</string>
                </size>
               </property>
               <property name="styleSheet">
-               <string notr="true">background-color:pink</string>
+               <string notr="true">color:green;</string>
               </property>
+              <layout class="QVBoxLayout" name="verticalLayout_8">
+               <item>
+                <widget class="QProgressBar" name="progressBar_2">
+                 <property name="styleSheet">
+                  <string notr="true">color: rgb(113, 255, 29)</string>
+                 </property>
+                 <property name="value">
+                  <number>24</number>
+                 </property>
+                </widget>
+               </item>
+              </layout>
              </widget>
             </item>
             <item>
@@ -571,8 +649,7 @@ font-size:30px</string>
                </size>
               </property>
               <property name="styleSheet">
-               <string notr="true">background-color:gray
-</string>
+               <string notr="true"/>
               </property>
               <layout class="QHBoxLayout" name="horizontalLayout_6">
                <property name="spacing">
@@ -593,7 +670,7 @@ font-size:30px</string>
                <item>
                 <widget class="QWidget" name="play_1" native="true">
                  <property name="styleSheet">
-                  <string notr="true">background-color:rgb(96, 255, 56)</string>
+                  <string notr="true"/>
                  </property>
                  <layout class="QGridLayout" name="gridLayout">
                   <item row="0" column="0" rowspan="2">
@@ -632,7 +709,15 @@ font-size:30px</string>
                <item>
                 <widget class="QWidget" name="play_2" native="true">
                  <property name="styleSheet">
-                  <string notr="true">background-color:rgb(255, 210, 6)</string>
+                  <string notr="true">QPushButton
+{
+	border:none;
+	background-repeat: no-repeat;
+}
+QPushButton:hover
+{
+	background-color: rgba(220,220,220,0.5);
+}</string>
                  </property>
                  <widget class="QWidget" name="play_4" native="true">
                   <property name="geometry">
@@ -644,7 +729,7 @@ font-size:30px</string>
                    </rect>
                   </property>
                   <property name="styleSheet">
-                   <string notr="true">background-color:rgb(255, 210, 6)</string>
+                   <string notr="true"/>
                   </property>
                   <layout class="QHBoxLayout" name="horizontalLayout_7">
                    <item>
@@ -662,10 +747,11 @@ font-size:30px</string>
                       </size>
                      </property>
                      <property name="styleSheet">
-                      <string notr="true">background-color:gray</string>
+                      <string notr="true">background-image: url(:/images/shuffle_2.png);
+background-position: center center</string>
                      </property>
                      <property name="text">
-                      <string>M</string>
+                      <string/>
                      </property>
                     </widget>
                    </item>
@@ -684,10 +770,11 @@ font-size:30px</string>
                       </size>
                      </property>
                      <property name="styleSheet">
-                      <string notr="true">background-color:gray</string>
+                      <string notr="true">background-image: url(:/images/up.png);
+background-position: center center;</string>
                      </property>
                      <property name="text">
-                      <string>&lt;</string>
+                      <string/>
                      </property>
                     </widget>
                    </item>
@@ -706,10 +793,11 @@ font-size:30px</string>
                       </size>
                      </property>
                      <property name="styleSheet">
-                      <string notr="true">background-color:gray</string>
+                      <string notr="true">background-image: url(:/images/play3.png);
+background-position: center center;</string>
                      </property>
                      <property name="text">
-                      <string>||</string>
+                      <string/>
                      </property>
                     </widget>
                    </item>
@@ -728,10 +816,34 @@ font-size:30px</string>
                       </size>
                      </property>
                      <property name="styleSheet">
-                      <string notr="true">background-color:gray</string>
+                      <string notr="true">background-image: url(:/images/down.png);
+background-position: center center</string>
                      </property>
                      <property name="text">
                       <string>&gt;</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPushButton" name="Volumn">
+                     <property name="minimumSize">
+                      <size>
+                       <width>30</width>
+                       <height>30</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>30</width>
+                       <height>30</height>
+                      </size>
+                     </property>
+                     <property name="styleSheet">
+                      <string notr="true">background-image: url(:/images/volumn.png);
+background-position:center center</string>
+                     </property>
+                     <property name="text">
+                      <string/>
                      </property>
                     </widget>
                    </item>
@@ -750,32 +862,11 @@ font-size:30px</string>
                       </size>
                      </property>
                      <property name="styleSheet">
-                      <string notr="true">background-color:gray</string>
+                      <string notr="true">background-image: url(:/images/add.png);
+background-position: center center</string>
                      </property>
                      <property name="text">
-                      <string>L</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QPushButton" name="volume">
-                     <property name="minimumSize">
-                      <size>
-                       <width>30</width>
-                       <height>30</height>
-                      </size>
-                     </property>
-                     <property name="maximumSize">
-                      <size>
-                       <width>30</width>
-                       <height>30</height>
-                      </size>
-                     </property>
-                     <property name="styleSheet">
-                      <string notr="true">background-color:gray</string>
-                     </property>
-                     <property name="text">
-                      <string>V</string>
+                      <string/>
                      </property>
                     </widget>
                    </item>
@@ -786,7 +877,10 @@ font-size:30px</string>
                <item>
                 <widget class="QWidget" name="play_3" native="true">
                  <property name="styleSheet">
-                  <string notr="true">background-color:rgb(255, 31, 130)</string>
+                  <string notr="true">#lrcWord:hover
+{
+	background-color: rgba(220, 220, 220, 0.5);
+}</string>
                  </property>
                  <layout class="QHBoxLayout" name="horizontalLayout_8">
                   <item>
@@ -817,7 +911,7 @@ font-size:30px</string>
                      </size>
                     </property>
                     <property name="styleSheet">
-                     <string notr="true">color:black</string>
+                     <string notr="true">color:black;</string>
                     </property>
                     <property name="text">
                      <string>01:15</string>
@@ -876,6 +970,13 @@ font-size:30px</string>
                       <height>30</height>
                      </size>
                     </property>
+                    <property name="styleSheet">
+                     <string notr="true">border: none;
+background-image: url(:/images/changpianji1.png);
+background-repeat: no-repeat;
+background-position: center center;
+color:black</string>
+                    </property>
                     <property name="text">
                      <string>词</string>
                     </property>
@@ -898,6 +999,14 @@ font-size:30px</string>
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>BtForm</class>
+   <extends>QWidget</extends>
+   <header location="global">btform.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>
