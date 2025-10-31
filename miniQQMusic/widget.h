@@ -19,10 +19,15 @@ public:
 
     void initUi(); //处理widget页面
 
+    void connectTheSlots(); //处理槽函数链接
+
 protected:
     void mouseMoveEvent(QMouseEvent* event); //处理鼠标左键调整窗口位置
 
     void mousePressEvent(QMouseEvent* event);
+
+private slots:
+    void setStackWidgetIndex(int id);
 
 private:
     Ui::Widget *ui;

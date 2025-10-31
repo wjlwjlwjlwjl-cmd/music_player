@@ -404,7 +404,7 @@ background-color: #f0f0f0
                     </property>
                     <property name="styleSheet">
                      <string notr="true">color:black;
-font-size:30px</string>
+font-size:15px</string>
                     </property>
                     <property name="text">
                      <string>在线音乐</string>
@@ -440,7 +440,7 @@ font-size:30px</string>
                     </property>
                     <property name="styleSheet">
                      <string notr="true">color:black;
-font-size:30px</string>
+font-size:15px</string>
                     </property>
                     <property name="text">
                      <string>我的音乐</string>
@@ -448,7 +448,7 @@ font-size:30px</string>
                    </widget>
                   </item>
                   <item>
-                   <widget class="BtForm" name="recm_4" native="true">
+                   <widget class="BtForm" name="like" native="true">
                     <property name="maximumSize">
                      <size>
                       <width>16777215</width>
@@ -458,7 +458,7 @@ font-size:30px</string>
                    </widget>
                   </item>
                   <item>
-                   <widget class="BtForm" name="recm_3" native="true">
+                   <widget class="BtForm" name="local" native="true">
                     <property name="maximumSize">
                      <size>
                       <width>16777215</width>
@@ -468,7 +468,7 @@ font-size:30px</string>
                    </widget>
                   </item>
                   <item>
-                   <widget class="BtForm" name="recm_2" native="true">
+                   <widget class="BtForm" name="recent" native="true">
                     <property name="maximumSize">
                      <size>
                       <width>16777215</width>
@@ -526,78 +526,81 @@ background-color:#f5f5f5;
             <item>
              <widget class="QStackedWidget" name="stackedWidget">
               <property name="currentIndex">
-               <number>1</number>
+               <number>0</number>
               </property>
-              <widget class="QWidget" name="recPage">
-               <widget class="QLabel" name="label_4">
+              <widget class="QWidget" name="recmPage">
+               <widget class="QLabel" name="label">
                 <property name="geometry">
                  <rect>
-                  <x>340</x>
-                  <y>250</y>
-                  <width>58</width>
-                  <height>16</height>
+                  <x>190</x>
+                  <y>270</y>
+                  <width>391</width>
+                  <height>91</height>
                  </rect>
                 </property>
                 <property name="styleSheet">
-                 <string notr="true">color:black</string>
+                 <string notr="true">color:black;
+font-size:30px;</string>
                 </property>
                 <property name="text">
-                 <string>recPage</string>
+                 <string>这是一个尚未实现的推荐页面</string>
                 </property>
                </widget>
               </widget>
               <widget class="QWidget" name="likePage">
-               <widget class="QLabel" name="label_5">
+               <widget class="QLabel" name="label_4">
                 <property name="geometry">
                  <rect>
                   <x>240</x>
-                  <y>230</y>
-                  <width>201</width>
-                  <height>101</height>
+                  <y>240</y>
+                  <width>511</width>
+                  <height>81</height>
                  </rect>
                 </property>
                 <property name="styleSheet">
-                 <string notr="true">font-size:30px;
-color:black</string>
+                 <string notr="true">color:black;
+font-size:30px;</string>
                 </property>
                 <property name="text">
-                 <string>推荐页</string>
+                 <string>这是一个尚未实现的我的喜欢页面</string>
                 </property>
                </widget>
               </widget>
               <widget class="QWidget" name="localPage">
-               <widget class="QLabel" name="label_6">
+               <widget class="QLabel" name="label_5">
                 <property name="geometry">
                  <rect>
-                  <x>270</x>
-                  <y>250</y>
-                  <width>58</width>
-                  <height>16</height>
+                  <x>240</x>
+                  <y>220</y>
+                  <width>431</width>
+                  <height>71</height>
                  </rect>
                 </property>
                 <property name="styleSheet">
-                 <string notr="true">color:black</string>
+                 <string notr="true">color:black;
+font-size:30px;</string>
                 </property>
                 <property name="text">
-                 <string>localPage</string>
+                 <string>这是一个尚未实现的本地音乐页面</string>
                 </property>
                </widget>
               </widget>
               <widget class="QWidget" name="recentPage">
-               <widget class="QLabel" name="label_7">
+               <widget class="QLabel" name="label_6">
                 <property name="geometry">
                  <rect>
-                  <x>380</x>
-                  <y>150</y>
-                  <width>58</width>
-                  <height>16</height>
+                  <x>240</x>
+                  <y>240</y>
+                  <width>461</width>
+                  <height>111</height>
                  </rect>
                 </property>
                 <property name="styleSheet">
-                 <string notr="true">color:black</string>
+                 <string notr="true">color:black;
+font-size:30px;</string>
                 </property>
                 <property name="text">
-                 <string>recentPage</string>
+                 <string>这是一个尚未实现的最近播放页面</string>
                 </property>
                </widget>
               </widget>

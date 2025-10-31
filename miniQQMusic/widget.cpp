@@ -12,11 +12,21 @@ Widget::Widget(QWidget *parent)
     ui->setupUi(this);
 
     initUi(); //construct the widget's surface;
+
+    connectTheSlots();
 }
 
 Widget::~Widget()
 {
     delete ui;
+}
+
+void Widget::connectTheSlots()
+{
+    connect(ui->recm, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
+    connect(ui->like, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
+    connect(ui->local, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
+    connect(ui->recent, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
 }
 
 void Widget::initUi()
@@ -39,7 +49,11 @@ void Widget::initUi()
     //设置输入框提示
     ui->lineEdit->setPlaceholderText("输入你想找的音乐吧...");
 
-    //设置b
+    //设置bodyLeft中的按钮信息
+    ui->recm->setIconAndText(":/images/rec.png", "推荐", 0);
+    ui->like->setIconAndText(":/images/like.png", "我喜欢", 1);
+    ui->local->setIconAndText(":/images/local.png", "本地下载", 2);
+    ui->recent->setIconAndText(":/images/recent.png", "最近播放", 3);
 }
 
 //实现左键拖拽改变窗口位置的效果
@@ -52,6 +66,11 @@ void Widget::mousePressEvent(QMouseEvent* event)
         return;
     }
     QWidget::mousePressEvent(event); //不需要重写的部分交给父类处理
+}
+
+void Widget::setStackWidgetIndex(int id)
+{
+    ui->stackedWidget->setCurrentIndex(id);
 }
 
 void Widget::mouseMoveEvent(QMouseEvent* event)
