@@ -525,26 +525,124 @@ background-color:#f5f5f5;
             </property>
             <item>
              <widget class="QStackedWidget" name="stackedWidget">
+              <property name="styleSheet">
+               <string notr="true">background: #f1f1f1</string>
+              </property>
               <property name="currentIndex">
                <number>0</number>
               </property>
               <widget class="QWidget" name="recmPage">
-               <widget class="QLabel" name="label">
+               <widget class="QScrollArea" name="scrollArea">
                 <property name="geometry">
                  <rect>
-                  <x>190</x>
-                  <y>270</y>
-                  <width>391</width>
-                  <height>91</height>
+                  <x>0</x>
+                  <y>0</y>
+                  <width>830</width>
+                  <height>530</height>
                  </rect>
                 </property>
                 <property name="styleSheet">
-                 <string notr="true">color:black;
-font-size:30px;</string>
+                 <string notr="true">QLabel
+{
+	color:black
+}</string>
                 </property>
-                <property name="text">
-                 <string>这是一个尚未实现的推荐页面</string>
+                <property name="widgetResizable">
+                 <bool>true</bool>
                 </property>
+                <widget class="QWidget" name="recMusicBox">
+                 <property name="geometry">
+                  <rect>
+                   <x>0</x>
+                   <y>0</y>
+                   <width>828</width>
+                   <height>528</height>
+                  </rect>
+                 </property>
+                 <layout class="QVBoxLayout" name="verticalLayout_9">
+                  <item>
+                   <widget class="QLabel" name="recmText">
+                    <property name="minimumSize">
+                     <size>
+                      <width>0</width>
+                      <height>50</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>16777215</width>
+                      <height>50</height>
+                     </size>
+                    </property>
+                    <property name="font">
+                     <font>
+                      <family>Academy Engraved LET</family>
+                      <pointsize>32</pointsize>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>推荐</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="recMusicToday">
+                    <property name="minimumSize">
+                     <size>
+                      <width>0</width>
+                      <height>30</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>16777215</width>
+                      <height>30</height>
+                     </size>
+                    </property>
+                    <property name="font">
+                     <font>
+                      <family>Academy Engraved LET</family>
+                      <pointsize>20</pointsize>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>今日为你推荐</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="recBox" name="widget" native="true"/>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="musicSupply">
+                    <property name="minimumSize">
+                     <size>
+                      <width>0</width>
+                      <height>30</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>16777215</width>
+                      <height>30</height>
+                     </size>
+                    </property>
+                    <property name="font">
+                     <font>
+                      <family>Academy Engraved LET</family>
+                      <pointsize>20</pointsize>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>你的音乐补给</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="recBox" name="widget_2" native="true"/>
+                  </item>
+                 </layout>
+                </widget>
                </widget>
               </widget>
               <widget class="QWidget" name="likePage">
@@ -1006,7 +1104,13 @@ color:black</string>
   <customwidget>
    <class>BtForm</class>
    <extends>QWidget</extends>
-   <header location="global">btform.h</header>
+   <header>btform.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>recBox</class>
+   <extends>QWidget</extends>
+   <header location="global">recbox.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

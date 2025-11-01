@@ -28,6 +28,8 @@ public:
 
     void hideAnimation();
 
+    void highLighting();
+
 signals:
     void changeIndex(int id);
 

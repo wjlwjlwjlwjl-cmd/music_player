@@ -54,6 +54,11 @@ void Widget::initUi()
     ui->like->setIconAndText(":/images/like.png", "我喜欢", 1);
     ui->local->setIconAndText(":/images/local.png", "本地下载", 2);
     ui->recent->setIconAndText(":/images/recent.png", "最近播放", 3);
+
+    //设置默认页面
+    ui->stackedWidget->setCurrentIndex(0);
+    ui->recm->showAnimation();
+    ui->recm->highLighting();
 }
 
 //实现左键拖拽改变窗口位置的效果

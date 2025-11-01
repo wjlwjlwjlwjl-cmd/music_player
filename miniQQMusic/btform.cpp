@@ -74,14 +74,19 @@ void BtForm::setOriginalStyleSheet()
     ui->btStyle->setStyleSheet("#btStyle:hover {background-color: #d8d8d8;}");
 }
 
+void BtForm::hideAnimation()
+{
+    ui->lineBox->hide();
+}
+
 void BtForm::showAnimation()
 {
     ui->lineBox->show();
 }
 
-void BtForm::hideAnimation()
+void BtForm::highLighting()
 {
-    ui->lineBox->hide();
+    ui->btStyle->setStyleSheet("#btStyle { background-color: rgb(30, 206, 154)}");
 }
 
 BtForm::~BtForm()
