@@ -14,7 +14,8 @@
    <string>Form</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">QLabel {font-size: 17px;}</string>
+   <string notr="true">QLabel {font-size: 17px;}
+padding: 0px;</string>
   </property>
   <layout class="QHBoxLayout" name="horizontalLayout">
    <property name="spacing">
@@ -43,7 +44,7 @@
      <property name="styleSheet">
       <string notr="true">#btStyle:hover
 {
-	background:#d8d8d8;
+	background-color:#d8d8d8;
 }</string>
      </property>
      <layout class="QHBoxLayout" name="horizontalLayout_2">
@@ -57,7 +58,7 @@
        <number>0</number>
       </property>
       <property name="rightMargin">
-       <number>0</number>
+       <number>3</number>
       </property>
       <property name="bottomMargin">
        <number>0</number>
@@ -88,13 +89,13 @@
        <widget class="QLabel" name="btText">
         <property name="minimumSize">
          <size>
-          <width>120</width>
+          <width>100</width>
           <height>0</height>
          </size>
         </property>
         <property name="maximumSize">
          <size>
-          <width>120</width>
+          <width>100</width>
           <height>40</height>
          </size>
         </property>
@@ -121,10 +122,12 @@
          </size>
         </property>
         <property name="styleSheet">
-         <string notr="true">.QLabel
+         <string notr="true">QLabel
 {
 	background-color:#FFFFFF;
-}</string>
+}
+
+</string>
         </property>
         <layout class="QHBoxLayout" name="horizontalLayout_3">
          <property name="spacing">
@@ -142,28 +145,6 @@
          <property name="bottomMargin">
           <number>0</number>
          </property>
-         <item>
-          <widget class="QLabel" name="line4">
-           <property name="minimumSize">
-            <size>
-             <width>2</width>
-             <height>0</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>2</width>
-             <height>16777215</height>
-            </size>
-           </property>
-           <property name="styleSheet">
-            <string notr="true"/>
-           </property>
-           <property name="text">
-            <string>TextLabel</string>
-           </property>
-          </widget>
-         </item>
          <item>
           <widget class="QLabel" name="line1">
            <property name="minimumSize">
@@ -187,7 +168,7 @@
           </widget>
          </item>
          <item>
-          <widget class="QLabel" name="line5">
+          <widget class="QLabel" name="line2">
            <property name="minimumSize">
             <size>
              <width>2</width>
@@ -231,7 +212,7 @@
           </widget>
          </item>
          <item>
-          <widget class="QLabel" name="line2">
+          <widget class="QLabel" name="line4">
            <property name="minimumSize">
             <size>
              <width>2</width>

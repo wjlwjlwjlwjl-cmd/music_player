@@ -71,6 +71,20 @@ void Widget::mousePressEvent(QMouseEvent* event)
 void Widget::setStackWidgetIndex(int id)
 {
     ui->stackedWidget->setCurrentIndex(id);
+
+    QList<BtForm*> btFormList = this->findChildren<BtForm*>();
+    for(auto& item : btFormList)
+    {
+        if(item->getPageId() != id)
+        {
+            item->setOriginalStyleSheet();
+            item->hideAnimation();
+        }
+        else
+        {
+            item->showAnimation();
+        }
+    }
 }
 
 void Widget::mouseMoveEvent(QMouseEvent* event)

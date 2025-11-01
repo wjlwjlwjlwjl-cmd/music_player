@@ -2,6 +2,7 @@
 #define BTFORM_H
 
 #include <QWidget>
+#include <QPropertyAnimation>
 
 namespace Ui {
 class BtForm;
@@ -19,7 +20,13 @@ public:
 
     void mousePressEvent(QMouseEvent* event);
 
-    void mouseReleaseEvent(QMouseEvent* event);
+    int getPageId();
+
+    void setOriginalStyleSheet();
+
+    void showAnimation();
+
+    void hideAnimation();
 
 signals:
     void changeIndex(int id);
@@ -27,6 +34,10 @@ signals:
 private:
     Ui::BtForm *ui;
     int pageId;
+    QPropertyAnimation* line1Animation;
+    QPropertyAnimation* line2Animation;
+    QPropertyAnimation* line3Animation;
+    QPropertyAnimation* line4Animation;
 };
 
 #endif // BTFORM_H
