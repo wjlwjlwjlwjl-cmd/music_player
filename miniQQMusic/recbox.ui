@@ -156,7 +156,7 @@ background-position: center center;
           <number>0</number>
          </property>
          <item>
-          <layout class="QHBoxLayout" name="horizontalLayout_4"/>
+          <layout class="QHBoxLayout" name="recListUpLayout"/>
          </item>
         </layout>
        </widget>
@@ -186,7 +186,7 @@ background-position: center center;
           <number>0</number>
          </property>
          <item>
-          <layout class="QHBoxLayout" name="horizontalLayout_5"/>
+          <layout class="QHBoxLayout" name="recListDownLayout"/>
          </item>
         </layout>
        </widget>

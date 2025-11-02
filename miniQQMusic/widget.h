@@ -2,6 +2,9 @@
 #define WIDGET_H
 
 #include <QWidget>
+#include <QJsonArray>
+#include <memory>
+#include <random>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -21,6 +24,8 @@ public:
 
     void connectTheSlots(); //处理槽函数链接
 
+    QJsonArray& randomPiction(std::mt19937&);
+
 protected:
     void mouseMoveEvent(QMouseEvent* event); //处理鼠标左键调整窗口位置
 
@@ -32,5 +37,6 @@ private slots:
 private:
     Ui::Widget *ui;
     QPoint dragPosition;
+    std::shared_ptr<QJsonArray> objArray;
 };
 #endif // WIDGET_H

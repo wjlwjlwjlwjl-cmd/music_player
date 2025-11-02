@@ -2,6 +2,7 @@
 #define RECBOX_H
 
 #include <QWidget>
+#include <QJsonArray>
 
 namespace Ui {
 class recBox;
@@ -15,8 +16,20 @@ public:
     explicit recBox(QWidget *parent = nullptr);
     ~recBox();
 
+    void initRecBoxUi(QJsonArray& data, int row);
+
+    void createRecBoxItem();
+
 private:
     Ui::recBox *ui;
+
+    int col;
+    int row;
+
+    QJsonArray imagelist;
+
+    int count;
+    int currentIndex;
 };
 
 #endif // RECBOX_H

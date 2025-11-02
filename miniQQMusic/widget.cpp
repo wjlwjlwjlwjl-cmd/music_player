@@ -4,6 +4,11 @@
 #include <QMouseEvent>
 #include <QGraphicsDropShadowEffect>
 #include <QLineEdit>
+#include <QVector>
+#include <QJsonArray>
+#include <QJsonObject>
+#include <algorithm>
+#include <random>
 
 Widget::Widget(QWidget *parent)
     : QWidget(parent)
@@ -26,7 +31,38 @@ void Widget::connectTheSlots()
     connect(ui->recm, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
     connect(ui->like, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
     connect(ui->local, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
-    connect(ui->recent, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
+    connect(ui->recent, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);    
+}
+
+QJsonArray& Widget::randomPiction(std::mt19937& g)
+{
+    QVector<QString> vecImageName1;
+    vecImageName1 << "001.png" << "003.png" << "004.png"
+                     << "005.png" << "006.png" << "007.png" << "008.png"
+                     << "009.png" << "010.png" << "011.png" << "012.png"
+                     << "013.png" << "014.png" << "015.png" << "016.png"
+                     << "017.png" << "018.png" << "019.png" << "020.png"
+                     << "021.png" << "022.png" << "023.png" << "024.png"
+                     << "025.png" << "026.png" << "027.png" << "028.png"
+                     << "029.png" << "030.png" << "031.png" << "032.png"
+                     << "033.png" << "034.png" << "035.png" << "036.png"
+                     << "037.png" << "038.png" << "039.png" << "040.png";
+    std::shuffle(vecImageName1.begin(), vecImageName1.end(), g);
+
+    //这里好像不支持使用std::random_shuffle，记着取得时候随机取
+    //图片+文本采取key-value的方式存储
+    objArray = std::make_shared<QJsonArray>();
+    for(int i = 0; i < vecImageName1.size(); i++)
+    {
+        QJsonObject json;
+        json.insert("path", ":/images/rec/" + vecImageName1[i]);
+
+        QString text = QString("推荐-%1").arg(i, 3, 10, QChar('0'));
+        json.insert("text", text);
+        objArray->append(json);
+    }
+
+    return *objArray;
 }
 
 void Widget::initUi()
@@ -46,6 +82,9 @@ void Widget::initUi()
     shadowEffect->setBlurRadius(10); //设置阴影大小
     this->setGraphicsEffect(shadowEffect);
 
+    //取消横向拖动条
+    ui->scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+
     //设置输入框提示
     ui->lineEdit->setPlaceholderText("输入你想找的音乐吧...");
 
@@ -59,6 +98,13 @@ void Widget::initUi()
     ui->stackedWidget->setCurrentIndex(0);
     ui->recm->showAnimation();
     ui->recm->highLighting();
+
+    std::mt19937 g1(time(0));
+    std::mt19937 g2(time(0) + 100);
+    ui->recToday->initRecBoxUi(randomPiction(g1), 1);
+    ui->supplyMusic->initRecBoxUi(randomPiction(g2), 2);
+    ui->recToday->createRecBoxItem();
+    ui->supplyMusic->createRecBoxItem();
 }
 
 //实现左键拖拽改变窗口位置的效果

@@ -532,14 +532,38 @@ background-color:#f5f5f5;
                <number>0</number>
               </property>
               <widget class="QWidget" name="recmPage">
+               <property name="minimumSize">
+                <size>
+                 <width>840</width>
+                 <height>0</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>840</width>
+                 <height>16777215</height>
+                </size>
+               </property>
                <widget class="QScrollArea" name="scrollArea">
                 <property name="geometry">
                  <rect>
                   <x>0</x>
                   <y>0</y>
-                  <width>830</width>
+                  <width>840</width>
                   <height>530</height>
                  </rect>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>840</width>
+                  <height>0</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>840</width>
+                  <height>16777215</height>
+                 </size>
                 </property>
                 <property name="styleSheet">
                  <string notr="true">QLabel
@@ -555,9 +579,21 @@ background-color:#f5f5f5;
                   <rect>
                    <x>0</x>
                    <y>0</y>
-                   <width>828</width>
-                   <height>528</height>
+                   <width>840</width>
+                   <height>512</height>
                   </rect>
+                 </property>
+                 <property name="minimumSize">
+                  <size>
+                   <width>840</width>
+                   <height>0</height>
+                  </size>
+                 </property>
+                 <property name="maximumSize">
+                  <size>
+                   <width>840</width>
+                   <height>1666257</height>
+                  </size>
                  </property>
                  <layout class="QVBoxLayout" name="verticalLayout_9">
                   <item>
@@ -611,7 +647,7 @@ background-color:#f5f5f5;
                    </widget>
                   </item>
                   <item>
-                   <widget class="recBox" name="widget" native="true"/>
+                   <widget class="recBox" name="recToday" native="true"/>
                   </item>
                   <item>
                    <widget class="QLabel" name="musicSupply">
@@ -639,7 +675,7 @@ background-color:#f5f5f5;
                    </widget>
                   </item>
                   <item>
-                   <widget class="recBox" name="widget_2" native="true"/>
+                   <widget class="recBox" name="supplyMusic" native="true"/>
                   </item>
                  </layout>
                 </widget>
