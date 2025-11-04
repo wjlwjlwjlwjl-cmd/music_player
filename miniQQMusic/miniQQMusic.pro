@@ -10,6 +10,7 @@ CONFIG += c++17
 
 SOURCES += \
     btform.cpp \
+    commonpage.cpp \
     main.cpp \
     recbox.cpp \
     recboxitem.cpp \
@@ -17,12 +18,14 @@ SOURCES += \
 
 HEADERS += \
     btform.h \
+    commonpage.h \
     recbox.h \
     recboxitem.h \
     widget.h
 
 FORMS += \
     btform.ui \
+    commonpage.ui \
     recbox.ui \
     recboxitem.ui \
     widget.ui

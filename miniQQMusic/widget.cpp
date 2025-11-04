@@ -31,7 +31,15 @@ void Widget::connectTheSlots()
     connect(ui->recm, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
     connect(ui->like, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
     connect(ui->local, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
-    connect(ui->recent, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);    
+    connect(ui->recent, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
+
+    /*
+    connect(ui->max, &QPushButton::clicked, this, [=](){
+        this->showMaximized();
+        ui->stackedWidget->setGeometry(this->geometry());
+    });
+    */
+    connect(ui->min, &QPushButton::clicked, this, &Widget::showMinimized);
 }
 
 QJsonArray& Widget::randomPiction(std::mt19937& g)
@@ -67,6 +75,9 @@ QJsonArray& Widget::randomPiction(std::mt19937& g)
 
 void Widget::initUi()
 {
+    //设置窗口标题
+    this->setWindowIcon(QIcon(":/images/tubiao.png"));
+
     //option + enter
     //f1 for help
     this->setWindowFlag(Qt::FramelessWindowHint, true); //delete the tabColumn
