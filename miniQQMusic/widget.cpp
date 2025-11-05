@@ -116,6 +116,11 @@ void Widget::initUi()
     ui->supplyMusic->initRecBoxUi(randomPiction(g2), 2);
     ui->recToday->createRecBoxItem();
     ui->supplyMusic->createRecBoxItem();
+
+    //设置commonPage
+    ui->likePage->setCommonPageUi("我喜欢", ":/images/ilikebg.png");
+    ui->localPage->setCommonPageUi("本地音乐", ":/images/localbg.png");
+    ui->recentPage->setCommonPageUi("最近播放", ":/images/recentbg.png");
 }
 
 //实现左键拖拽改变窗口位置的效果

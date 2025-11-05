@@ -43,6 +43,9 @@
        <height>30</height>
       </size>
      </property>
+     <property name="styleSheet">
+      <string notr="true">color:black;</string>
+     </property>
      <property name="text">
       <string>本地音乐</string>
      </property>
@@ -63,29 +66,28 @@
       </size>
      </property>
      <property name="styleSheet">
-      <string notr="true">background:white;</string>
+      <string notr="true"/>
      </property>
      <layout class="QHBoxLayout" name="horizontalLayout">
       <item>
        <widget class="QLabel" name="musicImageLabel">
         <property name="minimumSize">
          <size>
-          <width>150</width>
-          <height>0</height>
+          <width>140</width>
+          <height>140</height>
          </size>
         </property>
         <property name="maximumSize">
          <size>
-          <width>150</width>
-          <height>16777215</height>
+          <width>140</width>
+          <height>140</height>
          </size>
         </property>
         <property name="styleSheet">
-         <string notr="true">background-color:green;
-color:black;</string>
+         <string notr="true"/>
         </property>
         <property name="text">
-         <string>图片</string>
+         <string/>
         </property>
        </widget>
       </item>
@@ -104,7 +106,7 @@ color:black;</string>
          </size>
         </property>
         <property name="styleSheet">
-         <string notr="true">background-color:rgb(146, 144, 0)</string>
+         <string notr="true"/>
         </property>
         <layout class="QVBoxLayout" name="verticalLayout_2">
          <item>
@@ -133,6 +135,17 @@ color:black;</string>
              <width>100</width>
              <height>30</height>
             </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">#playButton{
+	background-color:#e3e3e3;
+	border-radius:10px;
+	color:black;
+}
+
+#playButton:hover{
+	background-color:#1ecd97;
+}</string>
            </property>
            <property name="text">
             <string>播放全部</string>
@@ -173,8 +186,55 @@ color:black;</string>
       </size>
      </property>
      <property name="styleSheet">
-      <string notr="true">background:pink;</string>
+      <string notr="true"/>
      </property>
+     <layout class="QHBoxLayout" name="horizontalLayout_2">
+      <property name="spacing">
+       <number>0</number>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="musicNameLabel">
+        <property name="styleSheet">
+         <string notr="true">color:black;</string>
+        </property>
+        <property name="text">
+         <string>歌曲名称</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="musicSingerLabel">
+        <property name="styleSheet">
+         <string notr="true">color:black;</string>
+        </property>
+        <property name="text">
+         <string>歌手名称</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="musicAlbumLabel">
+        <property name="styleSheet">
+         <string notr="true">color:black;</string>
+        </property>
+        <property name="text">
+         <string>专辑名称</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
     </widget>
    </item>
    <item>

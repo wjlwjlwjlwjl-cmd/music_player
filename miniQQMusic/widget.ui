@@ -529,7 +529,7 @@ background-color:#f5f5f5;
                <string notr="true">background: #f1f1f1</string>
               </property>
               <property name="currentIndex">
-               <number>1</number>
+               <number>3</number>
               </property>
               <widget class="QWidget" name="recmPage">
                <property name="minimumSize">
@@ -580,7 +580,7 @@ background-color:#f5f5f5;
                    <x>0</x>
                    <y>0</y>
                    <width>840</width>
-                   <height>512</height>
+                   <height>528</height>
                   </rect>
                  </property>
                  <property name="minimumSize">
@@ -681,63 +681,9 @@ background-color:#f5f5f5;
                 </widget>
                </widget>
               </widget>
-              <widget class="QWidget" name="likePage">
-               <widget class="QLabel" name="label_4">
-                <property name="geometry">
-                 <rect>
-                  <x>240</x>
-                  <y>240</y>
-                  <width>511</width>
-                  <height>81</height>
-                 </rect>
-                </property>
-                <property name="styleSheet">
-                 <string notr="true">color:black;
-font-size:30px;</string>
-                </property>
-                <property name="text">
-                 <string>这是一个尚未实现的我的喜欢页面</string>
-                </property>
-               </widget>
-              </widget>
-              <widget class="QWidget" name="localPage">
-               <widget class="QLabel" name="label_5">
-                <property name="geometry">
-                 <rect>
-                  <x>240</x>
-                  <y>220</y>
-                  <width>431</width>
-                  <height>71</height>
-                 </rect>
-                </property>
-                <property name="styleSheet">
-                 <string notr="true">color:black;
-font-size:30px;</string>
-                </property>
-                <property name="text">
-                 <string>这是一个尚未实现的本地音乐页面</string>
-                </property>
-               </widget>
-              </widget>
-              <widget class="QWidget" name="recentPage">
-               <widget class="QLabel" name="label_6">
-                <property name="geometry">
-                 <rect>
-                  <x>240</x>
-                  <y>240</y>
-                  <width>461</width>
-                  <height>111</height>
-                 </rect>
-                </property>
-                <property name="styleSheet">
-                 <string notr="true">color:black;
-font-size:30px;</string>
-                </property>
-                <property name="text">
-                 <string>这是一个尚未实现的最近播放页面</string>
-                </property>
-               </widget>
-              </widget>
+              <widget class="CommonPage" name="likePage"/>
+              <widget class="CommonPage" name="localPage"/>
+              <widget class="CommonPage" name="recentPage"/>
              </widget>
             </item>
             <item>
@@ -1146,7 +1092,13 @@ color:black</string>
   <customwidget>
    <class>recBox</class>
    <extends>QWidget</extends>
-   <header location="global">recbox.h</header>
+   <header>recbox.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>CommonPage</class>
+   <extends>QWidget</extends>
+   <header location="global">commonpage.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>
