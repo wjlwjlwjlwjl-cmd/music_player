@@ -15,6 +15,10 @@ public:
     explicit ListItemBox(QWidget *parent = nullptr);
     ~ListItemBox();
 
+    void setButtonImage(const QString& path);
+
+    void connectButtonImage(const QString& path);
+
 private:
     Ui::ListItemBox *ui;
 };

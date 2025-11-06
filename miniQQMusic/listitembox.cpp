@@ -12,3 +12,15 @@ ListItemBox::~ListItemBox()
 {
     delete ui;
 }
+
+void ListItemBox::setButtonImage(const QString &path)
+{
+    ui->likeBtn->setIcon(QIcon(":/images/" + path));
+}
+
+void ListItemBox::connectButtonImage(const QString &path)
+{
+    connect(ui->likeBtn, &QPushButton::clicked, this, [=](){
+        setButtonImage(path);
+    });
+}

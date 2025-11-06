@@ -93,7 +93,7 @@
          </size>
         </property>
         <property name="text">
-         <string>TextLabel</string>
+         <string>大雨还在下</string>
         </property>
        </widget>
       </item>
@@ -193,7 +193,7 @@
       <item>
        <widget class="QLabel" name="label">
         <property name="text">
-         <string>TextLabel</string>
+         <string>一个球</string>
         </property>
         <property name="alignment">
          <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -224,7 +224,7 @@
       <item>
        <widget class="QLabel" name="label_2">
         <property name="text">
-         <string>TextLabel</string>
+         <string>大雨还在下</string>
         </property>
        </widget>
       </item>
