@@ -206,6 +206,18 @@
       </property>
       <item>
        <widget class="QLabel" name="musicNameLabel">
+        <property name="minimumSize">
+         <size>
+          <width>370</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>370</width>
+          <height>16777215</height>
+         </size>
+        </property>
         <property name="styleSheet">
          <string notr="true">color:black;</string>
         </property>
@@ -216,6 +228,18 @@
       </item>
       <item>
        <widget class="QLabel" name="musicSingerLabel">
+        <property name="minimumSize">
+         <size>
+          <width>190</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>190</width>
+          <height>16777215</height>
+         </size>
+        </property>
         <property name="styleSheet">
          <string notr="true">color:black;</string>
         </property>

@@ -2,6 +2,8 @@
 #define LISTITEMBOX_H
 
 #include <QWidget>
+#include <QEvent>
+#include <QEnterEvent>
 
 namespace Ui {
 class ListItemBox;
@@ -18,6 +20,10 @@ public:
     void setButtonImage(const QString& path);
 
     void connectButtonImage(const QString& path);
+
+    void enterEvent(QEnterEvent* event);
+
+    void leaveEvent(QEvent* event);
 
 private:
     Ui::ListItemBox *ui;

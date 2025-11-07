@@ -5,6 +5,7 @@
 #include <QJsonArray>
 #include <memory>
 #include <random>
+#include <volumetool.h>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -38,5 +39,6 @@ private:
     Ui::Widget *ui;
     QPoint dragPosition;
     std::shared_ptr<QJsonArray> objArray;
+    VolumeTool* volumeTool;
 };
 #endif // WIDGET_H

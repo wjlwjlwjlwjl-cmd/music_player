@@ -1,6 +1,8 @@
 #include "listitembox.h"
 #include "ui_listitembox.h"
 
+#include <QEvent>
+
 ListItemBox::ListItemBox(QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::ListItemBox)
@@ -23,4 +25,17 @@ void ListItemBox::connectButtonImage(const QString &path)
     connect(ui->likeBtn, &QPushButton::clicked, this, [=](){
         setButtonImage(path);
     });
+}
+
+
+void ListItemBox::enterEvent(QEnterEvent *event)
+{
+    (void)event;
+    setStyleSheet("background-color:#e1e1e1; color: black;");
+}
+
+void ListItemBox::leaveEvent(QEvent *event)
+{
+    (void)event;
+    setStyleSheet("color:black;");
 }

@@ -580,7 +580,7 @@ background-color:#f5f5f5;
                    <x>0</x>
                    <y>0</y>
                    <width>840</width>
-                   <height>528</height>
+                   <height>512</height>
                   </rect>
                  </property>
                  <property name="minimumSize">
@@ -687,7 +687,7 @@ background-color:#f5f5f5;
              </widget>
             </item>
             <item>
-             <widget class="QWidget" name="progressBar" native="true">
+             <widget class="MusicSlider" name="progressBar" native="true">
               <property name="minimumSize">
                <size>
                 <width>0</width>
@@ -703,18 +703,7 @@ background-color:#f5f5f5;
               <property name="styleSheet">
                <string notr="true">color:green;</string>
               </property>
-              <layout class="QVBoxLayout" name="verticalLayout_8">
-               <item>
-                <widget class="QProgressBar" name="progressBar_2">
-                 <property name="styleSheet">
-                  <string notr="true">color: rgb(113, 255, 29)</string>
-                 </property>
-                 <property name="value">
-                  <number>24</number>
-                 </property>
-                </widget>
-               </item>
-              </layout>
+              <layout class="QVBoxLayout" name="verticalLayout_8"/>
              </widget>
             </item>
             <item>
@@ -1098,7 +1087,13 @@ color:black</string>
   <customwidget>
    <class>CommonPage</class>
    <extends>QWidget</extends>
-   <header location="global">commonpage.h</header>
+   <header>commonpage.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>MusicSlider</class>
+   <extends>QWidget</extends>
+   <header location="global">musicslider.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

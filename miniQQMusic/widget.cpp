@@ -9,6 +9,7 @@
 #include <QJsonObject>
 #include <algorithm>
 #include <random>
+#include "volumetool.h"
 
 Widget::Widget(QWidget *parent)
     : QWidget(parent)
@@ -40,6 +41,12 @@ void Widget::connectTheSlots()
     });
     */
     connect(ui->min, &QPushButton::clicked, this, &Widget::showMinimized);
+    connect(ui->Volumn, &QPushButton::clicked, this, [=](){
+        QPoint point = ui->Volumn->mapToGlobal(QPoint(0, 0));
+        QPoint volumeLeftTop = point - QPoint(volumeTool->width()/2, volumeTool->height());
+        volumeTool->move(volumeLeftTop);
+        volumeTool->show();
+    });
 }
 
 QJsonArray& Widget::randomPiction(std::mt19937& g)
@@ -121,6 +128,10 @@ void Widget::initUi()
     ui->likePage->setCommonPageUi("我喜欢", ":/images/ilikebg.png");
     ui->localPage->setCommonPageUi("本地音乐", ":/images/localbg.png");
     ui->recentPage->setCommonPageUi("最近播放", ":/images/recentbg.png");
+
+    //音量调节页面
+    volumeTool = new VolumeTool(this);
+    volumeTool->hide();
 }
 
 //实现左键拖拽改变窗口位置的效果
