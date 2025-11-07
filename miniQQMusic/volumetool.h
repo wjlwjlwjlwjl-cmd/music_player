@@ -15,6 +15,8 @@ public:
     explicit VolumeTool(QWidget *parent = nullptr);
     ~VolumeTool();
 
+    void paintEvent(QPaintEvent* event);
+
 private:
     Ui::VolumeTool *ui;
 };

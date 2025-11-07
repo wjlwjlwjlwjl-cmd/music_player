@@ -9,7 +9,11 @@
 #include <QJsonObject>
 #include <algorithm>
 #include <random>
+#include <QList>
+#include <QFileDialog>
+#include <memory>
 #include "volumetool.h"
+#include "musiclist.h"
 
 Widget::Widget(QWidget *parent)
     : QWidget(parent)
@@ -44,8 +48,28 @@ void Widget::connectTheSlots()
     connect(ui->Volumn, &QPushButton::clicked, this, [=](){
         QPoint point = ui->Volumn->mapToGlobal(QPoint(0, 0));
         QPoint volumeLeftTop = point - QPoint(volumeTool->width()/2, volumeTool->height());
+
+        volumeLeftTop.setX(volumeLeftTop.x() + 12);
+        volumeLeftTop.setY(volumeLeftTop.y() + 30);
+
         volumeTool->move(volumeLeftTop);
+
         volumeTool->show();
+    });
+
+    connect(ui->addLocal, &QPushButton::clicked, this, [=](){
+        QFileDialog* dialog = new QFileDialog(this);
+        dialog->setWindowTitle("选择音乐");
+        dialog->setDirectory("/Users/wangjiale/music");
+        dialog->setNameFilter("*.mp3 *.lrc");
+        dialog->setFileMode(QFileDialog::ExistingFiles);
+        if(dialog->exec() == QDialog::Accepted)
+        {
+            QList urls = dialog->selectedUrls();
+            std::shared_ptr<MusicList> musiclist = std::make_shared<MusicList>();
+            musiclist->addMusicsByUrls(urls);
+        }
+
     });
 }
 

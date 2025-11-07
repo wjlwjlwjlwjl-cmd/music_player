@@ -119,7 +119,7 @@ color:black;
        <x>38</x>
        <y>30</y>
        <width>4</width>
-       <height>100</height>
+       <height>180</height>
       </rect>
      </property>
      <property name="styleSheet">
@@ -150,6 +150,9 @@ background-color: #1ecc94;</string>
       <string/>
      </property>
     </widget>
+    <zorder>inLine</zorder>
+    <zorder>outLine</zorder>
+    <zorder>sliderBtn</zorder>
    </widget>
   </widget>
  </widget>
