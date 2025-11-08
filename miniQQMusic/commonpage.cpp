@@ -22,13 +22,65 @@ void CommonPage::setCommonPageUi(const QString &pageTitle, const QString &imageP
 
     ui->musicImageLabel->setPixmap(QPixmap(imagePath));
     ui->musicImageLabel->setScaledContents(true);
+}
 
-    qDebug() << ui->musicImageLabel->geometry();
+void CommonPage::setMusicListType(const PageType & type)
+{
+    pageType = type;
+}
 
-    ListItemBox* itemBox = new ListItemBox(this);
-    QListWidgetItem* item = new QListWidgetItem(ui->pageMusicList);
-    item->setSizeHint(itemBox->sizeHint());
-    itemBox->setButtonImage("like_1.png");
-    itemBox->connectButtonImage("like_2.png");
-    ui->pageMusicList->setItemWidget(item, itemBox);
+//将传进来的歌单添加到commonpage的ID队列中
+void CommonPage::addMusicToCommonPage(MusicList& musiclist)
+{
+    musicOfPage.clear();
+
+    for(auto& music : musiclist) //需要提供begin 和 end 方法
+    {
+        switch(pageType)
+        {
+        case LIKE_PAGE:
+            if(music.getIsLike())
+            musicOfPage.push_back(music.getMusicId());
+            break;
+        case LOCAL_PAGE:
+            musicOfPage.push_back(music.getMusicId());
+            break;
+        case RECENT_PAGE:
+            if(music.getIsHistory())
+            musicOfPage.push_back(music.getMusicId());
+            break;
+        default:
+            qDebug() << "暂未支持";
+            break;
+        }
+    }
+
+    for(auto& e : musicOfPage)
+    {
+        qDebug() << e;
+    }
+}
+
+//更新pageMusicList中的组件
+void CommonPage::refresh(MusicList& musiclist)
+{
+    addMusicToCommonPage(musiclist);
+
+    for(auto musicId : musicOfPage)
+    {
+        auto it = musiclist.findMusicByMusicId(musicId);
+
+        ListItemBox* listItemBox = new ListItemBox(ui->pageMusicList);
+        QListWidgetItem* item = new QListWidgetItem(ui->pageMusicList);
+
+        item->setSizeHint(QSize(listItemBox->width(), listItemBox->height()));
+        listItemBox->setMusicNameLabel(it->getMusicName());
+        listItemBox->setMusicSingerLabel(it->getMusicSinger());
+        listItemBox->setMusicAlbumLabel(it->getMusicAlbum());
+        listItemBox->setButtonImage("like_1.png");
+        listItemBox->connectButtonImage("like_2.png");
+
+        ui->pageMusicList->setItemWidget(item, listItemBox);
+        update();
+    }
 }

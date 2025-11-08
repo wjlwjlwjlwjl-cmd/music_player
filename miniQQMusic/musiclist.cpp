@@ -2,6 +2,8 @@
 
 #include <QMimeDatabase>
 #include <QMimeType>
+#include <QDebug>
+#include "music.h"
 
 MusicList::MusicList()
 {
@@ -16,12 +18,35 @@ void MusicList::addMusicsByUrls(QList<QUrl> &list)
     {
         //通过QMimeDatabase对象来获取对象数据
         QMimeDatabase mimedb;
-        QMimeType mimetype = mimedb.mimeTypeForName(e.toLocalFile());
+        QMimeType mimetype = mimedb.mimeTypeForFile(e.toLocalFile());
         QString mime = mimetype.name();
 
-        if(mime == "audio/mepg" || mime == "audio.flac" || mime == "audio/wav")
+        if(mime != "audio/mpeg" && mime != "audio/flac")
         {
-            musicList.push_back(e);
+            continue;
+        }
+        musicList.push_back(e);
+    }
+}
+
+Iterator MusicList::begin()
+{
+    return musicList.begin();
+}
+
+Iterator MusicList::end()
+{
+    return musicList.end();
+}
+
+Iterator MusicList::findMusicByMusicId(const QString &musicId)
+{
+    for(auto it = begin(); it != end(); ++it)
+    {
+        if(it->getMusicId() == musicId)
+        {
+            return it;
         }
     }
+    return end();
 }

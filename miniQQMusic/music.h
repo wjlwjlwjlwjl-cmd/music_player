@@ -10,7 +10,30 @@ public:
 
     Music(QUrl& url);
 
+    void setMusicName(const QString&);
+    void setMusicSinger(const QString&);
+    void setMusicAlbum(const QString&);
+    void setMusicDuration(qint64);
+    void setIsLike(bool);
+    void setIsHistory(bool);
+    void setMusicUrl(QUrl&);
+
+    const QString& getMusicName() const;
+    const QString& getMusicSinger() const;
+    const QString& getMusicAlbum() const;
+    qint64 getMusicDuration() const;
+    bool getIsLike() const;
+    bool getIsHistory() const;
+    const QUrl& getMusicUrl() const;
+    const QString& getMusicId() const;
+
 private:
+    void parse();
+
+private:
+    //音乐信息
+    //UUID, universally unique identifier，32位数16进制数字
+    QString musicId;
     QString musicName;
     QString musicSinger;
     QString musicAlbum;

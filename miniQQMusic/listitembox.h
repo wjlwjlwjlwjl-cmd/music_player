@@ -25,6 +25,12 @@ public:
 
     void leaveEvent(QEvent* event);
 
+    void setMusicNameLabel(const QString&);
+
+    void setMusicSingerLabel(const QString&);
+
+    void setMusicAlbumLabel(const QString&);
+
 private:
     Ui::ListItemBox *ui;
 };

@@ -2,10 +2,18 @@
 #define COMMONPAGE_H
 
 #include <QWidget>
+#include "musiclist.h"
 
 namespace Ui {
 class CommonPage;
 }
+
+enum PageType
+{
+    LIKE_PAGE,
+    LOCAL_PAGE,
+    RECENT_PAGE
+};
 
 class CommonPage : public QWidget
 {
@@ -17,8 +25,16 @@ public:
 
     void setCommonPageUi(const QString& pageTitle, const QString& imagePath);
 
+    void setMusicListType(const PageType&);
+
+    void addMusicToCommonPage(MusicList&);
+
+    void refresh(MusicList&);
 private:
     Ui::CommonPage *ui;
+
+    PageType pageType;
+    QVector<QString> musicOfPage;
 };
 
 #endif // COMMONPAGE_H

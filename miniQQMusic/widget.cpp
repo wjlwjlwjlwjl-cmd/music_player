@@ -66,8 +66,12 @@ void Widget::connectTheSlots()
         if(dialog->exec() == QDialog::Accepted)
         {
             QList urls = dialog->selectedUrls();
-            std::shared_ptr<MusicList> musiclist = std::make_shared<MusicList>();
-            musiclist->addMusicsByUrls(urls);
+            MusicList musiclist;
+            ui->localPage->setMusicListType(PageType::LOCAL_PAGE);
+            musiclist.addMusicsByUrls(urls);
+            ui->stackedWidget->setCurrentIndex(2);
+            setStackWidgetIndex(2);
+            ui->localPage->refresh(musiclist);
         }
 
     });
@@ -149,8 +153,13 @@ void Widget::initUi()
     ui->supplyMusic->createRecBoxItem();
 
     //设置commonPage
+    ui->likePage->setMusicListType(PageType::LIKE_PAGE);
     ui->likePage->setCommonPageUi("我喜欢", ":/images/ilikebg.png");
+
+    ui->likePage->setMusicListType(PageType::LOCAL_PAGE);
     ui->localPage->setCommonPageUi("本地音乐", ":/images/localbg.png");
+
+    ui->recentPage->setMusicListType(PageType::RECENT_PAGE);
     ui->recentPage->setCommonPageUi("最近播放", ":/images/recentbg.png");
 
     //音量调节页面
@@ -185,6 +194,7 @@ void Widget::setStackWidgetIndex(int id)
         else
         {
             item->showAnimation();
+            item->highLighting();
         }
     }
 }

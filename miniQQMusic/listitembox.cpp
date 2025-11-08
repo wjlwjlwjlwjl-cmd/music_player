@@ -39,3 +39,18 @@ void ListItemBox::leaveEvent(QEvent *event)
     (void)event;
     setStyleSheet("color:black;");
 }
+
+void ListItemBox::setMusicNameLabel(const QString & name)
+{
+    ui->musicNameLabel->setText(name);
+}
+
+void ListItemBox::setMusicSingerLabel(const QString & singer)
+{
+    ui->musicSingerLabel->setText(singer);
+}
+
+void ListItemBox::setMusicAlbumLabel(const QString & album)
+{
+    ui->musicAlbumLabel->setText(album);
+}
