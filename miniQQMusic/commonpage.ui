@@ -262,7 +262,20 @@
     </widget>
    </item>
    <item>
-    <widget class="QListWidget" name="pageMusicList"/>
+    <widget class="QListWidget" name="pageMusicList">
+     <property name="styleSheet">
+      <string notr="true">QScrollBar:vertical
+{
+	border:none;
+	width:15px;
+	background-color:#f0f0f0;
+	margin:0px 0px 0px 0px;
+	border-radius:5px;
+}
+
+</string>
+     </property>
+    </widget>
    </item>
   </layout>
  </widget>

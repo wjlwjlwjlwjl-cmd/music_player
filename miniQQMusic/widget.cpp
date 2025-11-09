@@ -73,7 +73,6 @@ void Widget::connectTheSlots()
             setStackWidgetIndex(2);
             ui->localPage->refresh(musiclist);
         }
-
     });
 }
 

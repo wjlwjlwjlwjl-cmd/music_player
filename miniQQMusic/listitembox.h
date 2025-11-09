@@ -4,6 +4,7 @@
 #include <QWidget>
 #include <QEvent>
 #include <QEnterEvent>
+#include <QMouseEvent>
 
 namespace Ui {
 class ListItemBox;
@@ -17,13 +18,15 @@ public:
     explicit ListItemBox(QWidget *parent = nullptr);
     ~ListItemBox();
 
-    void setButtonImage(const QString& path);
-
-    void connectButtonImage(const QString& path);
+    void setLikeMusic(bool isLike);
 
     void enterEvent(QEnterEvent* event);
 
     void leaveEvent(QEvent* event);
+
+    void mousePressEvent(QMouseEvent* event);
+
+    void mouseReleaseEvent(QMouseEvent* event);
 
     void setMusicNameLabel(const QString&);
 
@@ -31,8 +34,12 @@ public:
 
     void setMusicAlbumLabel(const QString&);
 
+    void onLikeBtnClicked();
+
 private:
     Ui::ListItemBox *ui;
+
+    bool isLike;
 };
 
 #endif // LISTITEMBOX_H

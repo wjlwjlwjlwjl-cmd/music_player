@@ -6,8 +6,11 @@
 ListItemBox::ListItemBox(QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::ListItemBox)
+    , isLike(false)
 {
     ui->setupUi(this);
+
+    connect(ui->likeBtn, &QPushButton::clicked, this, &ListItemBox::onLikeBtnClicked);
 }
 
 ListItemBox::~ListItemBox()
@@ -15,16 +18,17 @@ ListItemBox::~ListItemBox()
     delete ui;
 }
 
-void ListItemBox::setButtonImage(const QString &path)
+void ListItemBox::setLikeMusic(bool isLike)
 {
-    ui->likeBtn->setIcon(QIcon(":/images/" + path));
-}
-
-void ListItemBox::connectButtonImage(const QString &path)
-{
-    connect(ui->likeBtn, &QPushButton::clicked, this, [=](){
-        setButtonImage(path);
-    });
+    this->isLike = isLike;
+    if(isLike)
+    {
+        ui->likeBtn->setIcon(QIcon(":/images/like_2.png"));
+    }
+    else
+    {
+        ui->likeBtn->setIcon(QIcon(":/images/like_3.png"));
+    }
 }
 
 
@@ -40,6 +44,18 @@ void ListItemBox::leaveEvent(QEvent *event)
     setStyleSheet("color:black;");
 }
 
+void ListItemBox::mousePressEvent(QMouseEvent *event)
+{
+    (void)event;
+    setStyleSheet("background-color:#1ecd97; color:black;");
+}
+
+void ListItemBox::mouseReleaseEvent(QMouseEvent *event)
+{
+    (void)event;
+    setStyleSheet("color:black");
+}
+
 void ListItemBox::setMusicNameLabel(const QString & name)
 {
     ui->musicNameLabel->setText(name);
@@ -53,4 +69,10 @@ void ListItemBox::setMusicSingerLabel(const QString & singer)
 void ListItemBox::setMusicAlbumLabel(const QString & album)
 {
     ui->musicAlbumLabel->setText(album);
+}
+
+void ListItemBox::onLikeBtnClicked()
+{
+    isLike = !isLike;
+    setLikeMusic(isLike);
 }

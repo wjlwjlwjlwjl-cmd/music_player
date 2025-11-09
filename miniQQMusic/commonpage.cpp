@@ -9,6 +9,8 @@ CommonPage::CommonPage(QWidget *parent)
     , ui(new Ui::CommonPage)
 {
     ui->setupUi(this);
+
+    ui->pageMusicList->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 }
 
 CommonPage::~CommonPage()
@@ -77,10 +79,12 @@ void CommonPage::refresh(MusicList& musiclist)
         listItemBox->setMusicNameLabel(it->getMusicName());
         listItemBox->setMusicSingerLabel(it->getMusicSinger());
         listItemBox->setMusicAlbumLabel(it->getMusicAlbum());
-        listItemBox->setButtonImage("like_1.png");
-        listItemBox->connectButtonImage("like_2.png");
+        listItemBox->setLikeMusic(it->getIsLike());
 
         ui->pageMusicList->setItemWidget(item, listItemBox);
+        //将repaint时间放在Qt的时间循环队列中，然后返回，没有立马处理
         update();
+        //立刻响应paintEvent事件
+        repaint();
     }
 }
