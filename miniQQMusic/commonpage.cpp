@@ -34,7 +34,8 @@ void CommonPage::setMusicListType(const PageType & type)
 //将传进来的歌单添加到commonpage的ID队列中
 void CommonPage::addMusicToCommonPage(MusicList& musiclist)
 {
-    musicOfPage.clear();
+    musicOfPage.clear(); //这里清除我们musicOfPage中的内容和界面不显示无关
+    ui->pageMusicList->clear();
 
     for(auto& music : musiclist) //需要提供begin 和 end 方法
     {
@@ -55,11 +56,6 @@ void CommonPage::addMusicToCommonPage(MusicList& musiclist)
             qDebug() << "暂未支持";
             break;
         }
-    }
-
-    for(auto& e : musicOfPage)
-    {
-        qDebug() << e;
     }
 }
 
@@ -83,8 +79,15 @@ void CommonPage::refresh(MusicList& musiclist)
 
         ui->pageMusicList->setItemWidget(item, listItemBox);
         //将repaint时间放在Qt的时间循环队列中，然后返回，没有立马处理
-        update();
+        //update();
         //立刻响应paintEvent事件
+
+        connect(listItemBox, &ListItemBox::setIsLike, this, [=](bool isLike){
+            emit updateLikeMusic(isLike, it->getMusicId());
+        });
+
         repaint();
+
+        //listItemBox->deleteLater();
     }
 }

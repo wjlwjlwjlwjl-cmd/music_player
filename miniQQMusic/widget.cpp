@@ -66,13 +66,21 @@ void Widget::connectTheSlots()
         if(dialog->exec() == QDialog::Accepted)
         {
             QList urls = dialog->selectedUrls();
-            MusicList musiclist;
             ui->localPage->setMusicListType(PageType::LOCAL_PAGE);
-            musiclist.addMusicsByUrls(urls);
+            musicList.addMusicsByUrls(urls);
             ui->stackedWidget->setCurrentIndex(2);
             setStackWidgetIndex(2);
-            ui->localPage->refresh(musiclist);
+            ui->localPage->refresh(musicList);
         }
+    });
+
+    connect(ui->localPage, &CommonPage::updateLikeMusic, this, [=](bool isLike, const QString& musicId){
+        ui->likePage->setMusicListType(PageType::LIKE_PAGE);
+        updateLikeMusicAndPage(isLike, musicId);
+    });
+
+    connect(ui->likePage, &CommonPage::updateLikeMusic, this, [=](bool isLike, const QString& musicId){
+        updateLikeMusicAndPage(isLike, musicId);
     });
 }
 
@@ -196,6 +204,15 @@ void Widget::setStackWidgetIndex(int id)
             item->highLighting();
         }
     }
+}
+
+void Widget::updateLikeMusicAndPage(bool isLike, const QString &musicId)
+{
+    auto it = musicList.findMusicByMusicId(musicId);
+    if(it != musicList.end())
+        it->setIsLike(isLike);
+    ui->likePage->refresh(musicList);
+    ui->localPage->refresh(musicList);
 }
 
 void Widget::mouseMoveEvent(QMouseEvent* event)

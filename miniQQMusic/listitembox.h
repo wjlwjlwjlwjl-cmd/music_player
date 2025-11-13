@@ -36,6 +36,9 @@ public:
 
     void onLikeBtnClicked();
 
+signals:
+    void setIsLike(bool);
+
 private:
     Ui::ListItemBox *ui;
 

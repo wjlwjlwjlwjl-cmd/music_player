@@ -116,6 +116,7 @@ void Music::parse()
 
     if(player.mediaStatus() == QMediaPlayer::LoadedMedia)
     {
+        //处理歌曲相关文本信息
         QMediaMetaData data = player.metaData();
         musicName = data[QMediaMetaData::Title].toString();
         musicSinger = data[QMediaMetaData::Author].toString();
@@ -151,5 +152,7 @@ void Music::parse()
         {
             musicAlbum = "未知专辑";
         }
+
+
     }
 }

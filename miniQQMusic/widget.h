@@ -6,6 +6,7 @@
 #include <memory>
 #include <random>
 #include <volumetool.h>
+#include "musiclist.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -35,10 +36,13 @@ protected:
 private slots:
     void setStackWidgetIndex(int id);
 
+    void updateLikeMusicAndPage(bool, const QString&);
+
 private:
     Ui::Widget *ui;
     QPoint dragPosition;
     std::shared_ptr<QJsonArray> objArray;
     VolumeTool* volumeTool;
+    MusicList musicList;
 };
 #endif // WIDGET_H

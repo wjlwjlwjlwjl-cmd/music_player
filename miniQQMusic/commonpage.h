@@ -30,6 +30,10 @@ public:
     void addMusicToCommonPage(MusicList&);
 
     void refresh(MusicList&);
+
+signals:
+    void updateLikeMusic(bool, const QString);
+
 private:
     Ui::CommonPage *ui;
 

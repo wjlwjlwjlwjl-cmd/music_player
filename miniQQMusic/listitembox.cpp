@@ -75,4 +75,5 @@ void ListItemBox::onLikeBtnClicked()
 {
     isLike = !isLike;
     setLikeMusic(isLike);
+    emit setIsLike(isLike);
 }
