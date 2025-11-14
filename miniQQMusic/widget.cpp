@@ -25,6 +25,8 @@ Widget::Widget(QWidget *parent)
     initUi(); //初始化界面控件
 
     connectTheSlots();
+
+    initPlayer();
 }
 
 Widget::~Widget()
@@ -79,7 +81,13 @@ void Widget::connectTheSlots()
             setStackWidgetIndex(2);
             ui->localPage->refresh(musicList);
 
-            initPlayer();
+            for(auto& e : musicList)
+            {
+                playlist->addMedia(e.getMusicUrl());
+            }
+            currentIndex = 0;
+            ui->localPage->addMusicToPlaylist(musicList, playlist);
+            player->setSource(musicList.begin()->getMusicUrl());
         }
     });
 
@@ -97,6 +105,14 @@ void Widget::connectTheSlots()
     connect(ui->play, &QPushButton::clicked, this, [=](){
         onPlayMusic();
     });
+
+    connect(ui->playUp, &QPushButton::clicked, this, [=](){
+        onPlayUpClicked();
+    });
+
+    connect(ui->playDown, &QPushButton::clicked, this, [=](){
+        onPlayDownClicked();
+    });
 }
 
 void Widget::initPlayer()
@@ -107,13 +123,10 @@ void Widget::initPlayer()
     playlist = new QMediaPlaylist(this);
 
     //添加媒体播放源
-    player->setSource(musicList.begin()->getMusicUrl());
     player->setAudioOutput(output);
 
     //设置默认播放模式
     playlist->setPlaybackMode(QMediaPlaylist::Loop);
-
-    //将播放列表设置进播放对象当中
 
     //设置默认音量大小
     output->setVolume(0.2);
@@ -269,13 +282,46 @@ void Widget::onPlayMusic()
     if(player->playbackState() == QMediaPlayer::PlayingState)
     {
         player->pause();
+        ui->play->setStyleSheet("background-image: url(:/images/play3.png);background-position: center center;");
     }
     else if(player->playbackState() == QMediaPlayer::PausedState)
     {
         player->play();
+        //ui->play->setIcon(QIcon(":/images/play_on.png"));
+        ui->play->setStyleSheet("background-image: url(:/images/play_on.png);background-position: center center;");
     }
     else if(player->playbackState() == QMediaPlayer::StoppedState)
     {
         player->play();
+        //ui->play->setIcon(QIcon(":/images/play_on.png"));
+        ui->play->setStyleSheet("background-image: url(:/images/play_on.png);background-position: center center;");
+    }
+    else {
+        qDebug() << "error occurs in music playing";
     }
 }
+
+void Widget::onPlayUpClicked()
+{
+    currentIndex--;
+    if(currentIndex < 0)
+    {
+        currentIndex = playlist->mediaCount() - 1;
+    }
+    QUrl url = playlist->media(currentIndex);
+    player->setSource(url);
+    player->play();
+}
+
+void Widget::onPlayDownClicked()
+{
+    currentIndex++;
+    if(currentIndex > playlist->mediaCount())
+    {
+        currentIndex = 0;
+    }
+    QUrl url = playlist->media(currentIndex);
+    player->setSource(url);
+    player->play();
+}
+

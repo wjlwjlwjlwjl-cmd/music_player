@@ -45,6 +45,10 @@ private slots:
 
     void onPlayMusic();
 
+    void onPlayUpClicked();
+
+    void onPlayDownClicked();
+
 private:
     Ui::Widget *ui;
 
@@ -61,5 +65,7 @@ private:
     QAudioOutput* output;
 
     QMediaPlaylist* playlist;
+
+    int currentIndex;
 };
 #endif // WIDGET_H
