@@ -6,6 +6,9 @@
 #include <memory>
 #include <random>
 #include <volumetool.h>
+#include <QMediaPlayer>
+#include <QAudioOutput>
+#include "qmediaplaylist.h"
 #include "musiclist.h"
 
 QT_BEGIN_NAMESPACE
@@ -26,6 +29,8 @@ public:
 
     void connectTheSlots(); //处理槽函数链接
 
+    void InitPlayer(); //初始化歌曲播放相关对象
+
     QJsonArray& randomPiction(std::mt19937&);
 
 protected:
@@ -38,11 +43,23 @@ private slots:
 
     void updateLikeMusicAndPage(bool, const QString&);
 
+    void onPlayMusic();
+
 private:
     Ui::Widget *ui;
+
     QPoint dragPosition;
+
     std::shared_ptr<QJsonArray> objArray;
+
     VolumeTool* volumeTool;
-    MusicList musicList;
+
+    MusicList musicList; //程序用来组织歌曲文件的类
+
+    QMediaPlayer* player;
+
+    QAudioOutput* output;
+
+    QMediaPlaylist* playlist;
 };
 #endif // WIDGET_H

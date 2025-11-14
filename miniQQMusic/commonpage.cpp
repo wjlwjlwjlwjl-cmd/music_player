@@ -91,3 +91,19 @@ void CommonPage::refresh(MusicList& musiclist)
         //listItemBox->deleteLater();
     }
 }
+
+void CommonPage::addMusicToPlayerlist(MusicList &musicList, QMediaPlaylist *playlist)
+{
+    for(auto& music : musicList)
+    {
+        switch(pageType)
+        {
+        case LIKE_PAGE:
+            break;
+        case LOCAL_PAGE:
+            break;
+        case RECENT_PAGE:
+            break;
+        }
+    }
+}

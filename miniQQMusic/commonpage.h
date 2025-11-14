@@ -3,6 +3,7 @@
 
 #include <QWidget>
 #include "musiclist.h"
+#include "qmediaplaylist.h"
 
 namespace Ui {
 class CommonPage;
@@ -30,6 +31,9 @@ public:
     void addMusicToCommonPage(MusicList&);
 
     void refresh(MusicList&);
+
+    //将歌曲添加到播放列表中
+    void addMusicToPlayerlist(MusicList& musicList, QMediaPlaylist* playlist);
 
 signals:
     void updateLikeMusic(bool, const QString);

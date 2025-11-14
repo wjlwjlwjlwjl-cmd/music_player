@@ -12,6 +12,7 @@
 #include <QList>
 #include <QFileDialog>
 #include <memory>
+#include "qmediaplaylist.h"
 #include "volumetool.h"
 #include "musiclist.h"
 
@@ -21,7 +22,7 @@ Widget::Widget(QWidget *parent)
 {
     ui->setupUi(this);
 
-    initUi(); //construct the widget's surface;
+    initUi(); //初始化界面控件
 
     connectTheSlots();
 }
@@ -33,6 +34,7 @@ Widget::~Widget()
 
 void Widget::connectTheSlots()
 {
+    //页面切换
     connect(ui->recm, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
     connect(ui->like, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
     connect(ui->local, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
@@ -44,7 +46,11 @@ void Widget::connectTheSlots()
         ui->stackedWidget->setGeometry(this->geometry());
     });
     */
+
+    //最小化窗口
     connect(ui->min, &QPushButton::clicked, this, &Widget::showMinimized);
+
+    //音量调节框
     connect(ui->Volumn, &QPushButton::clicked, this, [=](){
         QPoint point = ui->Volumn->mapToGlobal(QPoint(0, 0));
         QPoint volumeLeftTop = point - QPoint(volumeTool->width()/2, volumeTool->height());
@@ -57,6 +63,7 @@ void Widget::connectTheSlots()
         volumeTool->show();
     });
 
+    //添加本地音乐
     connect(ui->addLocal, &QPushButton::clicked, this, [=](){
         QFileDialog* dialog = new QFileDialog(this);
         dialog->setWindowTitle("选择音乐");
@@ -74,6 +81,7 @@ void Widget::connectTheSlots()
         }
     });
 
+    //收藏按钮
     connect(ui->localPage, &CommonPage::updateLikeMusic, this, [=](bool isLike, const QString& musicId){
         ui->likePage->setMusicListType(PageType::LIKE_PAGE);
         updateLikeMusicAndPage(isLike, musicId);
@@ -82,6 +90,31 @@ void Widget::connectTheSlots()
     connect(ui->likePage, &CommonPage::updateLikeMusic, this, [=](bool isLike, const QString& musicId){
         updateLikeMusicAndPage(isLike, musicId);
     });
+
+    //播放按钮
+    connect(ui->play, &QPushButton::clicked, this, [=](){
+        onPlayMusic();
+    });
+}
+
+void Widget::InitPlayer()
+{
+    //初始化媒体播放类
+    player = new QMediaPlayer(this);
+    output = new QAudioOutput(this);
+    playlist = new QMediaPlaylist(this);
+
+    //添加媒体播放源
+    player->setSource(musicList.begin()->getMusicUrl());
+    player->setAudioOutput(output);
+
+    //设置默认播放模式
+    playlist->setPlaybackMode(QMediaPlaylist::Loop);
+
+    //将播放列表设置进播放对象当中
+
+    //设置默认音量大小
+    output->setVolume(0.2);
 }
 
 QJsonArray& Widget::randomPiction(std::mt19937& g)
@@ -215,6 +248,7 @@ void Widget::updateLikeMusicAndPage(bool isLike, const QString &musicId)
     ui->localPage->refresh(musicList);
 }
 
+
 void Widget::mouseMoveEvent(QMouseEvent* event)
 {
     if(Qt::LeftButton == event->buttons())
@@ -224,4 +258,11 @@ void Widget::mouseMoveEvent(QMouseEvent* event)
         return;
     }
     QWidget::mouseMoveEvent(event); //不需要重写的部分交给父类处理
+}
+
+////////////音乐播放相关////////////
+
+void Widget::onPlayMusic()
+{
+    player->play();
 }

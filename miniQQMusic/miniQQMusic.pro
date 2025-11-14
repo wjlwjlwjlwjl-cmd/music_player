@@ -16,6 +16,9 @@ SOURCES += \
     music.cpp \
     musiclist.cpp \
     musicslider.cpp \
+    qmediaplaylist.cpp \
+    qmediaplaylist_p.cpp \
+    qplaylistfileparser.cpp \
     recbox.cpp \
     recboxitem.cpp \
     volumetool.cpp \
@@ -28,6 +31,9 @@ HEADERS += \
     music.h \
     musiclist.h \
     musicslider.h \
+    qmediaplaylist.h \
+    qmediaplaylist_p.h \
+    qplaylistfileparser.h \
     recbox.h \
     recboxitem.h \
     volumetool.h \
