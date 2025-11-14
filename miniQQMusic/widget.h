@@ -29,7 +29,7 @@ public:
 
     void connectTheSlots(); //处理槽函数链接
 
-    void InitPlayer(); //初始化歌曲播放相关对象
+    void initPlayer(); //初始化歌曲播放相关对象
 
     QJsonArray& randomPiction(std::mt19937&);
 

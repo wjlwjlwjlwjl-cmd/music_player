@@ -92,18 +92,29 @@ void CommonPage::refresh(MusicList& musiclist)
     }
 }
 
-void CommonPage::addMusicToPlayerlist(MusicList &musicList, QMediaPlaylist *playlist)
+void CommonPage::addMusicToPlaylist(MusicList &musicList, QMediaPlaylist *playlist)
 {
     for(auto& music : musicList)
     {
         switch(pageType)
         {
         case LIKE_PAGE:
+            if(music.getIsLike())
+            {
+                playlist->addMedia(music.getMusicUrl());
+            }
             break;
         case LOCAL_PAGE:
+            playlist->addMedia(music.getMusicUrl());
             break;
         case RECENT_PAGE:
+            if(music.getIsHistory())
+            {
+                playlist->addMedia(music.getMusicUrl());
+            }
             break;
+        default:
+            qDebug() << "尚未支持";
         }
     }
 }

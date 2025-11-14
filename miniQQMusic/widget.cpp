@@ -78,6 +78,8 @@ void Widget::connectTheSlots()
             ui->stackedWidget->setCurrentIndex(2);
             setStackWidgetIndex(2);
             ui->localPage->refresh(musicList);
+
+            initPlayer();
         }
     });
 
@@ -97,7 +99,7 @@ void Widget::connectTheSlots()
     });
 }
 
-void Widget::InitPlayer()
+void Widget::initPlayer()
 {
     //初始化媒体播放类
     player = new QMediaPlayer(this);
@@ -121,15 +123,15 @@ QJsonArray& Widget::randomPiction(std::mt19937& g)
 {
     QVector<QString> vecImageName1;
     vecImageName1 << "001.png" << "003.png" << "004.png"
-                     << "005.png" << "006.png" << "007.png" << "008.png"
-                     << "009.png" << "010.png" << "011.png" << "012.png"
-                     << "013.png" << "014.png" << "015.png" << "016.png"
-                     << "017.png" << "018.png" << "019.png" << "020.png"
-                     << "021.png" << "022.png" << "023.png" << "024.png"
-                     << "025.png" << "026.png" << "027.png" << "028.png"
-                     << "029.png" << "030.png" << "031.png" << "032.png"
-                     << "033.png" << "034.png" << "035.png" << "036.png"
-                     << "037.png" << "038.png" << "039.png" << "040.png";
+                  << "005.png" << "006.png" << "007.png" << "008.png"
+                  << "009.png" << "010.png" << "011.png" << "012.png"
+                  << "013.png" << "014.png" << "015.png" << "016.png"
+                  << "017.png" << "018.png" << "019.png" << "020.png"
+                  << "021.png" << "022.png" << "023.png" << "024.png"
+                  << "025.png" << "026.png" << "027.png" << "028.png"
+                  << "029.png" << "030.png" << "031.png" << "032.png"
+                  << "033.png" << "034.png" << "035.png" << "036.png"
+                  << "037.png" << "038.png" << "039.png" << "040.png";
     std::shuffle(vecImageName1.begin(), vecImageName1.end(), g);
 
     //这里好像不支持使用std::random_shuffle，记着取得时候随机取
@@ -264,5 +266,16 @@ void Widget::mouseMoveEvent(QMouseEvent* event)
 
 void Widget::onPlayMusic()
 {
-    player->play();
+    if(player->playbackState() == QMediaPlayer::PlayingState)
+    {
+        player->pause();
+    }
+    else if(player->playbackState() == QMediaPlayer::PausedState)
+    {
+        player->play();
+    }
+    else if(player->playbackState() == QMediaPlayer::StoppedState)
+    {
+        player->play();
+    }
 }

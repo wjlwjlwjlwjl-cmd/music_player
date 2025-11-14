@@ -33,7 +33,7 @@ public:
     void refresh(MusicList&);
 
     //将歌曲添加到播放列表中
-    void addMusicToPlayerlist(MusicList& musicList, QMediaPlaylist* playlist);
+    void addMusicToPlaylist(MusicList& musicList, QMediaPlaylist* playlist);
 
 signals:
     void updateLikeMusic(bool, const QString);
