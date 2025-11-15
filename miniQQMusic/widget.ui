@@ -819,7 +819,7 @@ QPushButton:hover
                       </size>
                      </property>
                      <property name="styleSheet">
-                      <string notr="true">background-image: url(:/images/shuffle_2.png);
+                      <string notr="true">background-image: url(:/images/order_play.png);
 background-position: center center</string>
                      </property>
                      <property name="text">
@@ -892,7 +892,7 @@ background-position: center center;</string>
 background-position: center center</string>
                      </property>
                      <property name="text">
-                      <string>&gt;</string>
+                      <string/>
                      </property>
                     </widget>
                    </item>

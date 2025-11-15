@@ -17,6 +17,12 @@ class Widget;
 }
 QT_END_NAMESPACE
 
+enum PlayBackMode{
+    Loop,
+    Random,
+    CurrentItemInLoop
+};
+
 class Widget : public QWidget
 {
     Q_OBJECT
@@ -33,6 +39,10 @@ public:
 
     QJsonArray& randomPiction(std::mt19937&);
 
+    void setPlayBackMode(int);
+
+    int getPlayBackMode();
+
 protected:
     void mouseMoveEvent(QMouseEvent* event); //处理鼠标左键调整窗口位置
 
@@ -45,9 +55,11 @@ private slots:
 
     void onPlayMusic();
 
-    void onPlayUpClicked();
+    void playUp();
 
-    void onPlayDownClicked();
+    void playDown();
+
+    void onPlayBackModeClicked();
 
 private:
     Ui::Widget *ui;
@@ -67,5 +79,7 @@ private:
     QMediaPlaylist* playlist;
 
     int currentIndex;
+
+    int playBackMode = Loop;
 };
 #endif // WIDGET_H

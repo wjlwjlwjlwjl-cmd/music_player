@@ -107,11 +107,16 @@ void Widget::connectTheSlots()
     });
 
     connect(ui->playUp, &QPushButton::clicked, this, [=](){
-        onPlayUpClicked();
+        playUp();
     });
 
     connect(ui->playDown, &QPushButton::clicked, this, [=](){
-        onPlayDownClicked();
+        playDown();
+    });
+
+    //切换播放模式
+    connect(ui->playMode, &QPushButton::clicked, this, [=](){
+        onPlayBackModeClicked();
     });
 }
 
@@ -122,14 +127,17 @@ void Widget::initPlayer()
     output = new QAudioOutput(this);
     playlist = new QMediaPlaylist(this);
 
+    //设置默认的播放模式
+    playBackMode = Loop;
+    ui->playMode->setToolTip("列表循环");
+
     //添加媒体播放源
     player->setAudioOutput(output);
 
-    //设置默认播放模式
-    playlist->setPlaybackMode(QMediaPlaylist::Loop);
-
     //设置默认音量大小
     output->setVolume(0.2);
+
+    srand(0);
 }
 
 QJsonArray& Widget::randomPiction(std::mt19937& g)
@@ -161,6 +169,16 @@ QJsonArray& Widget::randomPiction(std::mt19937& g)
     }
 
     return *objArray;
+}
+
+void Widget::setPlayBackMode(int playBackMode)
+{
+    this->playBackMode = playBackMode;
+}
+
+int Widget::getPlayBackMode()
+{
+    return playBackMode;
 }
 
 void Widget::initUi()
@@ -301,27 +319,93 @@ void Widget::onPlayMusic()
     }
 }
 
-void Widget::onPlayUpClicked()
+void Widget::playUp()
 {
-    currentIndex--;
-    if(currentIndex < 0)
+    if(playBackMode == Loop)
     {
-        currentIndex = playlist->mediaCount() - 1;
+        currentIndex++;
+        if(currentIndex > playlist->mediaCount())
+        {
+            currentIndex = 0;
+        }
+        QUrl url = playlist->media(currentIndex);
+        player->setSource(url);
+        player->play();
     }
-    QUrl url = playlist->media(currentIndex);
-    player->setSource(url);
-    player->play();
+    else if(playBackMode == Random)
+    {
+        currentIndex = rand() % (playlist->mediaCount());
+        QUrl url = playlist->media(currentIndex);
+        player->setSource(url);
+        player->play();
+    }
+    else if(playBackMode == CurrentItemInLoop)
+    {
+        QUrl url = playlist->media(currentIndex);
+        player->setSource(url);
+        player->play();
+    }
+    ui->play->setStyleSheet("background-image: url(:/images/play_on.png);background-position: center center;");
 }
 
-void Widget::onPlayDownClicked()
-{
-    currentIndex++;
-    if(currentIndex > playlist->mediaCount())
+void Widget::playDown()
+{   
+    if(playBackMode == Loop)
     {
-        currentIndex = 0;
+        currentIndex--;
+        if(currentIndex < 0)
+        {
+            currentIndex = playlist->mediaCount() - 1;
+        }
+        QUrl url = playlist->media(currentIndex);
+        player->setSource(url);
+        player->play();
     }
-    QUrl url = playlist->media(currentIndex);
-    player->setSource(url);
-    player->play();
+    else if(playBackMode == Random)
+    {
+        currentIndex = rand() % (playlist->mediaCount());
+        QUrl url = playlist->media(currentIndex);
+        player->setSource(url);
+        player->play();
+    }
+    else if(playBackMode == CurrentItemInLoop)
+    {
+        QUrl url = playlist->media(currentIndex);
+        player->setSource(url);
+        player->play();
+    }
+    ui->play->setStyleSheet("background-image: url(:/images/play_on.png);background-position: center center;");
+}
+
+void Widget::onPlayBackModeClicked()
+{
+    //列表循环---> 单圈循环---> 随机播放
+    //根据当前播放模式，切换下一个播放模式（默认是循环播放）
+    if(playBackMode == Loop)
+    {
+        playBackMode = CurrentItemInLoop;
+        ui->playMode->setStyleSheet("background-image:url(:/images/single_play.png); background-position: center center");
+        ui->playMode->setToolTip("单曲循环");
+    }
+    else if(playBackMode == CurrentItemInLoop)
+    {
+        playBackMode = Random;
+        ui->playMode->setStyleSheet("background-image:url(:/images/shuffle_2.png); background-position: center center");
+        ui->playMode->setToolTip("随机播放");
+    }
+    else if(playBackMode == Random)
+    {
+        playBackMode = Loop;
+        ui->playMode->setStyleSheet("background-image:url(:/images/order_play.png); background-position: center center");
+        ui->playMode->setToolTip("列表循环");
+    }
+    else
+    {
+        qDebug() << "Unknown playbackmode";
+    }
+
+    //设置tooptip提示
+
+    //更改窗口图标
 }
 
