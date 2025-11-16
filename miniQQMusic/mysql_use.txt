@@ -1,0 +1,77 @@
+#include <iostream>
+#include <mysql/mysql.h>
+#include <string>
+#include <unistd.h>
+
+using namespace std;
+
+const string host = "localhost";
+const string user = "connector";
+const string passwd = "8992567";
+const string db = "rootDB";
+unsigned int port = 8080;
+
+int main()
+{
+    //检验是否成功介入mysql库
+    //cout << "//mysql client version: " << mysql_get_client_info() << endl;
+    
+    MYSQL* my = mysql_init(nullptr); //初始化mysql对象
+
+    //链接数据库
+    if(mysql_real_connect(my, host.c_str(), user.c_str(), passwd.c_str(), db.c_str(), 0, nullptr, 0) == nullptr)
+    {
+        cout << "connect error" << endl;
+        return 2;
+    }    
+    cout << "connect success" << endl;
+
+    //进行mysql操作
+    string sql;
+    mysql_set_character_set(my, "utf8"); //设置默认的链接编码，默认是latin1
+
+    //sql = "update user set name = 'wangwu' where id = 1";
+    sql = "select*from user";
+    int n = mysql_query(my, sql.c_str());
+    if(n == 0)
+        cout << "sucess" << endl;
+    else
+        cout << "fail" << endl;
+
+    //转储到mysql结果集
+    MYSQL_RES* res = mysql_store_result(my);
+    if(res == nullptr)
+    {
+        cout << "store result fail" << endl;
+        return 4;
+    }
+    //获取行和列
+    int rows = mysql_num_rows(res);
+    int fields = mysql_num_fields(res);
+    cout << "rows: " << rows << " fields: " << fields << endl;
+
+    //获取属性
+    MYSQL_FIELD* field_array = mysql_fetch_fields(res);
+    cout << field_array[0].db << "\t" << field_array[0].table << endl;
+    for(int i = 0; i < fields; i++)
+    {
+        cout << field_array[i].name << "\t";
+    }
+    cout << endl;
+
+    //获取内容
+    for(int i = 0; i < rows; i++)
+    {
+        MYSQL_ROW row = mysql_fetch_row(res); //其实就是包装的char**
+        for(int j = 0; j < fields; j++)
+        {
+            cout << row[j] << "\t";
+        }
+        cout << endl;
+    }
+
+    mysql_free_result(res);//释放结果集，但前提是他已经被mysql_store_result过
+    mysql_close(my);//关闭mysql对象
+    
+    return 0;
+}
