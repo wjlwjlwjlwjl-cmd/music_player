@@ -20,14 +20,6 @@ public:
 
     void setLikeMusic(bool isLike);
 
-    void enterEvent(QEnterEvent* event);
-
-    void leaveEvent(QEvent* event);
-
-    void mousePressEvent(QMouseEvent* event);
-
-    void mouseReleaseEvent(QMouseEvent* event);
-
     void setMusicNameLabel(const QString&);
 
     void setMusicSingerLabel(const QString&);
@@ -36,11 +28,19 @@ public:
 
     void onLikeBtnClicked();
 
+    void setUrl(QUrl);
+protected:
+    void enterEvent(QEnterEvent* event);
+
+    void leaveEvent(QEvent* event);
+
 signals:
     void setIsLike(bool);
 
 private:
     Ui::ListItemBox *ui;
+
+    QUrl musicUrl;
 
     bool isLike;
 };

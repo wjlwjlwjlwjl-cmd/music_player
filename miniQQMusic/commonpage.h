@@ -38,6 +38,10 @@ public:
 signals:
     void updateLikeMusic(bool, const QString);
 
+    void playAll(PageType);
+
+    void playMusicByIndex(CommonPage*, int);
+
 private:
     Ui::CommonPage *ui;
 

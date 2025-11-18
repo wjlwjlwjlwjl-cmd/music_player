@@ -44,18 +44,6 @@ void ListItemBox::leaveEvent(QEvent *event)
     setStyleSheet("color:black;");
 }
 
-void ListItemBox::mousePressEvent(QMouseEvent *event)
-{
-    (void)event;
-    setStyleSheet("background-color:#1ecd97; color:black;");
-}
-
-void ListItemBox::mouseReleaseEvent(QMouseEvent *event)
-{
-    (void)event;
-    setStyleSheet("color:black");
-}
-
 void ListItemBox::setMusicNameLabel(const QString & name)
 {
     ui->musicNameLabel->setText(name);
@@ -76,4 +64,9 @@ void ListItemBox::onLikeBtnClicked()
     isLike = !isLike;
     setLikeMusic(isLike);
     emit setIsLike(isLike);
+}
+
+void ListItemBox::setUrl(QUrl url)
+{
+    musicUrl = url;
 }

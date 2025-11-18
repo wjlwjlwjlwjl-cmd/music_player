@@ -2,6 +2,8 @@
 #include "ui_commonpage.h"
 
 #include <QDebug>
+#include <QModelIndex>
+#include <QListWidget>
 #include "listitembox.h"
 
 CommonPage::CommonPage(QWidget *parent)
@@ -11,6 +13,17 @@ CommonPage::CommonPage(QWidget *parent)
     ui->setupUi(this);
 
     ui->pageMusicList->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+
+    connect(ui->playButton, &QPushButton::clicked, this, [=](){
+        emit playAll(pageType);
+        qDebug() << "&&&&&&&&&&&&&&&&&&&&";
+    });
+
+    qDebug() << "-------------------------";
+    connect(ui->pageMusicList, &QListWidget::doubleClicked, this, [=](const QModelIndex& index){
+        emit playMusicByIndex(this, index.row());
+        qDebug() << "************play by double click***********";
+    });
 }
 
 CommonPage::~CommonPage()
@@ -59,8 +72,7 @@ void CommonPage::addMusicToCommonPage(MusicList& musiclist)
     }
 }
 
-//更新pageMusicList中的组件
-void CommonPage::refresh(MusicList& musiclist)
+void CommonPage::refresh(MusicList & musiclist)
 {
     addMusicToCommonPage(musiclist);
 
@@ -76,6 +88,7 @@ void CommonPage::refresh(MusicList& musiclist)
         listItemBox->setMusicSingerLabel(it->getMusicSinger());
         listItemBox->setMusicAlbumLabel(it->getMusicAlbum());
         listItemBox->setLikeMusic(it->getIsLike());
+        listItemBox->setUrl(musicId);
 
         ui->pageMusicList->setItemWidget(item, listItemBox);
         //将repaint时间放在Qt的时间循环队列中，然后返回，没有立马处理
@@ -91,6 +104,9 @@ void CommonPage::refresh(MusicList& musiclist)
         //listItemBox->deleteLater();
     }
 }
+
+//更新pageMusicList中的组件
+
 
 void CommonPage::addMusicToPlaylist(MusicList &musicList, QMediaPlaylist *playlist)
 {

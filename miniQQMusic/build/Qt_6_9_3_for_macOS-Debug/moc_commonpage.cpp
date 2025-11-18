@@ -40,13 +40,25 @@ template <> constexpr inline auto CommonPage::qt_create_metaobjectdata<qt_meta_t
     QtMocHelpers::StringRefStorage qt_stringData {
         "CommonPage",
         "updateLikeMusic",
-        ""
+        "",
+        "playAll",
+        "PageType",
+        "playMusicByIndex",
+        "CommonPage*"
     };
 
     QtMocHelpers::UintData qt_methods {
         // Signal 'updateLikeMusic'
         QtMocHelpers::SignalData<void(bool, const QString)>(1, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::Bool, 2 }, { QMetaType::QString, 2 },
+        }}),
+        // Signal 'playAll'
+        QtMocHelpers::SignalData<void(PageType)>(3, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 4, 2 },
+        }}),
+        // Signal 'playMusicByIndex'
+        QtMocHelpers::SignalData<void(CommonPage *, int)>(5, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 6, 2 }, { QMetaType::Int, 2 },
         }}),
     };
     QtMocHelpers::UintData qt_properties {
@@ -72,11 +84,29 @@ void CommonPage::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
         case 0: _t->updateLikeMusic((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[2]))); break;
+        case 1: _t->playAll((*reinterpret_cast< std::add_pointer_t<PageType>>(_a[1]))); break;
+        case 2: _t->playMusicByIndex((*reinterpret_cast< std::add_pointer_t<CommonPage*>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2]))); break;
         default: ;
+        }
+    }
+    if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
+        switch (_id) {
+        default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+        case 2:
+            switch (*reinterpret_cast<int*>(_a[1])) {
+            default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+            case 0:
+                *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< CommonPage* >(); break;
+            }
+            break;
         }
     }
     if (_c == QMetaObject::IndexOfMethod) {
         if (QtMocHelpers::indexOfMethod<void (CommonPage::*)(bool , const QString )>(_a, &CommonPage::updateLikeMusic, 0))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (CommonPage::*)(PageType )>(_a, &CommonPage::playAll, 1))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (CommonPage::*)(CommonPage * , int )>(_a, &CommonPage::playMusicByIndex, 2))
             return;
     }
 }
@@ -100,14 +130,14 @@ int CommonPage::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 1)
+        if (_id < 3)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 1;
+        _id -= 3;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 1)
-            *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 1;
+        if (_id < 3)
+            qt_static_metacall(this, _c, _id, _a);
+        _id -= 3;
     }
     return _id;
 }
@@ -116,5 +146,17 @@ int CommonPage::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 void CommonPage::updateLikeMusic(bool _t1, const QString _t2)
 {
     QMetaObject::activate<void>(this, &staticMetaObject, 0, nullptr, _t1, _t2);
+}
+
+// SIGNAL 1
+void CommonPage::playAll(PageType _t1)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 1, nullptr, _t1);
+}
+
+// SIGNAL 2
+void CommonPage::playMusicByIndex(CommonPage * _t1, int _t2)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 2, nullptr, _t1, _t2);
 }
 QT_WARNING_POP

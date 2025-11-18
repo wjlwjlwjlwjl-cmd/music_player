@@ -118,6 +118,16 @@ void Widget::connectTheSlots()
     connect(ui->playMode, &QPushButton::clicked, this, [=](){
         onPlayBackModeClicked();
     });
+
+    //全部播放
+    connect(ui->likePage, &CommonPage::playAll, this, &Widget::onPlayAll);
+    connect(ui->localPage, &CommonPage::playAll, this, &Widget::onPlayAll);
+    connect(ui->recentPage, &CommonPage::playAll, this, &Widget::onPlayAll);
+
+    //双击播放
+    connect(ui->likePage, &CommonPage::playMusicByIndex, this, &Widget::playClickedMusic);
+    connect(ui->localPage, &CommonPage::playMusicByIndex, this, &Widget::playClickedMusic);
+    connect(ui->recentPage, &CommonPage::playMusicByIndex, this, &Widget::playClickedMusic);
 }
 
 void Widget::initPlayer()
@@ -324,10 +334,12 @@ void Widget::playUp()
     if(playBackMode == Loop)
     {
         currentIndex++;
-        if(currentIndex > playlist->mediaCount())
+        if(currentIndex > playlist->mediaCount() - 1)
         {
             currentIndex = 0;
         }
+        qDebug() << "currentIndex" << currentIndex;
+        qDebug() << "mediaCount" << playlist->mediaCount();
         QUrl url = playlist->media(currentIndex);
         player->setSource(url);
         player->play();
@@ -407,5 +419,47 @@ void Widget::onPlayBackModeClicked()
     //设置tooptip提示
 
     //更改窗口图标
+}
+
+void Widget::onPlayAll(PageType pageType)
+{
+    CommonPage* page;
+
+    switch(pageType)
+    {
+    case LIKE_PAGE:
+        page = ui->likePage;
+        break;
+    case LOCAL_PAGE:
+        page = ui->localPage;
+        break;
+    case RECENT_PAGE:
+        page = ui->recentPage;
+        break;
+    default:
+        qDebug() << "未支持的全部播放模式";
+    }
+
+    playAllOnCommonPage(page, 0);
+    ui->play->setStyleSheet("background-image: url(:/images/play_on.png);background-position: center center;");
+}
+
+void Widget::playAllOnCommonPage(CommonPage* page, int index)
+{
+    playlist->clear();
+    page->addMusicToPlaylist(musicList, playlist);
+    player->setSource(playlist->media(index));
+
+    playBackMode = Loop;
+    currentIndex = index;
+    player->play();
+}
+
+
+void Widget::playClickedMusic(CommonPage* page, int index)
+{
+    //qDebug() << "******&^%&*(*&^%$^&*()";
+    playAllOnCommonPage(page, index);
+    ui->play->setStyleSheet("background-image: url(:/images/play_on.png);background-position: center center;");
 }
 

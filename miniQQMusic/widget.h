@@ -10,6 +10,7 @@
 #include <QAudioOutput>
 #include "qmediaplaylist.h"
 #include "musiclist.h"
+#include "commonpage.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -60,6 +61,12 @@ private slots:
     void playDown();
 
     void onPlayBackModeClicked();
+
+    void onPlayAll(PageType);
+
+    void playAllOnCommonPage(CommonPage*, int);
+
+    void playClickedMusic(CommonPage*, int);
 
 private:
     Ui::Widget *ui;
