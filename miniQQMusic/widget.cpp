@@ -131,6 +131,9 @@ void Widget::connectTheSlots()
     connect(ui->likePage, &CommonPage::playMusicByIndex, this, &Widget::playClickedMusic);
     connect(ui->localPage, &CommonPage::playMusicByIndex, this, &Widget::playClickedMusic);
     connect(ui->recentPage, &CommonPage::playMusicByIndex, this, &Widget::playClickedMusic);
+
+    //静音
+    connect(volumeTool, &VolumeTool::silient, this, &Widget::setPlayerSilient);
 }
 
 void Widget::initPlayer()
@@ -207,6 +210,18 @@ void Widget::setRecentMusic(int index)
         it->setIsHistory(true);
     }
     ui->recentPage->refresh(musicList);
+}
+
+void Widget::setPlayerSilient(bool silient)
+{
+    if(silient)
+    {
+        output->setMuted(true);
+    }
+    else
+    {
+        output->setMuted(false);
+    }
 }
 
 void Widget::initUi()

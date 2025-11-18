@@ -16,9 +16,13 @@ public:
     ~VolumeTool();
 
     void paintEvent(QPaintEvent* event);
+signals:
+    void silient(bool);
 
 private:
     Ui::VolumeTool *ui;
+
+    bool isMuted;
 };
 
 #endif // VOLUMETOOL_H

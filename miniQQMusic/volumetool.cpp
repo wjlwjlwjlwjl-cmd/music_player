@@ -7,24 +7,35 @@
 VolumeTool::VolumeTool(QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::VolumeTool)
+    , isMuted(false)
 {
     ui->setupUi(this);
+
+    ui->silenceBtn->setIcon(QIcon(":/images/volumn.png"));
 
     setWindowFlags(Qt::Popup|Qt::FramelessWindowHint);
 
     setAttribute(Qt::WA_TranslucentBackground);
 
-    /*
-    QGraphicsDropShadowEffect* shadowEffect = new QGraphicsDropShadowEffect(this);
-    shadowEffect->setColor("#efefef");
-    shadowEffect->setBlurRadius(10);
-    this->setGraphicsEffect(shadowEffect);
-    */
-
     ui->volumeRatio->setText("20%");
     QRect rect = ui->outLine->geometry();
     ui->outLine->setGeometry(rect.x(), rect.height() - 36 + 25, rect.width(), 36);
     ui->sliderBtn->move(ui->sliderBtn->x(), ui->outLine->y() - ui->sliderBtn->height() / 2);
+
+    connect(ui->silenceBtn, &QPushButton::clicked, this, [=](){
+        isMuted = !isMuted;
+
+        if(isMuted)
+            {
+            ui->silenceBtn->setIcon(QIcon(":/images/silent.png"));
+        }
+        else
+            {
+            ui->silenceBtn->setIcon(QIcon(":/images/volumn.png"));
+        }
+
+        emit silient(isMuted);
+    });
 }
 
 VolumeTool::~VolumeTool()
