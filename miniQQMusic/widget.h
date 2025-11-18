@@ -44,6 +44,8 @@ public:
 
     int getPlayBackMode();
 
+    void setRecentMusic(int index);
+
 protected:
     void mouseMoveEvent(QMouseEvent* event); //处理鼠标左键调整窗口位置
 
@@ -84,6 +86,8 @@ private:
     QAudioOutput* output;
 
     QMediaPlaylist* playlist;
+
+    CommonPage* currentPage;
 
     int currentIndex;
 

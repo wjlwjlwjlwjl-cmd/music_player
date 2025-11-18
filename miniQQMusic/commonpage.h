@@ -35,6 +35,7 @@ public:
     //将歌曲添加到播放列表中
     void addMusicToPlaylist(MusicList& musicList, QMediaPlaylist* playlist);
 
+    const QString& getMusicByIndex(int);
 signals:
     void updateLikeMusic(bool, const QString);
 

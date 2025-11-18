@@ -134,3 +134,12 @@ void CommonPage::addMusicToPlaylist(MusicList &musicList, QMediaPlaylist *playli
         }
     }
 }
+
+const QString &CommonPage::getMusicByIndex(int index)
+{
+    if(index > musicOfPage.size())
+    {
+        return "";
+    }
+    return musicOfPage[index];
+}

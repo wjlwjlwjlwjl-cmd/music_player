@@ -93,11 +93,14 @@ void Widget::connectTheSlots()
 
     //收藏按钮
     connect(ui->localPage, &CommonPage::updateLikeMusic, this, [=](bool isLike, const QString& musicId){
-        ui->likePage->setMusicListType(PageType::LIKE_PAGE);
         updateLikeMusicAndPage(isLike, musicId);
     });
 
     connect(ui->likePage, &CommonPage::updateLikeMusic, this, [=](bool isLike, const QString& musicId){
+        updateLikeMusicAndPage(isLike, musicId);
+    });
+
+    connect(ui->recentPage, &CommonPage::updateLikeMusic, this, [=](bool isLike, const QString& musicId){
         updateLikeMusicAndPage(isLike, musicId);
     });
 
@@ -191,6 +194,21 @@ int Widget::getPlayBackMode()
     return playBackMode;
 }
 
+void Widget::setRecentMusic(int index)
+{
+    const QString recentMusic = currentPage->getMusicByIndex(index);
+    if(recentMusic == "")
+    {
+        return;
+    }
+    auto it = musicList.findMusicByMusicId(recentMusic);
+    if(it != musicList.end())
+    {
+        it->setIsHistory(true);
+    }
+    ui->recentPage->refresh(musicList);
+}
+
 void Widget::initUi()
 {
     //设置窗口标题
@@ -239,7 +257,7 @@ void Widget::initUi()
     ui->likePage->setMusicListType(PageType::LIKE_PAGE);
     ui->likePage->setCommonPageUi("我喜欢", ":/images/ilikebg.png");
 
-    ui->likePage->setMusicListType(PageType::LOCAL_PAGE);
+    ui->localPage->setMusicListType(PageType::LOCAL_PAGE);
     ui->localPage->setCommonPageUi("本地音乐", ":/images/localbg.png");
 
     ui->recentPage->setMusicListType(PageType::RECENT_PAGE);
@@ -289,6 +307,7 @@ void Widget::updateLikeMusicAndPage(bool isLike, const QString &musicId)
         it->setIsLike(isLike);
     ui->likePage->refresh(musicList);
     ui->localPage->refresh(musicList);
+    ui->recentPage->refresh(musicList);
 }
 
 
@@ -338,6 +357,7 @@ void Widget::playUp()
         {
             currentIndex = 0;
         }
+        setRecentMusic(currentIndex);
         qDebug() << "currentIndex" << currentIndex;
         qDebug() << "mediaCount" << playlist->mediaCount();
         QUrl url = playlist->media(currentIndex);
@@ -347,6 +367,7 @@ void Widget::playUp()
     else if(playBackMode == Random)
     {
         currentIndex = rand() % (playlist->mediaCount());
+        setRecentMusic(currentIndex);
         QUrl url = playlist->media(currentIndex);
         player->setSource(url);
         player->play();
@@ -369,6 +390,7 @@ void Widget::playDown()
         {
             currentIndex = playlist->mediaCount() - 1;
         }
+        setRecentMusic(currentIndex);
         QUrl url = playlist->media(currentIndex);
         player->setSource(url);
         player->play();
@@ -377,6 +399,7 @@ void Widget::playDown()
     {
         currentIndex = rand() % (playlist->mediaCount());
         QUrl url = playlist->media(currentIndex);
+        setRecentMusic(currentIndex);
         player->setSource(url);
         player->play();
     }
@@ -446,6 +469,7 @@ void Widget::onPlayAll(PageType pageType)
 
 void Widget::playAllOnCommonPage(CommonPage* page, int index)
 {
+    currentPage = page;
     playlist->clear();
     page->addMusicToPlaylist(musicList, playlist);
     player->setSource(playlist->media(index));
@@ -453,6 +477,8 @@ void Widget::playAllOnCommonPage(CommonPage* page, int index)
     playBackMode = Loop;
     currentIndex = index;
     player->play();
+
+    setRecentMusic(currentIndex);
 }
 
 
