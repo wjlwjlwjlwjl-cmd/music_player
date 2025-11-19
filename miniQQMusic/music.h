@@ -2,6 +2,8 @@
 #define MUSIC_H
 
 #include <QUrl>
+#include <QImage>
+#include <QVariant>
 
 class Music
 {
@@ -26,6 +28,7 @@ public:
     bool getIsHistory() const;
     const QUrl& getMusicUrl() const;
     const QString& getMusicId() const;
+    const QVariant& getMusicCover();
 
 private:
     void parse();
@@ -41,6 +44,7 @@ private:
     bool isLike;
     bool isHistroy;
     QUrl musicUrl;
+    QVariant musicCover;
 };
 
 #endif // MUSIC_H

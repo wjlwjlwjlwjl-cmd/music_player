@@ -143,3 +143,20 @@ const QString &CommonPage::getMusicByIndex(int index)
     }
     return musicOfPage[index];
 }
+
+void CommonPage::updateMusicCover(QVariant imageVariant)
+{
+
+    if(imageVariant.isValid())
+    {
+        QImage image = imageVariant.value<QImage>();
+        ui->musicImageLabel->setPixmap(QPixmap::fromImage(image));
+    }
+    else
+    {
+        qDebug() << "no cover***************8";
+        QString path(":/images/non-music.png");
+        ui->musicImageLabel->setPixmap(path);
+    }
+    ui->musicImageLabel->setScaledContents(true);
+}

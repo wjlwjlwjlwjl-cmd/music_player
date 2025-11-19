@@ -87,9 +87,9 @@ public:
     QHBoxLayout *horizontalLayout_6;
     QWidget *play_1;
     QGridLayout *gridLayout;
-    QLabel *musicCover;
-    QLabel *musicName;
     QLabel *musicSinger;
+    QLabel *musicName;
+    QLabel *musicCover;
     QWidget *play_2;
     QWidget *play_4;
     QHBoxLayout *horizontalLayout_7;
@@ -439,11 +439,11 @@ public:
         play_1->setStyleSheet(QString::fromUtf8(""));
         gridLayout = new QGridLayout(play_1);
         gridLayout->setObjectName("gridLayout");
-        musicCover = new QLabel(play_1);
-        musicCover->setObjectName("musicCover");
-        musicCover->setStyleSheet(QString::fromUtf8("color:black"));
+        musicSinger = new QLabel(play_1);
+        musicSinger->setObjectName("musicSinger");
+        musicSinger->setStyleSheet(QString::fromUtf8("color:blcak"));
 
-        gridLayout->addWidget(musicCover, 0, 0, 2, 1);
+        gridLayout->addWidget(musicSinger, 1, 1, 1, 1);
 
         musicName = new QLabel(play_1);
         musicName->setObjectName("musicName");
@@ -451,11 +451,13 @@ public:
 
         gridLayout->addWidget(musicName, 0, 1, 1, 1);
 
-        musicSinger = new QLabel(play_1);
-        musicSinger->setObjectName("musicSinger");
-        musicSinger->setStyleSheet(QString::fromUtf8("color:blcak"));
+        musicCover = new QLabel(play_1);
+        musicCover->setObjectName("musicCover");
+        musicCover->setMinimumSize(QSize(36, 0));
+        musicCover->setMaximumSize(QSize(36, 16777215));
+        musicCover->setStyleSheet(QString::fromUtf8("color:black"));
 
-        gridLayout->addWidget(musicSinger, 1, 1, 1, 1);
+        gridLayout->addWidget(musicCover, 0, 0, 2, 1);
 
 
         horizontalLayout_6->addWidget(play_1);
@@ -621,9 +623,9 @@ public:
         recmText->setText(QCoreApplication::translate("Widget", "\346\216\250\350\215\220", nullptr));
         recMusicToday->setText(QCoreApplication::translate("Widget", "\344\273\212\346\227\245\344\270\272\344\275\240\346\216\250\350\215\220", nullptr));
         musicSupply->setText(QCoreApplication::translate("Widget", "\344\275\240\347\232\204\351\237\263\344\271\220\350\241\245\347\273\231", nullptr));
-        musicCover->setText(QCoreApplication::translate("Widget", "\345\233\276\347\211\207", nullptr));
-        musicName->setText(QCoreApplication::translate("Widget", "\346\255\214\345\220\215", nullptr));
         musicSinger->setText(QCoreApplication::translate("Widget", "\346\255\214\346\211\213", nullptr));
+        musicName->setText(QCoreApplication::translate("Widget", "\346\255\214\345\220\215", nullptr));
+        musicCover->setText(QCoreApplication::translate("Widget", "\345\233\276\347\211\207", nullptr));
         playMode->setText(QString());
         playDown->setText(QString());
         play->setText(QString());

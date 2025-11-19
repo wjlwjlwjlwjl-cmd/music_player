@@ -74,6 +74,10 @@ private slots:
 
     void playClickedMusic(CommonPage*, int);
 
+    void autoSwitch(int);
+
+    void updateMusicInfo();
+
 private:
     Ui::Widget *ui;
 

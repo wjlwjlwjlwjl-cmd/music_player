@@ -104,6 +104,11 @@ const QString &Music::getMusicId() const
     return musicId;
 }
 
+const QVariant &Music::getMusicCover()
+{
+    return musicCover;
+}
+
 void Music::parse()
 {
     QMediaPlayer player;
@@ -122,6 +127,7 @@ void Music::parse()
         musicSinger = data[QMediaMetaData::Author].toString();
         musicAlbum = data[QMediaMetaData::AlbumTitle].toString();
         duration = data[QMediaMetaData::Duration].toLongLong();
+        musicCover = data[QMediaMetaData::ThumbnailImage];
 
         QString filename = musicUrl.fileName();
         if(musicName.isEmpty())

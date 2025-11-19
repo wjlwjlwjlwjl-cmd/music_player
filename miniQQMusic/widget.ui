@@ -745,13 +745,13 @@ background-color:#f5f5f5;
                   <string notr="true"/>
                  </property>
                  <layout class="QGridLayout" name="gridLayout">
-                  <item row="0" column="0" rowspan="2">
-                   <widget class="QLabel" name="musicCover">
+                  <item row="1" column="1">
+                   <widget class="QLabel" name="musicSinger">
                     <property name="styleSheet">
-                     <string notr="true">color:black</string>
+                     <string notr="true">color:blcak</string>
                     </property>
                     <property name="text">
-                     <string>图片</string>
+                     <string>歌手</string>
                     </property>
                    </widget>
                   </item>
@@ -765,13 +765,25 @@ background-color:#f5f5f5;
                     </property>
                    </widget>
                   </item>
-                  <item row="1" column="1">
-                   <widget class="QLabel" name="musicSinger">
+                  <item row="0" column="0" rowspan="2">
+                   <widget class="QLabel" name="musicCover">
+                    <property name="minimumSize">
+                     <size>
+                      <width>36</width>
+                      <height>0</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>36</width>
+                      <height>16777215</height>
+                     </size>
+                    </property>
                     <property name="styleSheet">
-                     <string notr="true">color:blcak</string>
+                     <string notr="true">color:black</string>
                     </property>
                     <property name="text">
-                     <string>歌手</string>
+                     <string>图片</string>
                     </property>
                    </widget>
                   </item>

@@ -36,6 +36,8 @@ public:
     void addMusicToPlaylist(MusicList& musicList, QMediaPlaylist* playlist);
 
     const QString& getMusicByIndex(int);
+
+    void updateMusicCover(QVariant);
 signals:
     void updateLikeMusic(bool, const QString);
 

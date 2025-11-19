@@ -11,6 +11,7 @@
 #include <random>
 #include <QList>
 #include <QFileDialog>
+#include <QMediaMetaData>
 #include <memory>
 #include "qmediaplaylist.h"
 #include "volumetool.h"
@@ -161,6 +162,9 @@ void Widget::connectTheSlots()
         qint64 duration = player->duration() * ratio;
         player->setPosition(duration);
     });
+
+    //自动切换下一首
+    connect(player, &QMediaPlayer::mediaStatusChanged, this, &Widget::autoSwitch);
 }
 
 void Widget::initPlayer()
@@ -397,6 +401,7 @@ void Widget::onPlayMusic()
 
 void Widget::playUp()
 {
+    QUrl url;
     if(playBackMode == Loop)
     {
         currentIndex++;
@@ -407,7 +412,7 @@ void Widget::playUp()
         setRecentMusic(currentIndex);
         qDebug() << "currentIndex" << currentIndex;
         qDebug() << "mediaCount" << playlist->mediaCount();
-        QUrl url = playlist->media(currentIndex);
+        url = playlist->media(currentIndex);
         player->setSource(url);
         player->play();
     }
@@ -415,17 +420,18 @@ void Widget::playUp()
     {
         currentIndex = rand() % (playlist->mediaCount());
         setRecentMusic(currentIndex);
-        QUrl url = playlist->media(currentIndex);
+        url = playlist->media(currentIndex);
         player->setSource(url);
         player->play();
     }
     else if(playBackMode == CurrentItemInLoop)
     {
-        QUrl url = playlist->media(currentIndex);
+        url = playlist->media(currentIndex);
         player->setSource(url);
         player->play();
     }
     ui->play->setStyleSheet("background-image: url(:/images/play_on.png);background-position: center center;");
+    updateMusicInfo();
 }
 
 void Widget::playDown()
@@ -457,6 +463,7 @@ void Widget::playDown()
         player->play();
     }
     ui->play->setStyleSheet("background-image: url(:/images/play_on.png);background-position: center center;");
+    updateMusicInfo();
 }
 
 void Widget::onPlayBackModeClicked()
@@ -485,10 +492,6 @@ void Widget::onPlayBackModeClicked()
     {
         qDebug() << "Unknown playbackmode";
     }
-
-    //设置tooptip提示
-
-    //更改窗口图标
 }
 
 void Widget::onPlayAll(PageType pageType)
@@ -526,13 +529,73 @@ void Widget::playAllOnCommonPage(CommonPage* page, int index)
     player->play();
 
     setRecentMusic(currentIndex);
+    updateMusicInfo();
 }
-
 
 void Widget::playClickedMusic(CommonPage* page, int index)
 {
     //qDebug() << "******&^%&*(*&^%$^&*()";
     playAllOnCommonPage(page, index);
     ui->play->setStyleSheet("background-image: url(:/images/play_on.png);background-position: center center;");
+}
+
+void Widget::autoSwitch(int status)
+{
+    if(status == QMediaPlayer::EndOfMedia)
+    {
+        playUp();
+    }
+}
+
+void Widget::updateMusicInfo()
+{
+    QString musicId = currentPage->getMusicByIndex(currentIndex);
+    auto it = musicList.findMusicByMusicId(musicId);
+    QString musicName("未知歌名");
+    QString singerName("未知歌手");
+    if(it != musicList.end())
+    {
+        musicName = it->getMusicName();
+        singerName = it->getMusicSinger();
+    }
+    ui->musicName->setText(musicName);
+    ui->musicSinger->setText(singerName);
+
+    /*
+    QMediaMetaData metaData;
+    metaData = player->metaData();
+    QVariant imageVariant = metaData[QMediaMetaData::ThumbnailImage];
+    if(imageVariant.isValid())
+    {
+        QImage image = imageVariant.value<QImage>();
+        ui->musicCover->setPixmap(QPixmap::fromImage(image));
+        ui->musicCover->setScaledContents(true);
+        qDebug() << "set cover******************";
+    }
+    else
+    {
+        qDebug() << "no cover***************8";
+        QString path(":/images/non-music.png");
+        ui->musicCover->setPixmap(path);
+        ui->musicCover->setScaledContents(true);
+    }
+    */
+
+    QVariant imageVariant = it->getMusicCover();
+    if(imageVariant.isValid())
+    {
+        QImage image = imageVariant.value<QImage>();
+        ui->musicCover->setPixmap(QPixmap::fromImage(image));
+        currentPage->updateMusicCover(imageVariant);
+        qDebug() << "set cover******************";
+    }
+    else
+    {
+        qDebug() << "no cover***************8";
+        QString path(":/images/non-music.png");
+        currentPage->updateMusicCover(imageVariant);
+        ui->musicCover->setPixmap(path);
+    }
+    ui->musicCover->setScaledContents(true);
 }
 
