@@ -986,7 +986,7 @@ background-position: center center</string>
                      <string notr="true">color:black;</string>
                     </property>
                     <property name="text">
-                     <string>01:15</string>
+                     <string>00:00</string>
                     </property>
                    </widget>
                   </item>
@@ -1024,7 +1024,7 @@ background-position: center center</string>
                      <string notr="true">color:black</string>
                     </property>
                     <property name="text">
-                     <string>2:25</string>
+                     <string>00:00</string>
                     </property>
                    </widget>
                   </item>

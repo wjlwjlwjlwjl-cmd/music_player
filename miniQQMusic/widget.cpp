@@ -24,9 +24,10 @@ Widget::Widget(QWidget *parent)
 
     initUi(); //初始化界面控件
 
+    initPlayer();
+
     connectTheSlots();
 
-    initPlayer();
 }
 
 Widget::~Widget()
@@ -137,6 +138,17 @@ void Widget::connectTheSlots()
 
     //音量调节
     connect(volumeTool, &VolumeTool::setMusicVolume, this, &Widget::setPlayerVolume);
+
+    //音乐当前时长和总时长更新
+    connect(player, &QMediaPlayer::durationChanged, this, [=](qint64 duration){
+        ui->totalTime->setText(QString("%1:%2").arg(duration / 1000 / 60, 2, 10, QChar('0'))
+                                                .arg(duration / 1000 % 60, 2, 10, QChar('0')));
+    });
+
+    connect(player, &QMediaPlayer::positionChanged, this, [=](qint64 position){
+        ui->currentTime->setText(QString("%1:%2").arg(position/1000/60, 2, 10, QChar('0'))
+                                     .arg(position/1000%60, 2, 10, QChar('0')));
+    });
 }
 
 void Widget::initPlayer()
