@@ -559,43 +559,20 @@ void Widget::updateMusicInfo()
         singerName = it->getMusicSinger();
     }
     ui->musicName->setText(musicName);
-    ui->musicSinger->setText(singerName);
-
-    /*
-    QMediaMetaData metaData;
-    metaData = player->metaData();
-    QVariant imageVariant = metaData[QMediaMetaData::ThumbnailImage];
-    if(imageVariant.isValid())
-    {
-        QImage image = imageVariant.value<QImage>();
-        ui->musicCover->setPixmap(QPixmap::fromImage(image));
-        ui->musicCover->setScaledContents(true);
-        qDebug() << "set cover******************";
-    }
-    else
-    {
-        qDebug() << "no cover***************8";
-        QString path(":/images/non-music.png");
-        ui->musicCover->setPixmap(path);
-        ui->musicCover->setScaledContents(true);
-    }
-    */
+    ui->musicSinger->setText(singerName);   
 
     QVariant imageVariant = it->getMusicCover();
     if(imageVariant.isValid())
     {
         QImage image = imageVariant.value<QImage>();
         ui->musicCover->setPixmap(QPixmap::fromImage(image));
-        currentPage->updateMusicCover(imageVariant);
-        qDebug() << "set cover******************";
     }
     else
     {
-        qDebug() << "no cover***************8";
         QString path(":/images/non-music.png");
-        currentPage->updateMusicCover(imageVariant);
         ui->musicCover->setPixmap(path);
     }
     ui->musicCover->setScaledContents(true);
+    currentPage->updateMusicCover(imageVariant);
 }
 

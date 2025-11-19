@@ -55,6 +55,7 @@ OBJECTS_DIR   = ./
 SOURCES       = ../../btform.cpp \
 		../../commonpage.cpp \
 		../../listitembox.cpp \
+		../../lrcpage.cpp \
 		../../main.cpp \
 		../../music.cpp \
 		../../musiclist.cpp \
@@ -69,6 +70,7 @@ SOURCES       = ../../btform.cpp \
 		moc_btform.cpp \
 		moc_commonpage.cpp \
 		moc_listitembox.cpp \
+		moc_lrcpage.cpp \
 		moc_musicslider.cpp \
 		moc_recbox.cpp \
 		moc_recboxitem.cpp \
@@ -77,6 +79,7 @@ SOURCES       = ../../btform.cpp \
 OBJECTS       = btform.o \
 		commonpage.o \
 		listitembox.o \
+		lrcpage.o \
 		main.o \
 		music.o \
 		musiclist.o \
@@ -92,6 +95,7 @@ OBJECTS       = btform.o \
 		moc_btform.o \
 		moc_commonpage.o \
 		moc_listitembox.o \
+		moc_lrcpage.o \
 		moc_musicslider.o \
 		moc_recbox.o \
 		moc_recboxitem.o \
@@ -387,6 +391,7 @@ DIST          = ../../images/rec/001.png \
 		../../../../miniQQMusic.pro ../../btform.h \
 		../../commonpage.h \
 		../../listitembox.h \
+		../../lrcpage.h \
 		../../music.h \
 		../../musiclist.h \
 		../../musicslider.h \
@@ -399,6 +404,7 @@ DIST          = ../../images/rec/001.png \
 		../../widget.h ../../btform.cpp \
 		../../commonpage.cpp \
 		../../listitembox.cpp \
+		../../lrcpage.cpp \
 		../../main.cpp \
 		../../music.cpp \
 		../../musiclist.cpp \
@@ -430,7 +436,7 @@ include /Users/wangjiale/Qt/6.9.3/macos/mkspecs/features/mac/sdk.mk
 first: all
 ####### Build rules
 
-miniQQMusic.app/Contents/MacOS/miniQQMusic: ui_btform.h ui_commonpage.h ui_listitembox.h ui_musicslider.h ui_recbox.h ui_recboxitem.h ui_volumetool.h ui_widget.h $(OBJECTS)  
+miniQQMusic.app/Contents/MacOS/miniQQMusic: ui_btform.h ui_commonpage.h ui_listitembox.h ui_lrcpage.h ui_musicslider.h ui_recbox.h ui_recboxitem.h ui_volumetool.h ui_widget.h $(OBJECTS)  
 	@test -d miniQQMusic.app/Contents/MacOS/ || mkdir -p miniQQMusic.app/Contents/MacOS/
 	$(LINK) $(LFLAGS) -o $(TARGET)  $(OBJECTS) $(OBJCOMP) $(LIBS)
 
@@ -970,9 +976,9 @@ distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents ../../images.qrc $(DISTDIR)/
-	$(COPY_FILE) --parents ../../btform.h ../../commonpage.h ../../listitembox.h ../../music.h ../../musiclist.h ../../musicslider.h ../../qmediaplaylist.h ../../qmediaplaylist_p.h ../../qplaylistfileparser.h ../../recbox.h ../../recboxitem.h ../../volumetool.h ../../widget.h $(DISTDIR)/
-	$(COPY_FILE) --parents ../../btform.cpp ../../commonpage.cpp ../../listitembox.cpp ../../main.cpp ../../music.cpp ../../musiclist.cpp ../../musicslider.cpp ../../qmediaplaylist.cpp ../../qmediaplaylist_p.cpp ../../qplaylistfileparser.cpp ../../recbox.cpp ../../recboxitem.cpp ../../volumetool.cpp ../../widget.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents ../../btform.ui ../../commonpage.ui ../../listitembox.ui ../../musicslider.ui ../../recbox.ui ../../recboxitem.ui ../../volumetool.ui ../../widget.ui $(DISTDIR)/
+	$(COPY_FILE) --parents ../../btform.h ../../commonpage.h ../../listitembox.h ../../lrcpage.h ../../music.h ../../musiclist.h ../../musicslider.h ../../qmediaplaylist.h ../../qmediaplaylist_p.h ../../qplaylistfileparser.h ../../recbox.h ../../recboxitem.h ../../volumetool.h ../../widget.h $(DISTDIR)/
+	$(COPY_FILE) --parents ../../btform.cpp ../../commonpage.cpp ../../listitembox.cpp ../../lrcpage.cpp ../../main.cpp ../../music.cpp ../../musiclist.cpp ../../musicslider.cpp ../../qmediaplaylist.cpp ../../qmediaplaylist_p.cpp ../../qplaylistfileparser.cpp ../../recbox.cpp ../../recboxitem.cpp ../../volumetool.cpp ../../widget.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents ../../btform.ui ../../commonpage.ui ../../listitembox.ui ../../lrcpage.ui ../../musicslider.ui ../../recbox.ui ../../recboxitem.ui ../../volumetool.ui ../../widget.ui $(DISTDIR)/
 
 
 clean: compiler_clean 
@@ -1006,9 +1012,9 @@ qrc_images.cpp: ../../images.qrc \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/rcc
 	/Users/wangjiale/Qt/6.9.3/macos/libexec/rcc -name images --no-zstd ../../images.qrc -o qrc_images.cpp
 
-compiler_moc_header_make_all: moc_btform.cpp moc_commonpage.cpp moc_listitembox.cpp moc_musicslider.cpp moc_qmediaplaylist.cpp moc_qplaylistfileparser.cpp moc_recbox.cpp moc_recboxitem.cpp moc_volumetool.cpp moc_widget.cpp
+compiler_moc_header_make_all: moc_btform.cpp moc_commonpage.cpp moc_listitembox.cpp moc_lrcpage.cpp moc_musicslider.cpp moc_qmediaplaylist.cpp moc_qplaylistfileparser.cpp moc_recbox.cpp moc_recboxitem.cpp moc_volumetool.cpp moc_widget.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) moc_btform.cpp moc_commonpage.cpp moc_listitembox.cpp moc_musicslider.cpp moc_qmediaplaylist.cpp moc_qplaylistfileparser.cpp moc_recbox.cpp moc_recboxitem.cpp moc_volumetool.cpp moc_widget.cpp
+	-$(DEL_FILE) moc_btform.cpp moc_commonpage.cpp moc_listitembox.cpp moc_lrcpage.cpp moc_musicslider.cpp moc_qmediaplaylist.cpp moc_qplaylistfileparser.cpp moc_recbox.cpp moc_recboxitem.cpp moc_volumetool.cpp moc_widget.cpp
 moc_btform.cpp: ../../btform.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
@@ -1028,6 +1034,10 @@ moc_commonpage.cpp: ../../commonpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUrl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
 		../../music.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
 		../../qmediaplaylist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QObject \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qobject.h \
@@ -1044,6 +1054,12 @@ moc_listitembox.cpp: ../../listitembox.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QMouseEvent \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/moc
 	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../listitembox.h -o moc_listitembox.cpp
+
+moc_lrcpage.cpp: ../../lrcpage.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		/Users/wangjiale/Qt/6.9.3/macos/libexec/moc
+	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../lrcpage.h -o moc_lrcpage.cpp
 
 moc_musicslider.cpp: ../../musicslider.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
@@ -1106,6 +1122,11 @@ moc_widget.cpp: ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUrl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
 		../../music.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
+		../../commonpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/moc
 	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../widget.h -o moc_widget.cpp
 
@@ -1113,9 +1134,9 @@ compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
 compiler_moc_source_make_all:
 compiler_moc_source_clean:
-compiler_uic_make_all: ui_btform.h ui_commonpage.h ui_listitembox.h ui_musicslider.h ui_recbox.h ui_recboxitem.h ui_volumetool.h ui_widget.h
+compiler_uic_make_all: ui_btform.h ui_commonpage.h ui_listitembox.h ui_lrcpage.h ui_musicslider.h ui_recbox.h ui_recboxitem.h ui_volumetool.h ui_widget.h
 compiler_uic_clean:
-	-$(DEL_FILE) ui_btform.h ui_commonpage.h ui_listitembox.h ui_musicslider.h ui_recbox.h ui_recboxitem.h ui_volumetool.h ui_widget.h
+	-$(DEL_FILE) ui_btform.h ui_commonpage.h ui_listitembox.h ui_lrcpage.h ui_musicslider.h ui_recbox.h ui_recboxitem.h ui_volumetool.h ui_widget.h
 ui_btform.h: ../../btform.ui \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/uic
 	/Users/wangjiale/Qt/6.9.3/macos/libexec/uic ../../btform.ui -o ui_btform.h
@@ -1127,6 +1148,10 @@ ui_commonpage.h: ../../commonpage.ui \
 ui_listitembox.h: ../../listitembox.ui \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/uic
 	/Users/wangjiale/Qt/6.9.3/macos/libexec/uic ../../listitembox.ui -o ui_listitembox.h
+
+ui_lrcpage.h: ../../lrcpage.ui \
+		/Users/wangjiale/Qt/6.9.3/macos/libexec/uic
+	/Users/wangjiale/Qt/6.9.3/macos/libexec/uic ../../lrcpage.ui -o ui_lrcpage.h
 
 ui_musicslider.h: ../../musicslider.ui \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/uic
@@ -1181,12 +1206,20 @@ commonpage.o: ../../commonpage.cpp ../../commonpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUrl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
 		../../music.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
 		../../qmediaplaylist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QObject \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qobject.h \
 		ui_commonpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QDebug \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qdebug.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QModelIndex \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qabstractitemmodel.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QListWidget \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qlistwidget.h \
 		../../listitembox.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QEvent \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qcoreevent.h \
@@ -1205,6 +1238,12 @@ listitembox.o: ../../listitembox.cpp ../../listitembox.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QMouseEvent \
 		ui_listitembox.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o listitembox.o ../../listitembox.cpp
+
+lrcpage.o: ../../lrcpage.cpp ../../lrcpage.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		ui_lrcpage.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o lrcpage.o ../../lrcpage.cpp
 
 main.o: ../../main.cpp ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
@@ -1227,6 +1266,11 @@ main.o: ../../main.cpp ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUrl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
 		../../music.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
+		../../commonpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QApplication \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qapplication.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../main.cpp
@@ -1234,6 +1278,10 @@ main.o: ../../main.cpp ../../widget.h \
 music.o: ../../music.cpp ../../music.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUrl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUuid \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/quuid.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/QMediaPlayer \
@@ -1244,8 +1292,6 @@ music.o: ../../music.cpp ../../music.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/qmediametadata.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariantMap \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariantmap.h \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QDebug \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qdebug.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QCoreApplication \
@@ -1260,6 +1306,10 @@ musiclist.o: ../../musiclist.cpp ../../musiclist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUrl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
 		../../music.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QMimeDatabase \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qmimedatabase.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QMimeType \
@@ -1271,7 +1321,9 @@ musiclist.o: ../../musiclist.cpp ../../musiclist.h \
 musicslider.o: ../../musicslider.cpp ../../musicslider.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
-		ui_musicslider.h
+		ui_musicslider.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QMouseEvent \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qevent.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o musicslider.o ../../musicslider.cpp
 
 qmediaplaylist.o: ../../qmediaplaylist.cpp ../../qmediaplaylist.h \
@@ -1359,7 +1411,9 @@ volumetool.o: ../../volumetool.cpp ../../volumetool.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QGraphicsDropShadowEffect \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qgraphicseffect.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QPainter \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qpainter.h
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QEvent \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qcoreevent.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o volumetool.o ../../volumetool.cpp
 
 widget.o: ../../widget.cpp ../../widget.h \
@@ -1383,7 +1437,17 @@ widget.o: ../../widget.cpp ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUrl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
 		../../music.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
+		../../commonpage.h \
 		ui_widget.h \
+		../../musicslider.h \
+		../../btform.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QPropertyAnimation \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qpropertyanimation.h \
+		../../recbox.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QMouseEvent \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qevent.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QGraphicsDropShadowEffect \
@@ -1393,7 +1457,9 @@ widget.o: ../../widget.cpp ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QJsonObject \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qjsonobject.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QFileDialog \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qfiledialog.h
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qfiledialog.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/QMediaMetaData \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/qmediametadata.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o widget.o ../../widget.cpp
 
 qrc_images.o: qrc_images.cpp 
@@ -1407,6 +1473,9 @@ moc_commonpage.o: moc_commonpage.cpp
 
 moc_listitembox.o: moc_listitembox.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_listitembox.o moc_listitembox.cpp
+
+moc_lrcpage.o: moc_lrcpage.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_lrcpage.o moc_lrcpage.cpp
 
 moc_musicslider.o: moc_musicslider.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_musicslider.o moc_musicslider.cpp
