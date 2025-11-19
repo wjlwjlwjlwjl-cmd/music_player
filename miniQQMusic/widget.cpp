@@ -141,13 +141,25 @@ void Widget::connectTheSlots()
 
     //音乐当前时长和总时长更新
     connect(player, &QMediaPlayer::durationChanged, this, [=](qint64 duration){
+        this->duration = duration;
+
         ui->totalTime->setText(QString("%1:%2").arg(duration / 1000 / 60, 2, 10, QChar('0'))
                                                 .arg(duration / 1000 % 60, 2, 10, QChar('0')));
     });
 
     connect(player, &QMediaPlayer::positionChanged, this, [=](qint64 position){
+        this->position = position;
+
         ui->currentTime->setText(QString("%1:%2").arg(position/1000/60, 2, 10, QChar('0'))
                                      .arg(position/1000%60, 2, 10, QChar('0')));
+
+        ui->progressBar->setMusicSliderValue((float)position / (float)this->duration);
+    });
+
+    //进度条更新音乐进度
+    connect(ui->progressBar, &MusicSlider::setMusicSliderPosition, this, [=](float ratio){
+        qint64 duration = player->duration() * ratio;
+        player->setPosition(duration);
     });
 }
 

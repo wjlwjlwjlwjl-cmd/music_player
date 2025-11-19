@@ -96,5 +96,9 @@ private:
     int currentIndex;
 
     int playBackMode = Loop;
+
+    int position;//当前播放位置
+
+    int duration;//当前歌曲总时长
 };
 #endif // WIDGET_H

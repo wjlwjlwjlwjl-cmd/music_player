@@ -38,7 +38,7 @@ public:
         inLine->setFrameShadow(QFrame::Shadow::Raised);
         outLine = new QFrame(MusicSlider);
         outLine->setObjectName("outLine");
-        outLine->setGeometry(QRect(0, 8, 800, 4));
+        outLine->setGeometry(QRect(0, 8, 0, 4));
         outLine->setStyleSheet(QString::fromUtf8("#outLine{\n"
 "	background-color:#1ecc94;\n"
 "	border:no-border;\n"
