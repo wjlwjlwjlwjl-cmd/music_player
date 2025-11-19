@@ -98,7 +98,7 @@ color:black;
      <property name="geometry">
       <rect>
        <x>38</x>
-       <y>30</y>
+       <y>25</y>
        <width>4</width>
        <height>180</height>
       </rect>
@@ -117,7 +117,7 @@ color:black;
      <property name="geometry">
       <rect>
        <x>38</x>
-       <y>30</y>
+       <y>25</y>
        <width>4</width>
        <height>180</height>
       </rect>
@@ -137,7 +137,7 @@ background-color: #ececec;</string>
      <property name="geometry">
       <rect>
        <x>33</x>
-       <y>18</y>
+       <y>20</y>
        <width>14</width>
        <height>14</height>
       </rect>

@@ -16,13 +16,21 @@ public:
     ~VolumeTool();
 
     void paintEvent(QPaintEvent* event);
+
+    bool eventFilter(QObject*, QEvent*);
+
+    void calVolume();
 signals:
     void silient(bool);
+
+    void setMusicVolume(int);
 
 private:
     Ui::VolumeTool *ui;
 
     bool isMuted;
+
+    int volumeRatio = 20;
 };
 
 #endif // VOLUMETOOL_H

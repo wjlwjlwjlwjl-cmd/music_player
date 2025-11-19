@@ -3,6 +3,8 @@
 
 #include <QGraphicsDropShadowEffect>
 #include <QPainter>
+#include <QEvent>
+
 
 VolumeTool::VolumeTool(QWidget *parent)
     : QWidget(parent)
@@ -36,6 +38,8 @@ VolumeTool::VolumeTool(QWidget *parent)
 
         emit silient(isMuted);
     });
+
+    ui->volumeBox->installEventFilter(this);
 }
 
 VolumeTool::~VolumeTool()
@@ -59,4 +63,48 @@ void VolumeTool::paintEvent(QPaintEvent *event)
     polygon.append(c);
 
     painter.drawPolygon(polygon);
+}
+
+bool VolumeTool::eventFilter(QObject* watched, QEvent* event)
+{
+    if(watched == ui->volumeBox)
+    {
+        if(event->type() == QEvent::MouseButtonPress)
+        {
+            calVolume();
+        }
+        else if(event->type() == QEvent::MouseButtonRelease)
+        {
+            emit setMusicVolume(volumeRatio);
+        }
+        else if(event->type() == QEvent::MouseMove)
+        {
+            calVolume();
+            emit setMusicVolume(volumeRatio);
+        }
+        return true;
+    }
+    return QObject::eventFilter(watched, event);
+}
+
+void VolumeTool::calVolume()
+{
+    //获取到屏幕的坐标，并将其转化为控件的坐标
+    int height = ui->volumeBox->mapFromGlobal(QCursor().pos()).y();
+
+    //鼠标在volumeBox中的移动范围
+    height = height < 25 ? 25 : height;
+    height = height > 205 ? 205 : height;
+
+    //更新sliderButton的位置
+    ui->sliderBtn->move(ui->sliderBtn->x(), height - ui->sliderBtn->height() / 2);
+
+    //更新outline的大小
+    ui->outLine->setGeometry(ui->outLine->x(), height, ui->outLine->width(), 205 - height);
+
+    //计算音量比率
+    volumeRatio = (int)((int)ui->outLine->height() / (float)180 * 100);
+
+    //更新音量文本
+    ui->volumeRatio->setText(QString::number(volumeRatio) + "%");
 }

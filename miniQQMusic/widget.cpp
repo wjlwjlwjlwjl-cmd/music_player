@@ -134,6 +134,9 @@ void Widget::connectTheSlots()
 
     //静音
     connect(volumeTool, &VolumeTool::silient, this, &Widget::setPlayerSilient);
+
+    //音量调节
+    connect(volumeTool, &VolumeTool::setMusicVolume, this, &Widget::setPlayerVolume);
 }
 
 void Widget::initPlayer()
@@ -224,6 +227,11 @@ void Widget::setPlayerSilient(bool silient)
     }
 }
 
+void Widget::setPlayerVolume(int volume)
+{
+    output->setVolume(volume);
+}
+
 void Widget::initUi()
 {
     //设置窗口标题
@@ -288,7 +296,7 @@ void Widget::mousePressEvent(QMouseEvent* event)
 {
     if(Qt::LeftButton == event->button()) //左键拖拽
     {
-        //获取窗口左上角在整个屏幕中的位置
+        //获取窗口左上角在整个屏幕中的位置（全局坐标-局部坐标）
         dragPosition = event->globalPos() - geometry().topLeft();
         return;
     }

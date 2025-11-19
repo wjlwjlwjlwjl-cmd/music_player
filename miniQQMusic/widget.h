@@ -48,6 +48,8 @@ public:
 
     void setPlayerSilient(bool);
 
+    void setPlayerVolume(int);
+
 protected:
     void mouseMoveEvent(QMouseEvent* event); //处理鼠标左键调整窗口位置
 

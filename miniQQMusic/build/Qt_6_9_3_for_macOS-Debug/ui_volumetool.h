@@ -65,20 +65,20 @@ public:
         volumeBox->setGeometry(QRect(0, 0, 80, 225));
         outLine = new QFrame(volumeBox);
         outLine->setObjectName("outLine");
-        outLine->setGeometry(QRect(38, 30, 4, 180));
+        outLine->setGeometry(QRect(38, 25, 4, 180));
         outLine->setStyleSheet(QString::fromUtf8("background-color: #1ecc94;"));
         outLine->setFrameShape(QFrame::Shape::StyledPanel);
         outLine->setFrameShadow(QFrame::Shadow::Raised);
         inLine = new QFrame(volumeBox);
         inLine->setObjectName("inLine");
-        inLine->setGeometry(QRect(38, 30, 4, 180));
+        inLine->setGeometry(QRect(38, 25, 4, 180));
         inLine->setStyleSheet(QString::fromUtf8("border:no-border;\n"
 "background-color: #ececec;"));
         inLine->setFrameShape(QFrame::Shape::StyledPanel);
         inLine->setFrameShadow(QFrame::Shadow::Raised);
         sliderBtn = new QPushButton(volumeBox);
         sliderBtn->setObjectName("sliderBtn");
-        sliderBtn->setGeometry(QRect(33, 18, 14, 14));
+        sliderBtn->setGeometry(QRect(33, 20, 14, 14));
         sliderBtn->setStyleSheet(QString::fromUtf8("border-radius: 7px;\n"
 "background-color: #1ecc94;"));
         inLine->raise();
