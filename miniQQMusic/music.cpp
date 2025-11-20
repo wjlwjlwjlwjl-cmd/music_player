@@ -109,6 +109,15 @@ const QVariant &Music::getMusicCover()
     return musicCover;
 }
 
+QString Music::getLrcFilePath()
+{
+    QString lrcFilePath = musicUrl.toLocalFile();
+
+    lrcFilePath.replace(".mp3", ".lrc");
+
+    return lrcFilePath;
+}
+
 void Music::parse()
 {
     QMediaPlayer player;

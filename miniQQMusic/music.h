@@ -29,6 +29,7 @@ public:
     const QUrl& getMusicUrl() const;
     const QString& getMusicId() const;
     const QVariant& getMusicCover();
+    QString getLrcFilePath();
 
 private:
     void parse();

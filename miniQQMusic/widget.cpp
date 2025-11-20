@@ -44,13 +44,6 @@ void Widget::connectTheSlots()
     connect(ui->local, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
     connect(ui->recent, &BtForm::changeIndex, this, &Widget::setStackWidgetIndex);
 
-    /*
-    connect(ui->max, &QPushButton::clicked, this, [=](){
-        this->showMaximized();
-        ui->stackedWidget->setGeometry(this->geometry());
-    });
-    */
-
     //最小化窗口
     connect(ui->min, &QPushButton::clicked, this, &Widget::showMinimized);
 
@@ -109,6 +102,9 @@ void Widget::connectTheSlots()
     //播放按钮
     connect(ui->play, &QPushButton::clicked, this, [=](){
         onPlayMusic();
+
+        if(player->isPlaying())
+            lrcPage->showLrcWordLine(position);
     });
 
     connect(ui->playUp, &QPushButton::clicked, this, [=](){
@@ -140,7 +136,7 @@ void Widget::connectTheSlots()
     //音量调节
     connect(volumeTool, &VolumeTool::setMusicVolume, this, &Widget::setPlayerVolume);
 
-    //音乐当前时长和总时长更新
+    //音乐当前时长和总时长更新，歌词界面更新
     connect(player, &QMediaPlayer::durationChanged, this, [=](qint64 duration){
         this->duration = duration;
 
@@ -155,6 +151,8 @@ void Widget::connectTheSlots()
                                      .arg(position/1000%60, 2, 10, QChar('0')));
 
         ui->progressBar->setMusicSliderValue((float)position / (float)this->duration);
+
+        lrcPage->showLrcWordLine(position);
     });
 
     //进度条更新音乐进度
@@ -165,6 +163,12 @@ void Widget::connectTheSlots()
 
     //自动切换下一首
     connect(player, &QMediaPlayer::mediaStatusChanged, this, &Widget::autoSwitch);
+
+    //歌词页面
+    connect(ui->lrcWord, &QPushButton::clicked, this, [=](){
+        lrcPage->show();
+        lrcAnimation->start();
+    });
 }
 
 void Widget::initPlayer()
@@ -204,9 +208,10 @@ QJsonArray& Widget::randomPiction(std::mt19937& g)
 
     //这里好像不支持使用std::random_shuffle，记着取得时候随机取
     //图片+文本采取key-value的方式存储
-    objArray = std::make_shared<QJsonArray>();
+    objArray = std::make_shared<QJsonArray>(); //json数组
     for(int i = 0; i < vecImageName1.size(); i++)
     {
+        //json由多个键值对
         QJsonObject json;
         json.insert("path", ":/images/rec/" + vecImageName1[i]);
 
@@ -297,6 +302,7 @@ void Widget::initUi()
     ui->recm->showAnimation();
     ui->recm->highLighting();
 
+    //更新推荐页面的内容
     std::mt19937 g1(time(0));
     std::mt19937 g2(time(0) + 100);
     ui->recToday->initRecBoxUi(randomPiction(g1), 1);
@@ -317,6 +323,16 @@ void Widget::initUi()
     //音量调节页面
     volumeTool = new VolumeTool(this);
     volumeTool->hide();
+
+    //显示歌词页面
+    lrcPage = new LrcPage(this);
+    lrcPage->hide();
+
+    //歌词页面显示动画
+    lrcAnimation = new QPropertyAnimation(lrcPage, "geometry", this);
+    lrcAnimation->setDuration(250);
+    lrcAnimation->setStartValue(QRect(10, 10 + lrcPage->height(), lrcPage->width(), lrcPage->height()));
+    lrcAnimation->setEndValue(QRect(10, 10, lrcPage->width(), lrcPage->height()));
 }
 
 //实现左键拖拽改变窗口位置的效果
@@ -549,6 +565,7 @@ void Widget::autoSwitch(int status)
 
 void Widget::updateMusicInfo()
 {
+    //更新歌名、歌手
     QString musicId = currentPage->getMusicByIndex(currentIndex);
     auto it = musicList.findMusicByMusicId(musicId);
     QString musicName("未知歌名");
@@ -559,8 +576,9 @@ void Widget::updateMusicInfo()
         singerName = it->getMusicSinger();
     }
     ui->musicName->setText(musicName);
-    ui->musicSinger->setText(singerName);   
+    ui->musicSinger->setText(singerName);
 
+    //更新图片
     QVariant imageVariant = it->getMusicCover();
     if(imageVariant.isValid())
     {
@@ -574,5 +592,12 @@ void Widget::updateMusicInfo()
     }
     ui->musicCover->setScaledContents(true);
     currentPage->updateMusicCover(imageVariant);
+
+    //更新并解析歌词文件路径
+    if(it != musicList.end())
+    {
+        currentLrcFilePath = it->getLrcFilePath();
+        lrcPage->parseLrcFile(currentLrcFilePath);
+    }
 }
 

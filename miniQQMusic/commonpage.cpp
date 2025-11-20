@@ -16,13 +16,10 @@ CommonPage::CommonPage(QWidget *parent)
 
     connect(ui->playButton, &QPushButton::clicked, this, [=](){
         emit playAll(pageType);
-        qDebug() << "&&&&&&&&&&&&&&&&&&&&";
     });
 
-    qDebug() << "-------------------------";
     connect(ui->pageMusicList, &QListWidget::doubleClicked, this, [=](const QModelIndex& index){
         emit playMusicByIndex(this, index.row());
-        qDebug() << "************play by double click***********";
     });
 }
 

@@ -8,9 +8,11 @@
 #include <volumetool.h>
 #include <QMediaPlayer>
 #include <QAudioOutput>
+#include <QPropertyAnimation>
 #include "qmediaplaylist.h"
 #include "musiclist.h"
 #include "commonpage.h"
+#include "lrcpage.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -97,6 +99,10 @@ private:
 
     CommonPage* currentPage;
 
+    QPropertyAnimation* lrcAnimation;
+
+    QString currentLrcFilePath;
+
     int currentIndex;
 
     int playBackMode = Loop;
@@ -104,5 +110,7 @@ private:
     int position;//当前播放位置
 
     int duration;//当前歌曲总时长
+
+    LrcPage* lrcPage;
 };
 #endif // WIDGET_H
