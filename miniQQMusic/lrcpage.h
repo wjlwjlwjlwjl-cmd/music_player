@@ -9,6 +9,23 @@ namespace Ui {
 class LrcPage;
 }
 
+class LrcLineInfo{
+public:
+    qint64 time;
+    QString lryrics;
+
+    LrcLineInfo(qint64 qtime, QString qlryrics)
+    {
+        time = qtime;
+        qlryrics = lryrics;
+    }
+
+    LrcLineInfo()
+    {
+
+    }
+};
+
 class LrcPage : public QWidget
 {
     Q_OBJECT
@@ -33,9 +50,7 @@ private:
 
     QPropertyAnimation* pullDownAnimation;
 
-    QJsonArray lrcLines;
-
-    int duration;
+    QVector<LrcLineInfo> lrcLines;
 };
 
 #endif // LRCPAGE_H

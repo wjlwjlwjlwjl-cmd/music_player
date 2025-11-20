@@ -102,9 +102,6 @@ void Widget::connectTheSlots()
     //播放按钮
     connect(ui->play, &QPushButton::clicked, this, [=](){
         onPlayMusic();
-
-        if(player->isPlaying())
-            lrcPage->showLrcWordLine(position);
     });
 
     connect(ui->playUp, &QPushButton::clicked, this, [=](){
@@ -152,6 +149,7 @@ void Widget::connectTheSlots()
 
         ui->progressBar->setMusicSliderValue((float)position / (float)this->duration);
 
+        qDebug() << "position" << position;
         lrcPage->showLrcWordLine(position);
     });
 

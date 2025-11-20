@@ -34,13 +34,9 @@ LrcPage::LrcPage(QWidget *parent)
 
 void LrcPage::parseLrcFile(QString &filePath)
 {
-    while(lrcLines.size())
-    {
-        lrcLines.removeLast();
-    }
+    lrcLines.clear();
 
     QFile* lrcFile = new QFile(filePath);
-    qDebug() << "****************************";
     lrcFile->open(QIODevice::ReadOnly);
 
     if(!lrcFile->isOpen())
@@ -51,15 +47,15 @@ void LrcPage::parseLrcFile(QString &filePath)
     else
     {
         QString line = lrcFile->readLine();
-        QString words;
         QString minute, second, miniSecond;
         while(!line.isEmpty())
         {
+            LrcLineInfo lrcLineInfo;
+
             //先解析歌词
             int pos = line.indexOf("]");
-            words = line.mid(pos + 1, line.size() - 2 - pos);
+            lrcLineInfo.lryrics = line.mid(pos + 1, line.size() - 2 - pos);
 
-            //[00:38.00]你系最迷人噶
             int start = 1, end = 0;
             //先解析分钟
             end = line.indexOf(":", start); //end = 3
@@ -76,38 +72,20 @@ void LrcPage::parseLrcFile(QString &filePath)
             miniSecond = line.mid(start, end - start);
 
             //解析出总时长
-            qint64 tmp = minute.toInt() * 60000 + second.toInt() * 1000 + miniSecond.toInt();
-            QString time = QString::number(tmp);
+            lrcLineInfo.time = minute.toInt() * 60000 + second.toInt() * 1000 + miniSecond.toInt();
 
-            //构建json并插入json数组
-            QJsonObject object;
-            object.insert("minute", minute);
-            object.insert("second", second);
-            object.insert("miniSecond", miniSecond);
-            object.insert("words", words);
-            object.insert("time", time);
-            lrcLines.append(object);
+            lrcLines.push_back(lrcLineInfo);
 
             //再次读取
             line = lrcFile->readLine();
         }
-        /*
-        for(int i = 0; i < lrcLines.size() - 1; i++)
-        {
-            qDebug() << i << ":" << lrcLines[i].toObject().value("words").toString();
-            qDebug() << "time" << lrcLines[i].toObject().value("time").toString();
-        }*/
     }
-}
-
-QJsonArray LrcPage::getJsonArray()
-{
-    return lrcLines;
 }
 
 void LrcPage::showLrcWordLine(int position)
 {
     int index = getLrcLineIndex(position);
+    ui->lineCenter->setStyleSheet("color: #1ecc94");
     if(index == -1)
     {
         ui->line1->setText("");
@@ -137,15 +115,15 @@ int LrcPage::getLrcLineIndex(int position)
         return -1;
     }
 
-    if(position < lrcLines[0].toObject().value("time").toInt())
+    if(position < lrcLines[0].time)
     {
         return 0;
     }
 
     for(int i = 1; i < lrcLines.size(); i++)
     {
-        if(position > lrcLines[i - 1].toObject().value("time").toInt()
-            && position <= lrcLines[i].toObject().value("time").toInt())
+        if(position > lrcLines[i - 1].time
+            && position <= lrcLines[i].time)
         {
             return i - 1;
         }
@@ -162,7 +140,7 @@ QString LrcPage::getLrcLineWord(int index)
     }
     else
     {
-        return lrcLines[index].toObject().value("words").toString();
+        return lrcLines[index].lryrics;
     }
 }
 
