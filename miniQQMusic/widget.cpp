@@ -548,7 +548,6 @@ void Widget::playAllOnCommonPage(CommonPage* page, int index)
 
 void Widget::playClickedMusic(CommonPage* page, int index)
 {
-    //qDebug() << "******&^%&*(*&^%$^&*()";
     playAllOnCommonPage(page, index);
     ui->play->setStyleSheet("background-image: url(:/images/play_on.png);background-position: center center;");
 }
@@ -596,6 +595,7 @@ void Widget::updateMusicInfo()
     {
         currentLrcFilePath = it->getLrcFilePath();
         lrcPage->parseLrcFile(currentLrcFilePath);
+        lrcPage->setMusicInfo(musicName, singerName);
     }
 }
 

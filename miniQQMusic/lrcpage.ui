@@ -127,7 +127,7 @@ border-image:url(:/images/xiala.png)</string>
             <item>
              <widget class="QLabel" name="musicSinger">
               <property name="text">
-               <string>野狼disco</string>
+               <string/>
               </property>
               <property name="alignment">
                <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -137,7 +137,7 @@ border-image:url(:/images/xiala.png)</string>
             <item>
              <widget class="QLabel" name="musicName">
               <property name="text">
-               <string>宝石RGM</string>
+               <string/>
               </property>
               <property name="alignment">
                <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -186,7 +186,7 @@ border-image:url(:/images/xiala.png)</string>
             </font>
            </property>
            <property name="text">
-            <string>TextLabel</string>
+            <string/>
            </property>
            <property name="alignment">
             <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -213,7 +213,7 @@ border-image:url(:/images/xiala.png)</string>
             </font>
            </property>
            <property name="text">
-            <string>TextLabel</string>
+            <string/>
            </property>
            <property name="alignment">
             <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -240,7 +240,7 @@ border-image:url(:/images/xiala.png)</string>
             </font>
            </property>
            <property name="text">
-            <string>TextLabel</string>
+            <string/>
            </property>
            <property name="alignment">
             <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -267,7 +267,7 @@ border-image:url(:/images/xiala.png)</string>
             </font>
            </property>
            <property name="text">
-            <string>TextLabel</string>
+            <string>当前暂无歌曲播放</string>
            </property>
            <property name="alignment">
             <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -294,7 +294,7 @@ border-image:url(:/images/xiala.png)</string>
             </font>
            </property>
            <property name="text">
-            <string>TextLabel</string>
+            <string/>
            </property>
            <property name="alignment">
             <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -321,7 +321,7 @@ border-image:url(:/images/xiala.png)</string>
             </font>
            </property>
            <property name="text">
-            <string>TextLabel</string>
+            <string/>
            </property>
            <property name="alignment">
             <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -348,7 +348,7 @@ border-image:url(:/images/xiala.png)</string>
             </font>
            </property>
            <property name="text">
-            <string>TextLabel</string>
+            <string/>
            </property>
            <property name="alignment">
             <set>Qt::AlignmentFlag::AlignCenter</set>

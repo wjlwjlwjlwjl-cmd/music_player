@@ -144,6 +144,12 @@ QString LrcPage::getLrcLineWord(int index)
     }
 }
 
+void LrcPage::setMusicInfo(QString& musicName, QString& musicSinger)
+{
+    ui->musicSinger->setText(musicName);
+    ui->musicName->setText(musicSinger);
+}
+
 LrcPage::~LrcPage()
 {
     delete ui;

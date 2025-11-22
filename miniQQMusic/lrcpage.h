@@ -43,6 +43,8 @@ public:
 
     QString getLrcLineWord(int);
 
+    void setMusicInfo(QString&, QString&);
+
     ~LrcPage();
 
 private:
