@@ -172,7 +172,7 @@ void Music::writeMusicInfo()
         {
             query.prepare("insert into musicInfo values\
                         (:musicId, :musicName, :musicSinger, :musicAlbum, \
-                          :duration, :isLike, :isHistroy, :musicUrl, :musicCover);");
+                          :duration, :isLike, :isHistroy, :musicUrl);");
             query.bindValue(":musicId", musicId);
             query.bindValue(":musicName", musicName);
             query.bindValue(":musicSinger", musicSinger);                        query.bindValue(":musicAlbum", musicAlbum);
@@ -180,11 +180,13 @@ void Music::writeMusicInfo()
             query.bindValue(":isLike", isLike ? 1 : 0);
             query.bindValue(":isHistroy", isHistroy ? 1 : 0);
             query.bindValue(":musicUrl", musicUrl.toLocalFile());
-            qDebug() << "music.toLocalFile" << musicUrl.toLocalFile();
-            query.bindValue(":musicCover", musicCover);
+            //qDebug() << "music.toLocalFile" << musicUrl.toLocalFile();
+            //query.bindValue(":musicCover", musicCover);
+            //qDebug() << musicCover;
+            //qDebug() << "$$$$$$$$$$$";
             if(!query.exec())
             {
-                qDebug() << "insert into musicInfoDB fail";
+                qDebug() << "insert into musicInfoDB fail" << query.lastError().text();
                 qDebug() << "=========";
                 return;
             }

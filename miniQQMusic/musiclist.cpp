@@ -71,7 +71,7 @@ void MusicList::readFromMusicListDB()
 {
     //QString sql("select musicId, musicName, musicSinger, musicAlbum, duration, isLike, isHistroy, musicUrl, musicCover from musicInfo;");
     //QSqlQuery query("select musicId, musicName, musicSinger, musicAlbum, duration, isLike, isHistroy, musicUrl, musicCover from musicInfo;");
-    QSqlQuery query("select musicId, musicName, musicSinger, musicAlbum, duration, isLike, isHistory, musicUrl, musicCover from musicInfo;");
+    QSqlQuery query("select musicId, musicName, musicSinger, musicAlbum, duration, isLike, isHistory, musicUrl from musicInfo;");
     if(!query.exec())
     {
         qDebug() << "read from musicInfo fail" << query.lastError().text();
@@ -96,7 +96,7 @@ void MusicList::readFromMusicListDB()
         music.setIsLike(query.value(5).toBool());
         music.setIsHistory(query.value(6).toBool());
         //music.setMusicUrl(query.value(7).toUrl());
-        music.setMusicCover(query.value(8).toString());
+        //music.setMusicCover(query.value(8).toString());
 
         musicList.push_back(music);
     }

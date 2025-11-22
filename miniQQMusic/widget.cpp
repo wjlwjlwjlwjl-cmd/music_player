@@ -220,8 +220,8 @@ void Widget::initSQLite()
                                 duration integer,\
                                 isLike boolean,\
                                 isHistory boolean,\
-                                musicUrl varchar(256),\
-                                musicCover varchar(30));";
+                                musicUrl varchar(256)\
+                                );";
     QSqlQuery query;
     if(!query.exec(sql_create_table))
     {
@@ -622,6 +622,11 @@ void Widget::autoSwitch(int status)
 
 void Widget::updateMusicInfo()
 {
+    QMediaMetaData data = player->metaData();
+    QVariant imageVariant = data[QMediaMetaData::ThumbnailImage];
+    qDebug() << imageVariant << "^^^^^^^^^^^^^";
+    qDebug() << "1";
+
     //更新歌名、歌手
     QString musicId = currentPage->getMusicByIndex(currentIndex);
     auto it = musicList.findMusicByMusicId(musicId);
@@ -635,8 +640,6 @@ void Widget::updateMusicInfo()
     ui->musicName->setText(musicName);
     ui->musicSinger->setText(singerName);
 
-    //更新图片
-    QVariant imageVariant = it->getMusicCover();
     if(imageVariant.isValid())
     {
         QImage image = imageVariant.value<QImage>();
@@ -653,12 +656,16 @@ void Widget::updateMusicInfo()
     //更新并解析歌词文件路径
     if(it != musicList.end())
     {
-        qDebug() << it->getMusicUrl();
         currentLrcFilePath = it->getLrcFilePath();
-        qDebug() << currentLrcFilePath;
-        qDebug() << "++++++++++++++++++++++";
         lrcPage->parseLrcFile(currentLrcFilePath);
         lrcPage->setMusicInfo(musicName, singerName);
     }
+
+    connect(player, &QMediaPlayer::metaDataChanged, this, [=](){
+        if(!playlist->isEmpty())
+            updateMusicInfo();
+        else
+            return;
+    });
 }
 
