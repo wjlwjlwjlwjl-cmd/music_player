@@ -4,21 +4,26 @@
 #include <QUrl>
 #include <QImage>
 #include <QVariant>
+#include <QSqlDatabase>
+#include <QSqlQuery>
 
 class Music
 {
 public:
     Music();
 
-    Music(QUrl& url);
+    Music(QUrl url);
 
+    void setMusicId(QString musicId);
     void setMusicName(const QString&);
     void setMusicSinger(const QString&);
     void setMusicAlbum(const QString&);
     void setMusicDuration(qint64);
     void setIsLike(bool);
     void setIsHistory(bool);
-    void setMusicUrl(QUrl&);
+    void setMusicUrl(QUrl);
+    void setDuration(int);
+    void setMusicCover(QVariant);
 
     const QString& getMusicName() const;
     const QString& getMusicSinger() const;
@@ -30,6 +35,8 @@ public:
     const QString& getMusicId() const;
     const QVariant& getMusicCover();
     QString getLrcFilePath();
+
+    void writeMusicInfo();
 
 private:
     void parse();

@@ -4,6 +4,7 @@
 #include <QVector>
 #include <QList>
 #include <QUrl>
+#include <QSqlDatabase>
 #include "music.h"
 
 typedef QVector<Music>::Iterator Iterator;
@@ -22,8 +23,14 @@ public:
 
     Iterator findMusicByMusicId(const QString&);
 
+    void writeToDB();
+
+    void readFromMusicListDB();
+
 private:
     QVector<Music> musicList;
+
+    QSqlDatabase sqlite;
 };
 
 #endif // MUSICLIST_H

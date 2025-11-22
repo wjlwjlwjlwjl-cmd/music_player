@@ -9,6 +9,7 @@
 #include <QMediaPlayer>
 #include <QAudioOutput>
 #include <QPropertyAnimation>
+#include <QSqlDatabase>
 #include "qmediaplaylist.h"
 #include "musiclist.h"
 #include "commonpage.h"
@@ -40,6 +41,10 @@ public:
 
     void initPlayer(); //初始化歌曲播放相关对象
 
+    void initSQLite(); //初始化sqlite数据库
+
+    void initMusicList();
+
     QJsonArray& randomPiction(std::mt19937&);
 
     void setPlayBackMode(int);
@@ -51,6 +56,8 @@ public:
     void setPlayerSilient(bool);
 
     void setPlayerVolume(int);
+
+    void readFromSQLite();
 
 protected:
     void mouseMoveEvent(QMouseEvent* event); //处理鼠标左键调整窗口位置
@@ -112,5 +119,7 @@ private:
     int duration;//当前歌曲总时长
 
     LrcPage* lrcPage;
+
+    QSqlDatabase sqlite;
 };
 #endif // WIDGET_H

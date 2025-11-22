@@ -8,6 +8,7 @@
 #include <QJsonArray>
 #include <QJsonObject>
 #include <algorithm>
+#include <QSqlError>
 #include <random>
 #include <QList>
 #include <QFileDialog>
@@ -25,10 +26,13 @@ Widget::Widget(QWidget *parent)
 
     initUi(); //初始化界面控件
 
+    initSQLite();
+
+    initMusicList();
+
     initPlayer();
 
     connectTheSlots();
-
 }
 
 Widget::~Widget()
@@ -149,7 +153,6 @@ void Widget::connectTheSlots()
 
         ui->progressBar->setMusicSliderValue((float)position / (float)this->duration);
 
-        qDebug() << "position" << position;
         lrcPage->showLrcWordLine(position);
     });
 
@@ -187,6 +190,59 @@ void Widget::initPlayer()
     output->setVolume(0.2);
 
     srand(0);
+}
+
+void Widget::initSQLite()
+{
+    //打开数据库
+    sqlite = QSqlDatabase::addDatabase("QSQLITE");
+    sqlite.setDatabaseName("QQMusic.db");
+    if(!sqlite.open())
+    {
+        qDebug() << "sqlite open error";
+        return;
+    }
+    qDebug() << "sqlite open success";
+
+
+    /*QSqlQuery drop("drop table musicInfo");
+    if(drop.exec())
+    {
+        qDebug() << "done";
+    }*/
+
+    //创建表
+    QString sql_create_table = "create table if not exists musicInfo(\
+                                musicId varchar(200) primary key,\
+                                musicName varchar(50),\
+                                musicSinger varchar(50),\
+                                musicAlbum varchar(30),\
+                                duration integer,\
+                                isLike boolean,\
+                                isHistory boolean,\
+                                musicUrl varchar(256),\
+                                musicCover varchar(30));";
+    QSqlQuery query;
+    if(!query.exec(sql_create_table))
+    {
+        qDebug() << "create table musicInfo fail" << query.lastError().text();
+        return;
+    }
+    qDebug() << "create table musicInfo success";
+}
+
+void Widget::initMusicList()
+{
+    musicList.readFromMusicListDB();
+
+    ui->likePage->setMusicListType(PageType::LIKE_PAGE);
+    ui->likePage->refresh(musicList);
+
+    ui->recentPage->setMusicListType(PageType::RECENT_PAGE);
+    ui->recentPage->refresh(musicList);
+
+    ui->localPage->setMusicListType(PageType::LOCAL_PAGE);
+    ui->localPage->refresh(musicList);
 }
 
 QJsonArray& Widget::randomPiction(std::mt19937& g)
@@ -271,7 +327,11 @@ void Widget::initUi()
     //option + enter
     //f1 for help
     this->setWindowFlag(Qt::FramelessWindowHint, true); //delete the tabColumn
-    connect(ui->quit, &QPushButton::clicked, this, &Widget::close); // close the window
+    connect(ui->quit, &QPushButton::clicked, this, [=](){
+        musicList.writeToDB();
+        sqlite.close();
+        close();
+    }); // close the window
 
     //设置背景透明
     setAttribute(Qt::WA_TranslucentBackground, true);
@@ -309,13 +369,13 @@ void Widget::initUi()
     ui->supplyMusic->createRecBoxItem();
 
     //设置commonPage
-    ui->likePage->setMusicListType(PageType::LIKE_PAGE);
+    //ui->likePage->setMusicListType(PageType::LIKE_PAGE);
     ui->likePage->setCommonPageUi("我喜欢", ":/images/ilikebg.png");
 
-    ui->localPage->setMusicListType(PageType::LOCAL_PAGE);
+    //ui->localPage->setMusicListType(PageType::LOCAL_PAGE);
     ui->localPage->setCommonPageUi("本地音乐", ":/images/localbg.png");
 
-    ui->recentPage->setMusicListType(PageType::RECENT_PAGE);
+    //ui->recentPage->setMusicListType(PageType::RECENT_PAGE);
     ui->recentPage->setCommonPageUi("最近播放", ":/images/recentbg.png");
 
     //音量调节页面
@@ -593,7 +653,10 @@ void Widget::updateMusicInfo()
     //更新并解析歌词文件路径
     if(it != musicList.end())
     {
+        qDebug() << it->getMusicUrl();
         currentLrcFilePath = it->getLrcFilePath();
+        qDebug() << currentLrcFilePath;
+        qDebug() << "++++++++++++++++++++++";
         lrcPage->parseLrcFile(currentLrcFilePath);
         lrcPage->setMusicInfo(musicName, singerName);
     }

@@ -14,10 +14,10 @@ EQ            = =
 
 CC            = /Library/Developer/CommandLineTools/usr/bin/clang
 CXX           = /Library/Developer/CommandLineTools/usr/bin/clang++
-DEFINES       = -DQT_QML_DEBUG -DQT_MULTIMEDIA_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB
+DEFINES       = -DQT_QML_DEBUG -DQT_MULTIMEDIA_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_SQL_LIB -DQT_CORE_LIB
 CFLAGS        = -pipe -g $(EXPORT_ARCH_ARGS) -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mmacosx-version-min=12 -Wall -Wextra $(DEFINES)
 CXXFLAGS      = -pipe -stdlib=libc++ -g -std=gnu++1z $(EXPORT_ARCH_ARGS) -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mmacosx-version-min=12 -Wall -Wextra $(DEFINES)
-INCPATH       = -I../../../miniQQMusic -I. -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -F/Users/wangjiale/Qt/6.9.3/macos/lib
+INCPATH       = -I../../../miniQQMusic -I. -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -F/Users/wangjiale/Qt/6.9.3/macos/lib
 QMAKE         = /Users/wangjiale/Qt/6.9.3/macos/bin/qmake
 DEL_FILE      = rm -f
 CHK_DIR_EXISTS= test -d
@@ -40,7 +40,7 @@ DISTNAME      = miniQQMusic1.0.0
 DISTDIR = /Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic/build/Qt_6_9_3_for_macOS-Debug/.tmp/miniQQMusic1.0.0
 LINK          = /Library/Developer/CommandLineTools/usr/bin/clang++
 LFLAGS        = -stdlib=libc++ -headerpad_max_install_names $(EXPORT_ARCH_ARGS) -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mmacosx-version-min=12 -Wl,-rpath,@executable_path/../Frameworks -Wl,-rpath,/Users/wangjiale/Qt/6.9.3/macos/lib
-LIBS          = $(SUBLIBS) -F/Users/wangjiale/Qt/6.9.3/macos/lib -framework QtMultimedia -framework QtWidgets -framework QtGui -framework AppKit -framework ImageIO -framework Metal -framework QtNetwork -framework QtCore -framework IOKit -framework DiskArbitration -framework UniformTypeIdentifiers -framework OpenGL   
+LIBS          = $(SUBLIBS) -F/Users/wangjiale/Qt/6.9.3/macos/lib -framework QtMultimedia -framework QtWidgets -framework QtGui -framework AppKit -framework ImageIO -framework Metal -framework QtNetwork -framework QtSql -framework QtCore -framework IOKit -framework DiskArbitration -framework UniformTypeIdentifiers -framework OpenGL   
 AR            = /Library/Developer/CommandLineTools/usr/bin/ar cq
 RANLIB        = /Library/Developer/CommandLineTools/usr/bin/ranlib -s
 SED           = sed
@@ -694,6 +694,7 @@ Makefile: ../../miniQQMusic.pro /Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-cla
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Resources/QtWidgets.prl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Resources/QtGui.prl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Resources/QtNetwork.prl \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Resources/QtSql.prl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Resources/QtCore.prl
 	$(QMAKE) -o Makefile ../../miniQQMusic.pro -spec macx-clang CONFIG+=debug CONFIG+=qml_debug
 /Users/wangjiale/Qt/6.9.3/macos/mkspecs/features/spec_pre.prf:
@@ -950,6 +951,7 @@ Makefile: ../../miniQQMusic.pro /Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-cla
 /Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Resources/QtWidgets.prl:
 /Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Resources/QtGui.prl:
 /Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Resources/QtNetwork.prl:
+/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Resources/QtSql.prl:
 /Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Resources/QtCore.prl:
 qmake: FORCE
 	@$(QMAKE) -o Makefile ../../miniQQMusic.pro -spec macx-clang CONFIG+=debug CONFIG+=qml_debug
@@ -1021,7 +1023,7 @@ moc_btform.cpp: ../../btform.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QPropertyAnimation \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qpropertyanimation.h \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/moc
-	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../btform.h -o moc_btform.cpp
+	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../btform.h -o moc_btform.cpp
 
 moc_commonpage.cpp: ../../commonpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
@@ -1033,6 +1035,8 @@ moc_commonpage.cpp: ../../commonpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qlist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUrl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlDatabase \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqldatabase.h \
 		../../music.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
@@ -1042,7 +1046,7 @@ moc_commonpage.cpp: ../../commonpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QObject \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qobject.h \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/moc
-	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../commonpage.h -o moc_commonpage.cpp
+	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../commonpage.h -o moc_commonpage.cpp
 
 moc_listitembox.cpp: ../../listitembox.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
@@ -1053,25 +1057,29 @@ moc_listitembox.cpp: ../../listitembox.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qevent.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QMouseEvent \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/moc
-	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../listitembox.h -o moc_listitembox.cpp
+	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../listitembox.h -o moc_listitembox.cpp
 
 moc_lrcpage.cpp: ../../lrcpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QPropertyAnimation \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qpropertyanimation.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QJsonArray \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qjsonarray.h \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/moc
-	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../lrcpage.h -o moc_lrcpage.cpp
+	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../lrcpage.h -o moc_lrcpage.cpp
 
 moc_musicslider.cpp: ../../musicslider.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/moc
-	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../musicslider.h -o moc_musicslider.cpp
+	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../musicslider.h -o moc_musicslider.cpp
 
 moc_qmediaplaylist.cpp: ../../qmediaplaylist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QObject \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qobject.h \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/moc
-	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../qmediaplaylist.h -o moc_qmediaplaylist.cpp
+	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../qmediaplaylist.h -o moc_qmediaplaylist.cpp
 
 moc_qplaylistfileparser.cpp: ../../qplaylistfileparser.h \
 		../../qmediaplaylist.h \
@@ -1079,7 +1087,7 @@ moc_qplaylistfileparser.cpp: ../../qplaylistfileparser.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qobject.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/qtmultimediaglobal.h \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/moc
-	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../qplaylistfileparser.h -o moc_qplaylistfileparser.cpp
+	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../qplaylistfileparser.h -o moc_qplaylistfileparser.cpp
 
 moc_recbox.cpp: ../../recbox.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
@@ -1087,19 +1095,19 @@ moc_recbox.cpp: ../../recbox.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QJsonArray \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qjsonarray.h \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/moc
-	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../recbox.h -o moc_recbox.cpp
+	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../recbox.h -o moc_recbox.cpp
 
 moc_recboxitem.cpp: ../../recboxitem.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/moc
-	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../recboxitem.h -o moc_recboxitem.cpp
+	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../recboxitem.h -o moc_recboxitem.cpp
 
 moc_volumetool.cpp: ../../volumetool.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/moc
-	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../volumetool.h -o moc_volumetool.cpp
+	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../volumetool.h -o moc_volumetool.cpp
 
 moc_widget.cpp: ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
@@ -1111,6 +1119,8 @@ moc_widget.cpp: ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/qmediaplayer.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/QAudioOutput \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/qaudiooutput.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QPropertyAnimation \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qpropertyanimation.h \
 		../../qmediaplaylist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QObject \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qobject.h \
@@ -1121,14 +1131,17 @@ moc_widget.cpp: ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qlist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUrl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlDatabase \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqldatabase.h \
 		../../music.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
 		../../commonpage.h \
+		../../lrcpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/moc
-	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../widget.h -o moc_widget.cpp
+	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../widget.h -o moc_widget.cpp
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
@@ -1205,6 +1218,8 @@ commonpage.o: ../../commonpage.cpp ../../commonpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qlist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUrl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlDatabase \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqldatabase.h \
 		../../music.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
@@ -1242,7 +1257,19 @@ listitembox.o: ../../listitembox.cpp ../../listitembox.h \
 lrcpage.o: ../../lrcpage.cpp ../../lrcpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
-		ui_lrcpage.h
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QPropertyAnimation \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qpropertyanimation.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QJsonArray \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qjsonarray.h \
+		ui_lrcpage.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QMouseEvent \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qevent.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QFile \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qfile.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QJsonObject \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qjsonobject.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QJsonValue \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qjsonvalue.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o lrcpage.o ../../lrcpage.cpp
 
 main.o: ../../main.cpp ../../widget.h \
@@ -1255,6 +1282,8 @@ main.o: ../../main.cpp ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/qmediaplayer.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/QAudioOutput \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/qaudiooutput.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QPropertyAnimation \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qpropertyanimation.h \
 		../../qmediaplaylist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QObject \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qobject.h \
@@ -1265,12 +1294,15 @@ main.o: ../../main.cpp ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qlist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUrl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlDatabase \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqldatabase.h \
 		../../music.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
 		../../commonpage.h \
+		../../lrcpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QApplication \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qapplication.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../main.cpp
@@ -1305,6 +1337,8 @@ musiclist.o: ../../musiclist.cpp ../../musiclist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qlist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUrl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlDatabase \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqldatabase.h \
 		../../music.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
@@ -1315,7 +1349,9 @@ musiclist.o: ../../musiclist.cpp ../../musiclist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QMimeType \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qmimetype.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QDebug \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qdebug.h
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qdebug.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlQuery \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqlquery.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o musiclist.o ../../musiclist.cpp
 
 musicslider.o: ../../musicslider.cpp ../../musicslider.h \
@@ -1426,6 +1462,8 @@ widget.o: ../../widget.cpp ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/qmediaplayer.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/QAudioOutput \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/qaudiooutput.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QPropertyAnimation \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qpropertyanimation.h \
 		../../qmediaplaylist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QObject \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qobject.h \
@@ -1436,17 +1474,18 @@ widget.o: ../../widget.cpp ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qlist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUrl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlDatabase \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqldatabase.h \
 		../../music.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
 		../../commonpage.h \
+		../../lrcpage.h \
 		ui_widget.h \
 		../../musicslider.h \
 		../../btform.h \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QPropertyAnimation \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qpropertyanimation.h \
 		../../recbox.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QMouseEvent \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qevent.h \

@@ -41,7 +41,7 @@ void LrcPage::parseLrcFile(QString &filePath)
 
     if(!lrcFile->isOpen())
     {
-        qDebug() << "文件打开失败";
+        qDebug() << "文件打开失败----";
         return;
     }
     else
