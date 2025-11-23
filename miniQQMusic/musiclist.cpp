@@ -18,6 +18,20 @@ void MusicList::addMusicsByUrls(QList<QUrl> &list)
 
     for(auto& e : list)
     {
+        QString filePath = e.toLocalFile();
+        if(musicPaths.contains(filePath))
+        {
+            qDebug() << "***************";
+            qDebug() << "filePath contained: "<< filePath;
+            continue;
+        }
+        else
+        {
+            qDebug() << "***************";
+            qDebug() << "filePath not contained: "<< filePath;
+            musicPaths.insert(filePath);
+        }
+
         //通过QMimeDatabase对象来获取对象数据，目的是检查文件是否符合要求
         QMimeDatabase mimedb;
         QMimeType mimetype = mimedb.mimeTypeForFile(e.toLocalFile());
@@ -31,7 +45,6 @@ void MusicList::addMusicsByUrls(QList<QUrl> &list)
         //这里采取的想法是通过music的第二个构造函数，通过给予一个url
         //让music通过QMediaPlayer和QMetaData来自动获取这个url所
         //指向的文件的信息，完成剩余构造
-        qDebug() << "MusicUrl in MusicList" << e;
         musicList.push_back(e);
     }
 }
@@ -82,12 +95,12 @@ void MusicList::readFromMusicListDB()
     while(query.next())
     {
         QString tmp = query.value(7).toString();
+        musicPaths.insert(tmp);
         tmp.insert(0, "file://");
-        qDebug() << tmp;
+        qDebug() << "***************";
+        qDebug() << "musicPaths in read: "<<tmp;
 
         Music music(tmp);
-        qDebug() << "***********";
-        //qDebug() << query.value(7).toString();
         music.setMusicId(query.value(0).toString());
         music.setMusicName(query.value(1).toString());
         music.setMusicSinger(query.value(2).toString());
@@ -95,8 +108,6 @@ void MusicList::readFromMusicListDB()
         music.setDuration(query.value(4).toLongLong());
         music.setIsLike(query.value(5).toBool());
         music.setIsHistory(query.value(6).toBool());
-        //music.setMusicUrl(query.value(7).toUrl());
-        //music.setMusicCover(query.value(8).toString());
 
         musicList.push_back(music);
     }

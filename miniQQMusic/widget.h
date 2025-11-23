@@ -121,5 +121,7 @@ private:
     LrcPage* lrcPage;
 
     QSqlDatabase sqlite;
+
+    bool isDrag = false;
 };
 #endif // WIDGET_H

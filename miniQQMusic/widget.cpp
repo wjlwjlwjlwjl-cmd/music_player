@@ -400,6 +400,7 @@ void Widget::mousePressEvent(QMouseEvent* event)
     {
         //获取窗口左上角在整个屏幕中的位置（全局坐标-局部坐标）
         dragPosition = event->globalPos() - geometry().topLeft();
+        isDrag = true;
         return;
     }
     QWidget::mousePressEvent(event); //不需要重写的部分交给父类处理
@@ -423,6 +424,7 @@ void Widget::setStackWidgetIndex(int id)
             item->highLighting();
         }
     }
+    isDrag = false;
 }
 
 void Widget::updateLikeMusicAndPage(bool isLike, const QString &musicId)
@@ -438,7 +440,7 @@ void Widget::updateLikeMusicAndPage(bool isLike, const QString &musicId)
 
 void Widget::mouseMoveEvent(QMouseEvent* event)
 {
-    if(Qt::LeftButton == event->buttons())
+    if(Qt::LeftButton == event->buttons() && isDrag)
     {
         //根据鼠标当前位置设置新的位置
         move(event->globalPos() - dragPosition);

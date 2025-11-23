@@ -5,6 +5,7 @@
 #include <QList>
 #include <QUrl>
 #include <QSqlDatabase>
+#include <QSet>
 #include "music.h"
 
 typedef QVector<Music>::Iterator Iterator;
@@ -31,6 +32,8 @@ private:
     QVector<Music> musicList;
 
     QSqlDatabase sqlite;
+
+    QSet<QString> musicPaths;
 };
 
 #endif // MUSICLIST_H
