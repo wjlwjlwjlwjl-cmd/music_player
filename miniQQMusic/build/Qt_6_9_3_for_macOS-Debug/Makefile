@@ -1028,6 +1028,8 @@ moc_btform.cpp: ../../btform.h \
 moc_commonpage.cpp: ../../commonpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QListWidgetItem \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qlistwidget.h \
 		../../musiclist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVector \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvector.h \
@@ -1147,6 +1149,8 @@ moc_widget.cpp: ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlQuery \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqlquery.h \
 		../../commonpage.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QListWidgetItem \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qlistwidget.h \
 		../../lrcpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/moc
 	/Users/wangjiale/Qt/6.9.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/wangjiale/Qt/6.9.3/macos/mkspecs/macx-clang -I/Users/wangjiale/Desktop/C++音乐客户端/miniQQMusic -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtNetwork.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers -I/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/17/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/wangjiale/Qt/6.9.3/macos/lib ../../widget.h -o moc_widget.cpp
@@ -1219,6 +1223,8 @@ btform.o: ../../btform.cpp ../../btform.h \
 commonpage.o: ../../commonpage.cpp ../../commonpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QWidget \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QListWidgetItem \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qlistwidget.h \
 		../../musiclist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVector \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvector.h \
@@ -1246,7 +1252,6 @@ commonpage.o: ../../commonpage.cpp ../../commonpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QModelIndex \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qabstractitemmodel.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QListWidget \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qlistwidget.h \
 		../../listitembox.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QEvent \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qcoreevent.h \
@@ -1318,6 +1323,8 @@ main.o: ../../main.cpp ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlQuery \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqlquery.h \
 		../../commonpage.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QListWidgetItem \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qlistwidget.h \
 		../../lrcpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QApplication \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qapplication.h \
@@ -1516,8 +1523,13 @@ widget.o: ../../widget.cpp ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlQuery \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqlquery.h \
 		../../commonpage.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QListWidgetItem \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qlistwidget.h \
 		../../lrcpage.h \
 		ui_widget.h \
+		../../musicslider.h \
+		../../btform.h \
+		../../recbox.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QMouseEvent \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qevent.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QGraphicsDropShadowEffect \

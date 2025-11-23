@@ -30,6 +30,8 @@ public:
 
     Iterator findMusicByMusicName(const QString&);
 
+    bool isEmpty();
+
 private:
     QVector<Music> musicList;
 

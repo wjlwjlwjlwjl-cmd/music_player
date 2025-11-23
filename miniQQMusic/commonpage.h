@@ -14,7 +14,8 @@ enum PageType
 {
     LIKE_PAGE,
     LOCAL_PAGE,
-    RECENT_PAGE
+    RECENT_PAGE,
+    SEARCH_PAGE
 };
 
 class CommonPage : public QWidget
@@ -40,9 +41,7 @@ public:
 
     void updateMusicCover(QVariant);
 
-    void showResultMusic(Music&);
-
-    void refreshSearched(MusicList&);
+    void initSearchPage();
 signals:
     void updateLikeMusic(bool, const QString);
 
@@ -55,7 +54,7 @@ private:
 
     PageType pageType;
     QVector<QString> musicOfPage;
-    QVector<QListWidgetItem*> items;
+    QSet<QListWidgetItem*> items;
 };
 
 #endif // COMMONPAGE_H

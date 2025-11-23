@@ -81,6 +81,7 @@ public:
     CommonPage *likePage;
     CommonPage *localPage;
     CommonPage *recentPage;
+    CommonPage *searchPage;
     MusicSlider *progressBar;
     QVBoxLayout *verticalLayout_8;
     QWidget *controlBox;
@@ -412,6 +413,9 @@ public:
         recentPage = new CommonPage();
         recentPage->setObjectName("recentPage");
         stackedWidget->addWidget(recentPage);
+        searchPage = new CommonPage();
+        searchPage->setObjectName("searchPage");
+        stackedWidget->addWidget(searchPage);
 
         verticalLayout_7->addWidget(stackedWidget);
 
@@ -603,7 +607,7 @@ public:
 
         retranslateUi(Widget);
 
-        stackedWidget->setCurrentIndex(1);
+        stackedWidget->setCurrentIndex(4);
 
 
         QMetaObject::connectSlotsByName(Widget);

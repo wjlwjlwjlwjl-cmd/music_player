@@ -53,14 +53,18 @@ void CommonPage::addMusicToCommonPage(MusicList& musiclist)
         {
         case LIKE_PAGE:
             if(music.getIsLike())
-            musicOfPage.push_back(music.getMusicId());
+                musicOfPage.push_back(music.getMusicId());
             break;
         case LOCAL_PAGE:
-            musicOfPage.push_back(music.getMusicId());
+                musicOfPage.push_back(music.getMusicId());
             break;
         case RECENT_PAGE:
             if(music.getIsHistory())
-            musicOfPage.push_back(music.getMusicId());
+                musicOfPage.push_back(music.getMusicId());
+            break;
+        case SEARCH_PAGE:
+            if(music.getIsSearched())
+                musicOfPage.push_back(music.getMusicId());
             break;
         default:
             qDebug() << "暂未支持";
@@ -79,7 +83,7 @@ void CommonPage::refresh(MusicList & musiclist)
 
         ListItemBox* listItemBox = new ListItemBox(ui->pageMusicList);
         QListWidgetItem* item = new QListWidgetItem(ui->pageMusicList);
-        items.push_back(item);
+        items.insert(item);
 
         item->setSizeHint(QSize(listItemBox->width(), listItemBox->height()));
         listItemBox->setMusicNameLabel(it->getMusicName());
@@ -127,6 +131,12 @@ void CommonPage::addMusicToPlaylist(MusicList &musicList, QMediaPlaylist *playli
                 playlist->addMedia(music.getMusicUrl());
             }
             break;
+        case SEARCH_PAGE:
+            if(music.getIsSearched())
+            {
+                playlist->addMedia(music.getMusicUrl());
+            }
+            break;
         default:
             qDebug() << "尚未支持";
         }
@@ -152,25 +162,19 @@ void CommonPage::updateMusicCover(QVariant imageVariant)
     }
     else
     {
-        qDebug() << "no cover***************8";
         QString path(":/images/non-music.png");
         ui->musicImageLabel->setPixmap(path);
     }
     ui->musicImageLabel->setScaledContents(true);
 }
 
-void CommonPage::showResultMusic(Music& music)
+void CommonPage::initSearchPage()
 {
-    for(auto & e : items)
+    if(pageType == SEARCH_PAGE)
     {
-        ui->pageMusicList->removeItemWidget(e);
+        ui->PageTitle->setText("搜索结果");
+        ui->musicImageLabel->setPixmap(QPixmap(":/images/sousuo.png"));
+        ui->musicImageLabel->setScaledContents(true);
+        //ui->musicImageLabel->setStyleSheet("background-position: center, center");
     }
-
-    MusicList musicListSearched;
-    QList<QUrl> list;
-    list.push_back(music.getMusicUrl());
-    musicListSearched.addMusicsByUrls(list);
-    refresh(musicListSearched);
 }
-
-

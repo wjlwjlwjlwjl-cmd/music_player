@@ -124,3 +124,8 @@ Iterator MusicList::findMusicByMusicName(const QString& musicName)
     }
     return end();
 }
+
+bool MusicList::isEmpty()
+{
+    return musicList.isEmpty();
+}

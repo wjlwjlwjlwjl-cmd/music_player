@@ -106,6 +106,10 @@ void Widget::connectTheSlots()
         updateLikeMusicAndPage(isLike, musicId);
     });
 
+    connect(ui->searchPage, &CommonPage::updateLikeMusic, this, [=](bool isLike, const QString& musicId){
+        updateLikeMusicAndPage(isLike, musicId);
+    });
+
     //播放按钮
     connect(ui->play, &QPushButton::clicked, this, [=](){
         onPlayMusic();
@@ -128,11 +132,13 @@ void Widget::connectTheSlots()
     connect(ui->likePage, &CommonPage::playAll, this, &Widget::onPlayAll);
     connect(ui->localPage, &CommonPage::playAll, this, &Widget::onPlayAll);
     connect(ui->recentPage, &CommonPage::playAll, this, &Widget::onPlayAll);
+    connect(ui->searchPage, &CommonPage::playAll, this, &Widget::onPlayAll);
 
     //双击播放
     connect(ui->likePage, &CommonPage::playMusicByIndex, this, &Widget::playClickedMusic);
     connect(ui->localPage, &CommonPage::playMusicByIndex, this, &Widget::playClickedMusic);
     connect(ui->recentPage, &CommonPage::playMusicByIndex, this, &Widget::playClickedMusic);
+    connect(ui->searchPage, &CommonPage::playMusicByIndex, this, &Widget::playClickedMusic);
 
     //静音
     connect(volumeTool, &VolumeTool::silient, this, &Widget::setPlayerSilient);
@@ -176,29 +182,31 @@ void Widget::connectTheSlots()
 
     //搜索框
     connect(ui->searchBox, &QLineEdit::returnPressed, this, [=](){
+        for(auto& e : musicList)
+        {
+            if(e.getIsSearched())
+            {
+                e.setIsSearched(false);
+            }
+        }
+
         QString music = ui->searchBox->text();
 
         if(music == "")
         {
+            currentPage = ui->localPage;
+            setStackWidgetIndex(2);
             ui->localPage->refresh(musicList);
             return;
         }
 
         auto it = musicList.findMusicByMusicName(music);
-        currentPage = ui->localPage;
-        setStackWidgetIndex(2);
+        currentPage = ui->searchPage;
+        setStackWidgetIndex(4);
         if(it != musicList.end())
         {
-            //currentPage = ui->localPage;
-            Music music(it->getMusicUrl());
-            music.setMusicName(it->getMusicName());
-            music.setMusicSinger(it->getMusicSinger());
-            music.setMusicAlbum(it->getMusicAlbum());
-            music.setMusicId(it->getMusicId());
-            music.setMusicDuration(it->getMusicDuration());
-            music.setIsLike(it->getIsLike());
-            music.setIsHistory(it->getIsHistory());
-            currentPage->showResultMusic(music);
+            it->setIsSearched(true);
+            ui->searchPage->refresh(musicList);
         }
         else
         {
@@ -427,6 +435,10 @@ void Widget::initUi()
     lrcAnimation->setDuration(250);
     lrcAnimation->setStartValue(QRect(10, 10 + lrcPage->height(), lrcPage->width(), lrcPage->height()));
     lrcAnimation->setEndValue(QRect(10, 10, lrcPage->width(), lrcPage->height()));
+
+    //设置搜索页
+    ui->searchPage->setMusicListType(PageType::SEARCH_PAGE);
+    ui->searchPage->initSearchPage();
 }
 
 //实现左键拖拽改变窗口位置的效果
@@ -625,6 +637,9 @@ void Widget::onPlayAll(PageType pageType)
     case RECENT_PAGE:
         page = ui->recentPage;
         break;
+    case SEARCH_PAGE:
+        page = ui->searchPage;
+        break;
     default:
         qDebug() << "未支持的全部播放模式";
     }
@@ -637,8 +652,12 @@ void Widget::playAllOnCommonPage(CommonPage* page, int index)
 {
     currentPage = page;
     playlist->clear();
+    //qDebug() << musicList.isEmpty();
     page->addMusicToPlaylist(musicList, playlist);
+    qDebug() << playlist->isEmpty() << "<<<<<<";
     player->setSource(playlist->media(index));
+    qDebug() << playlist->media(index);
+    qDebug() << "<<<<<<<<<<";
 
     playBackMode = Loop;
     currentIndex = index;

@@ -529,7 +529,7 @@ background-color:#f5f5f5;
                <string notr="true">background: #f1f1f1</string>
               </property>
               <property name="currentIndex">
-               <number>1</number>
+               <number>4</number>
               </property>
               <widget class="QWidget" name="recmPage">
                <property name="minimumSize">
@@ -684,6 +684,7 @@ background-color:#f5f5f5;
               <widget class="CommonPage" name="likePage"/>
               <widget class="CommonPage" name="localPage"/>
               <widget class="CommonPage" name="recentPage"/>
+              <widget class="CommonPage" name="searchPage"/>
              </widget>
             </item>
             <item>

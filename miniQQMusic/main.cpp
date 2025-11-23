@@ -21,6 +21,6 @@ int main(int argc, char *argv[])
 
     Widget w;
     w.show();
-    memory.detach();
+    //memory.detach();
     return a.exec();
 }

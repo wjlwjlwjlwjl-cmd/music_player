@@ -69,7 +69,7 @@ public:
         musicImageLabel->setObjectName("musicImageLabel");
         musicImageLabel->setMinimumSize(QSize(140, 140));
         musicImageLabel->setMaximumSize(QSize(140, 140));
-        musicImageLabel->setStyleSheet(QString::fromUtf8(""));
+        musicImageLabel->setStyleSheet(QString::fromUtf8("background-position: center center;"));
 
         horizontalLayout->addWidget(musicImageLabel);
 

@@ -84,7 +84,7 @@
          </size>
         </property>
         <property name="styleSheet">
-         <string notr="true"/>
+         <string notr="true">background-position: center center;</string>
         </property>
         <property name="text">
          <string/>
