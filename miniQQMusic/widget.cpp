@@ -14,6 +14,9 @@
 #include <QFileDialog>
 #include <QMediaMetaData>
 #include <memory>
+#include <QSystemTrayIcon>
+#include <QMenu>
+#include <QMessageBox>
 #include "qmediaplaylist.h"
 #include "volumetool.h"
 #include "musiclist.h"
@@ -453,7 +456,13 @@ void Widget::mouseMoveEvent(QMouseEvent* event)
 
 void Widget::onPlayMusic()
 {
-    if(player->playbackState() == QMediaPlayer::PlayingState)
+    if(playlist->isEmpty())
+    {
+        QMessageBox* message = new QMessageBox(this);
+        message->setText("当前没有音乐播放");
+        message->show();
+    }
+    else if(player->playbackState() == QMediaPlayer::PlayingState)
     {
         player->pause();
         ui->play->setStyleSheet("background-image: url(:/images/play3.png);background-position: center center;");
@@ -461,13 +470,11 @@ void Widget::onPlayMusic()
     else if(player->playbackState() == QMediaPlayer::PausedState)
     {
         player->play();
-        //ui->play->setIcon(QIcon(":/images/play_on.png"));
         ui->play->setStyleSheet("background-image: url(:/images/play_on.png);background-position: center center;");
     }
     else if(player->playbackState() == QMediaPlayer::StoppedState)
     {
         player->play();
-        //ui->play->setIcon(QIcon(":/images/play_on.png"));
         ui->play->setStyleSheet("background-image: url(:/images/play_on.png);background-position: center center;");
     }
     else {

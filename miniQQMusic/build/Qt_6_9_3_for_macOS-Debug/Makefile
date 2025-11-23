@@ -1037,11 +1037,15 @@ moc_commonpage.cpp: ../../commonpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlDatabase \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqldatabase.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QSet \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qset.h \
 		../../music.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlQuery \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqlquery.h \
 		../../qmediaplaylist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QObject \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qobject.h \
@@ -1121,6 +1125,8 @@ moc_widget.cpp: ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/qaudiooutput.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QPropertyAnimation \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qpropertyanimation.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlDatabase \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqldatabase.h \
 		../../qmediaplaylist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QObject \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qobject.h \
@@ -1131,13 +1137,15 @@ moc_widget.cpp: ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qlist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUrl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlDatabase \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqldatabase.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QSet \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qset.h \
 		../../music.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlQuery \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqlquery.h \
 		../../commonpage.h \
 		../../lrcpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/libexec/moc
@@ -1220,11 +1228,15 @@ commonpage.o: ../../commonpage.cpp ../../commonpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlDatabase \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqldatabase.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QSet \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qset.h \
 		../../music.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlQuery \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqlquery.h \
 		../../qmediaplaylist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QObject \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qobject.h \
@@ -1284,6 +1296,8 @@ main.o: ../../main.cpp ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/qaudiooutput.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QPropertyAnimation \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qpropertyanimation.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlDatabase \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqldatabase.h \
 		../../qmediaplaylist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QObject \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qobject.h \
@@ -1294,17 +1308,23 @@ main.o: ../../main.cpp ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qlist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUrl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlDatabase \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqldatabase.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QSet \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qset.h \
 		../../music.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlQuery \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqlquery.h \
 		../../commonpage.h \
 		../../lrcpage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QApplication \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qapplication.h
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qapplication.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QSharedMemory \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qsharedmemory.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QMessageBox \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qmessagebox.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../main.cpp
 
 music.o: ../../music.cpp ../../music.h \
@@ -1314,6 +1334,10 @@ music.o: ../../music.cpp ../../music.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlDatabase \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqldatabase.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlQuery \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqlquery.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUuid \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/quuid.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/QMediaPlayer \
@@ -1326,6 +1350,8 @@ music.o: ../../music.cpp ../../music.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariantmap.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QDebug \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qdebug.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlError \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqlerror.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QCoreApplication \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qcoreapplication.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o music.o ../../music.cpp
@@ -1339,19 +1365,23 @@ musiclist.o: ../../musiclist.cpp ../../musiclist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlDatabase \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqldatabase.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QSet \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qset.h \
 		../../music.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlQuery \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqlquery.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QMimeDatabase \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qmimedatabase.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QMimeType \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qmimetype.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QDebug \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qdebug.h \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlQuery \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqlquery.h
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlError \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqlerror.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o musiclist.o ../../musiclist.cpp
 
 musicslider.o: ../../musicslider.cpp ../../musicslider.h \
@@ -1464,6 +1494,8 @@ widget.o: ../../widget.cpp ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/qaudiooutput.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QPropertyAnimation \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qpropertyanimation.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlDatabase \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqldatabase.h \
 		../../qmediaplaylist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QObject \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qobject.h \
@@ -1474,19 +1506,18 @@ widget.o: ../../widget.cpp ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qlist.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QUrl \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qurl.h \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlDatabase \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqldatabase.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QSet \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qset.h \
 		../../music.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QImage \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qimage.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QVariant \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qvariant.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlQuery \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqlquery.h \
 		../../commonpage.h \
 		../../lrcpage.h \
 		ui_widget.h \
-		../../musicslider.h \
-		../../btform.h \
-		../../recbox.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/QMouseEvent \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtGui.framework/Headers/qevent.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QGraphicsDropShadowEffect \
@@ -1495,10 +1526,18 @@ widget.o: ../../widget.cpp ../../widget.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qlineedit.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/QJsonObject \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtCore.framework/Headers/qjsonobject.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/QSqlError \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtSql.framework/Headers/qsqlerror.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QFileDialog \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qfiledialog.h \
 		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/QMediaMetaData \
-		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/qmediametadata.h
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtMultimedia.framework/Headers/qmediametadata.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QSystemTrayIcon \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qsystemtrayicon.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QMenu \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qmenu.h \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/QMessageBox \
+		/Users/wangjiale/Qt/6.9.3/macos/lib/QtWidgets.framework/Headers/qmessagebox.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o widget.o ../../widget.cpp
 
 qrc_images.o: qrc_images.cpp 
