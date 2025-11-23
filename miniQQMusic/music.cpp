@@ -13,6 +13,7 @@
 Music::Music()
     : isLike(false)
     , isHistroy(false)
+    , isSearched(false)
 {
     musicId = QUuid::createUuid().toString();
     parse();
@@ -22,6 +23,7 @@ Music::Music(QUrl url)
     : isLike(false)
     , isHistroy(false)
     , musicUrl(url)
+    , isSearched(false)
 {
     //解析路径信息
     qDebug() << "MusicUrl in Music" << musicUrl;
@@ -139,6 +141,16 @@ QString Music::getLrcFilePath()
     return lrcFilePath;
 }
 
+bool Music::getIsSearched()
+{
+    return isSearched;
+}
+
+void Music::setIsSearched(bool isSearched)
+{
+    this->isSearched = isSearched;
+}
+
 void Music::writeMusicInfo()
 {
     QSqlQuery query;
@@ -245,7 +257,7 @@ void Music::parse()
         {
             musicAlbum = "未知专辑";
         }
-
-
     }
 }
+
+

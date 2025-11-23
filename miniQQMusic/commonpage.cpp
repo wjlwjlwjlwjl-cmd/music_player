@@ -79,6 +79,7 @@ void CommonPage::refresh(MusicList & musiclist)
 
         ListItemBox* listItemBox = new ListItemBox(ui->pageMusicList);
         QListWidgetItem* item = new QListWidgetItem(ui->pageMusicList);
+        items.push_back(item);
 
         item->setSizeHint(QSize(listItemBox->width(), listItemBox->height()));
         listItemBox->setMusicNameLabel(it->getMusicName());
@@ -157,3 +158,19 @@ void CommonPage::updateMusicCover(QVariant imageVariant)
     }
     ui->musicImageLabel->setScaledContents(true);
 }
+
+void CommonPage::showResultMusic(Music& music)
+{
+    for(auto & e : items)
+    {
+        ui->pageMusicList->removeItemWidget(e);
+    }
+
+    MusicList musicListSearched;
+    QList<QUrl> list;
+    list.push_back(music.getMusicUrl());
+    musicListSearched.addMusicsByUrls(list);
+    refresh(musicListSearched);
+}
+
+

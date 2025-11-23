@@ -35,6 +35,8 @@ public:
     const QString& getMusicId() const;
     const QVariant& getMusicCover();
     QString getLrcFilePath();
+    bool getIsSearched();
+    void setIsSearched(bool);
 
     void writeMusicInfo();
 
@@ -53,6 +55,8 @@ private:
     bool isHistroy;
     QUrl musicUrl;
     QVariant musicCover;
+    bool isSearched;
 };
+
 
 #endif // MUSIC_H

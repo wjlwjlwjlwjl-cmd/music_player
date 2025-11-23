@@ -2,6 +2,7 @@
 #define COMMONPAGE_H
 
 #include <QWidget>
+#include <QListWidgetItem>
 #include "musiclist.h"
 #include "qmediaplaylist.h"
 
@@ -38,6 +39,10 @@ public:
     const QString& getMusicByIndex(int);
 
     void updateMusicCover(QVariant);
+
+    void showResultMusic(Music&);
+
+    void refreshSearched(MusicList&);
 signals:
     void updateLikeMusic(bool, const QString);
 
@@ -50,6 +55,7 @@ private:
 
     PageType pageType;
     QVector<QString> musicOfPage;
+    QVector<QListWidgetItem*> items;
 };
 
 #endif // COMMONPAGE_H

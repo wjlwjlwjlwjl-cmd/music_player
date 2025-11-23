@@ -173,6 +173,38 @@ void Widget::connectTheSlots()
         lrcPage->show();
         lrcAnimation->start();
     });
+
+    //搜索框
+    connect(ui->searchBox, &QLineEdit::returnPressed, this, [=](){
+        QString music = ui->searchBox->text();
+
+        if(music == "")
+        {
+            ui->localPage->refresh(musicList);
+            return;
+        }
+
+        auto it = musicList.findMusicByMusicName(music);
+        currentPage = ui->localPage;
+        setStackWidgetIndex(2);
+        if(it != musicList.end())
+        {
+            //currentPage = ui->localPage;
+            Music music(it->getMusicUrl());
+            music.setMusicName(it->getMusicName());
+            music.setMusicSinger(it->getMusicSinger());
+            music.setMusicAlbum(it->getMusicAlbum());
+            music.setMusicId(it->getMusicId());
+            music.setMusicDuration(it->getMusicDuration());
+            music.setIsLike(it->getIsLike());
+            music.setIsHistory(it->getIsHistory());
+            currentPage->showResultMusic(music);
+        }
+        else
+        {
+            QMessageBox::information(this, "QQMusic", "没有找到相关音乐捏...");
+        }
+    });
 }
 
 void Widget::initPlayer()
@@ -350,7 +382,7 @@ void Widget::initUi()
     ui->scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
     //设置输入框提示
-    ui->lineEdit->setPlaceholderText("输入你想找的音乐吧...");
+    ui->searchBox->setPlaceholderText("输入你想找的音乐吧...");
 
     //设置bodyLeft中的按钮信息
     ui->recm->setIconAndText(":/images/rec.png", "推荐", 0);
@@ -360,6 +392,7 @@ void Widget::initUi()
 
     //设置默认页面
     ui->stackedWidget->setCurrentIndex(0);
+    currentPage = ui->localPage;
     ui->recm->showAnimation();
     ui->recm->highLighting();
 

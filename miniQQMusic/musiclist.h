@@ -28,6 +28,8 @@ public:
 
     void readFromMusicListDB();
 
+    Iterator findMusicByMusicName(const QString&);
+
 private:
     QVector<Music> musicList;
 

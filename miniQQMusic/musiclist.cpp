@@ -112,3 +112,15 @@ void MusicList::readFromMusicListDB()
         musicList.push_back(music);
     }
 }
+
+Iterator MusicList::findMusicByMusicName(const QString& musicName)
+{
+    for(auto it = begin(); it != end(); it++)
+    {
+        if(it->getMusicName() == musicName)
+        {
+            return it;
+        }
+    }
+    return end();
+}

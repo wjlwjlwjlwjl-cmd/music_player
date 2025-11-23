@@ -41,7 +41,7 @@ public:
     QLabel *logo;
     QWidget *headRight;
     QHBoxLayout *horizontalLayout_4;
-    QLineEdit *lineEdit;
+    QLineEdit *searchBox;
     QWidget *settingBox;
     QHBoxLayout *horizontalLayout;
     QSpacerItem *horizontalSpacer;
@@ -162,18 +162,18 @@ public:
         horizontalLayout_4->setSpacing(0);
         horizontalLayout_4->setObjectName("horizontalLayout_4");
         horizontalLayout_4->setContentsMargins(8, 0, 0, 0);
-        lineEdit = new QLineEdit(headRight);
-        lineEdit->setObjectName("lineEdit");
-        lineEdit->setMinimumSize(QSize(0, 40));
-        lineEdit->setMaximumSize(QSize(16777215, 40));
-        lineEdit->setStyleSheet(QString::fromUtf8("background-color: #e3e3e3;\n"
+        searchBox = new QLineEdit(headRight);
+        searchBox->setObjectName("searchBox");
+        searchBox->setMinimumSize(QSize(0, 40));
+        searchBox->setMaximumSize(QSize(16777215, 40));
+        searchBox->setStyleSheet(QString::fromUtf8("background-color: #e3e3e3;\n"
 "border-radius:17px;\n"
 "padding-left:17px;\n"
 "color: black;\n"
 "font-size:20;\n"
 "placeholder: \"\346\220\234\347\264\242\346\241\206\";"));
 
-        horizontalLayout_4->addWidget(lineEdit);
+        horizontalLayout_4->addWidget(searchBox);
 
         settingBox = new QWidget(headRight);
         settingBox->setObjectName("settingBox");
@@ -613,7 +613,7 @@ public:
     {
         Widget->setWindowTitle(QCoreApplication::translate("Widget", "Widget", nullptr));
         logo->setText(QString());
-        lineEdit->setText(QString());
+        searchBox->setText(QString());
         skin->setText(QString());
         min->setText(QString());
         max->setText(QString());
