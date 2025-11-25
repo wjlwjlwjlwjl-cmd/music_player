@@ -50,6 +50,7 @@ void recBox::initRecBoxUi(QJsonArray& data, int row)
 
 void recBox::createRecBoxItem()
 {
+    //清除所有元素
     QList<recBoxItem*> recItemListUp = ui->recListUp->findChildren<recBoxItem*>();
     for(auto& e : recItemListUp)
     {
@@ -63,6 +64,7 @@ void recBox::createRecBoxItem()
         delete(e);
     }
 
+    //根据行列情况进行添加，从imageList这个jsonArray中取出文件路径
     if(row == 1)
         for(int i = currentIndex * 4; i < currentIndex * 4 + 4; i++)
         {
