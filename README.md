@@ -25,3 +25,36 @@
 
 ### 鼠标符号变成小手
 在recBoxItem中间设置一个按钮，将其背景和边框都设置为设置为none，再将其cursor设置为打开手势。
+
+## 自定义界面commonPage
+### 大体布局
+用弹簧+label和button于QStackedWidget来完成commonPage的构建，每一个音乐条目也设置为自定义控件ListItenBox用来展示歌曲信息。音量框采取弹出窗口
+```qt
+setWindowFlags(Qt::Pop | Qt::FrameLessWindowHint | Qt::NoDropShadowWindowHint);
+```
+至于音量框位置的设置，我们采取获取volume的位置，在将其左上角x坐标设置为mapToGlobal(QPoint(0, 0))-整个音量框的一半框度，高度为减去音量框的高度。最后show音量框
+
+## 音乐信息导入
+首先通过一个Music类来维护各种音乐信息：musicId(universaly unique id)、作者、歌名、QUrl、isLike、isRecent、isSelected等，而为了播放音乐，还要维护一个队列MusicList，其中最主要的是QVector<Music>。
+音乐的导入，目前支持的是从本地音乐导入，当点击addLocal后，构建QFileDialog，当其exec()返回的结果为QDialog::Accepted时，通过dialog->selectedUrls来获取一个QList<QUrl>，将这个链表传给QListWidget的addMusicByUrls，来添加Music对象列表。此时我们还对所选文件进行过滤，通过QMimeDataBase的mimeTypeForFile来获取文件的QMimeType，如果其不是"audio/mpeg""audio/flac""audio/wav"格式的文件，就都不进行添加。
+添加之后，对QUrl进行解析。解析歌曲文件，需要用到两个对象，一个是QMediaPlayer，一个是QMediaMetaData。在设置QMediaPlayer的setSource之后，获取player的metaData——data，通过data[QMediaMetaData::KeyName]来获取信息，而对于解析不出来的部分，比如歌名、歌手、专辑，采取字符串拼接的方式尝试从文件名解析，否则位置。
+
+## 音乐信息展示
+前面我们说过主界面中维护了一个MusicList，其中包含的是Music对象，其中有各种信息。在展示信息时，三个commonPage页面不一样，比如收藏只展示isLike，最近只展示isRecent，所以我们整体的思路是各取所需，在各个commonPage中维护一个PageType来表示当前页面类型，还有一个存储musicId(QUuid)的QVector。这样我们在进行页面切换时，只需要将主界面维护的全局Music列表交给响应的commonPage，在根据自身类型将需要的musicId添加到musicOfPage。
+这样就完成了各个页面对应歌曲的id在自身的保存，在显示时，在MusicList提供一个方法，根据QUuid来遍历寻找对应歌曲(findMusicByMusicId)，找到后，返回该位置的迭代器(重定义，其实就是QVector<Music>::Iterator)。commonPage拿到这个迭代器后，我们就可以通过Music的get方法进行信息获取了
+这是还有一个问题：怎么将音乐信息显示到ListItemBox中呢？我们展示区域采用的是QStackedWidget，其中有一个方法setItemWidget(QListWidgetItem*, QWidget*)，用于在QStackedWidget中显示，但是需要注意的是，这里只是显示，并不是将其添加到QStackedWidget中。前面我们已经获取音乐信息了，此时我们只需要将相应信息通过set方法显示即可
+### 搜索的显示。
+于上述三个页面有些许不同：在Music中设置一个isSearched，在MusicList中设置一个getMusicByMusicName，获取到相应Music对象迭代器后，将其isSearched设置为true，再切换到searchedPage，refresh，只将isSearched=true的音乐进行musicOfPage的添加。此时还需要注意的一点是，在接收到信号时，先将所有的Music的isSearched设置为false
+
+## 收藏功能
+在ListItemBox中维护一个bool，点击时取反，并自定义信号，当LikeButton被点击时发送该信号传递新的isLike，由commonPage作为中间人(因为前面说过ListItemBox只是用于展示)在refresh时链接槽函数，接收到信号时，向主界面发送当前迭代器的musicId。主界面获取后，维护全局的信息，通过接收到的id，由getMusicByMusicId来获取要更新的Music的迭代器，将其更新，最后将三个页面统一refresh，完成收藏、取消收藏和音乐信息的维护
+
+## 播放
+前面在通过QFileDialog获取文件时，在全局的musicList更新后，我们可以维护我们的playlist了，musicList是维护的所有音乐的信息，playlist是我们的播放队列。
+对于怎样维护我们的播放队列，我们的想法是：在导入播放队列后，如果不进行需要切换播放队列的操作（播放全部和双击播放）就都适用最初导入本地音乐顺序的播放队列，并将player->setSource(musicList.begin())；点击播放按钮时，检测player->playBackState()，如果为QMediaPlayer::PlayingState就pause，如果为QMediaPlayer::PausedState或者StoppedState就play。
+接下来是三种播放模式：顺序播放、随机播放、循环播放，其实就是维护一个currentIndex，记录当前播放歌曲在playlist的index，当点击下一首或者上一首时：
+* 顺序播放：currentIndex++ / currentIndex--，再进行边界处理
+* 随机播放：取符合播放队列大小的随机数，其实上下都是取随机数没有区别
+* 循环播放：currentIndex不变即可。
+  
+在完成currentIndex的维护后，通过media方法获取URL设置source即可。

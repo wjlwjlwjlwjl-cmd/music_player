@@ -189,9 +189,7 @@ void Widget::connectTheSlots()
                 e.setIsSearched(false);
             }
         }
-
         QString music = ui->searchBox->text();
-
         if(music == "")
         {
             currentPage = ui->localPage;
