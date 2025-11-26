@@ -108,3 +108,10 @@ void VolumeTool::calVolume()
     //更新音量文本
     ui->volumeRatio->setText(QString::number(volumeRatio) + "%");
 }
+
+void VolumeTool::setSilent()
+{
+    ui->volumeRatio->setText("0%");
+    ui->outLine->setGeometry(ui->outLine->x(), 205, ui->outLine->width(), 0);
+    ui->sliderBtn->move(ui->sliderBtn->x(), 205);
+}

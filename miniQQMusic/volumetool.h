@@ -20,6 +20,8 @@ public:
     bool eventFilter(QObject*, QEvent*);
 
     void calVolume();
+
+    void setSilent();
 signals:
     void silient(bool);
 

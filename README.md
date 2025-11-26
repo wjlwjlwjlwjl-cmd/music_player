@@ -25,8 +25,11 @@
 
 ### 鼠标符号变成小手
 在recBoxItem中间设置一个按钮，将其背景和边框都设置为设置为none，再将其cursor设置为打开手势。
+<<<<<<< HEAD
 \ No newline at end of file
 在recBoxItem中间设置一个按钮，将其背景和边框都设置为设置为none，再将其cursor设置为打开手势。
+=======
+>>>>>>> febd5386f0753f6f260215d80fe918d70caa5bd8
 
 ## 自定义界面commonPage
 ### 大体布局
@@ -59,6 +62,7 @@ setWindowFlags(Qt::Pop | Qt::FrameLessWindowHint | Qt::NoDropShadowWindowHint);
 * 随机播放：取符合播放队列大小的随机数，其实上下都是取随机数没有区别
 * 循环播放：currentIndex不变即可。
   
+<<<<<<< HEAD
 在完成currentIndex的维护后，通过media方法获取URL设置source即可。
 因为qt6不再支持自动维护音乐队列，所以无法再使用playbackModeChanged信号。采用的想法是当播放模式按钮被点击时，切换维护的宏，当点击上下一首的时候，在按模式进行切换
 
@@ -91,3 +95,5 @@ player可以解析当前文件的属性，歌名和歌手直接解析即可，�
 ## 歌词页面的歌词显示
 当我们更新歌曲控制栏信息时，更新当前歌曲的currentLrcFilePath（让Music对象去做文本替换），随后交给lrcPage完成解析（总时长、每一行的时间和其对应的文本），将其放在一个结构体中，再用一个数组存放，这样就是完成了解析（通过readLine一行行去读）。
 完成解析后，每次player的positionChanged信号出发后，都去更新我们的歌词界面，通过positoin传入的时间与结构体数组的比较，获得当前是哪一行歌词，然后完成中间行显示当前歌词、其余行显示上下三行歌词（index运算后不合法返回空串即可）
+
+

@@ -189,9 +189,7 @@ void Widget::connectTheSlots()
                 e.setIsSearched(false);
             }
         }
-
         QString music = ui->searchBox->text();
-
         if(music == "")
         {
             currentPage = ui->localPage;
@@ -350,6 +348,7 @@ void Widget::setPlayerSilient(bool silient)
     if(silient)
     {
         output->setMuted(true);
+        volumeTool->setSilent();
     }
     else
     {
