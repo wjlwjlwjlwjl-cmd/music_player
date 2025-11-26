@@ -1,6 +1,6 @@
 ## 主界面的拖拽处理：
 想法是先通过mousePressEvent获取globalPos（点击位置在整个屏幕中的坐标），再通过frameGeometry来获取整个窗口左上角在屏幕的位置，两个值相减得到鼠标相对于整个窗口左上角的位置dragPosition，这样在发生拖动时，mouseMoveEvent带给我们新的全局坐标globalPos，这样将整个窗口移动上新的globalPos-drahPositon就实现了窗口移动的效果
-
+ 
 ## 窗口以及各种界面的阴影效果
 通过QGraphicsDropShadowEffect，来设置blurRadius、offset、color等属性
 
@@ -25,3 +25,69 @@
 
 ### 鼠标符号变成小手
 在recBoxItem中间设置一个按钮，将其背景和边框都设置为设置为none，再将其cursor设置为打开手势。
+\ No newline at end of file
+在recBoxItem中间设置一个按钮，将其背景和边框都设置为设置为none，再将其cursor设置为打开手势。
+
+## 自定义界面commonPage
+### 大体布局
+用弹簧+label和button于QStackedWidget来完成commonPage的构建，每一个音乐条目也设置为自定义控件ListItenBox用来展示歌曲信息。音量框采取弹出窗口
+```qt
+setWindowFlags(Qt::Pop | Qt::FrameLessWindowHint | Qt::NoDropShadowWindowHint);
+```
+至于音量框位置的设置，我们采取获取volume的位置，在将其左上角x坐标设置为mapToGlobal(QPoint(0, 0))-整个音量框的一半框度，高度为减去音量框的高度。最后show音量框
+
+## 音乐信息导入
+首先通过一个Music类来维护各种音乐信息：musicId(universaly unique id)、作者、歌名、QUrl、isLike、isRecent、isSelected等，而为了播放音乐，还要维护一个队列MusicList，其中最主要的是QVector<Music>。
+音乐的导入，目前支持的是从本地音乐导入，当点击addLocal后，构建QFileDialog，当其exec()返回的结果为QDialog::Accepted时，通过dialog->selectedUrls来获取一个QList<QUrl>，将这个链表传给QListWidget的addMusicByUrls，来添加Music对象列表。此时我们还对所选文件进行过滤，通过QMimeDataBase的mimeTypeForFile来获取文件的QMimeType，如果其不是"audio/mpeg""audio/flac""audio/wav"格式的文件，就都不进行添加。
+添加之后，对QUrl进行解析。解析歌曲文件，需要用到两个对象，一个是QMediaPlayer，一个是QMediaMetaData。在设置QMediaPlayer的setSource之后，获取player的metaData——data，通过data[QMediaMetaData::KeyName]来获取信息，而对于解析不出来的部分，比如歌名、歌手、专辑，采取字符串拼接的方式尝试从文件名解析，否则位置。
+
+## 音乐信息展示
+前面我们说过主界面中维护了一个MusicList，其中包含的是Music对象，其中有各种信息。在展示信息时，三个commonPage页面不一样，比如收藏只展示isLike，最近只展示isRecent，所以我们整体的思路是各取所需，在各个commonPage中维护一个PageType来表示当前页面类型，还有一个存储musicId(QUuid)的QVector。这样我们在进行页面切换时，只需要将主界面维护的全局Music列表交给响应的commonPage，在根据自身类型将需要的musicId添加到musicOfPage。
+这样就完成了各个页面对应歌曲的id在自身的保存，在显示时，在MusicList提供一个方法，根据QUuid来遍历寻找对应歌曲(findMusicByMusicId)，找到后，返回该位置的迭代器(重定义，其实就是QVector<Music>::Iterator)。commonPage拿到这个迭代器后，我们就可以通过Music的get方法进行信息获取了
+这是还有一个问题：怎么将音乐信息显示到ListItemBox中呢？我们展示区域采用的是QStackedWidget，其中有一个方法setItemWidget(QListWidgetItem*, QWidget*)，用于在QStackedWidget中显示，但是需要注意的是，这里只是显示，并不是将其添加到QStackedWidget中。前面我们已经获取音乐信息了，此时我们只需要将相应信息通过set方法显示即可
+### 搜索的显示。
+于上述三个页面有些许不同：在Music中设置一个isSearched，在MusicList中设置一个getMusicByMusicName，获取到相应Music对象迭代器后，将其isSearched设置为true，再切换到searchedPage，refresh，只将isSearched=true的音乐进行musicOfPage的添加。此时还需要注意的一点是，在接收到信号时，先将所有的Music的isSearched设置为false
+
+## 收藏功能
+在ListItemBox中维护一个bool，点击时取反，并自定义信号，当LikeButton被点击时发送该信号传递新的isLike，由commonPage作为中间人(因为前面说过ListItemBox只是用于展示)在refresh时链接槽函数，接收到信号时，向主界面发送当前迭代器的musicId。主界面获取后，维护全局的信息，通过接收到的id，由getMusicByMusicId来获取要更新的Music的迭代器，将其更新，最后将三个页面统一refresh，完成收藏、取消收藏和音乐信息的维护
+
+## 播放
+前面在通过QFileDialog获取文件时，在全局的musicList更新后，我们可以维护我们的playlist了，musicList是维护的所有音乐的信息，playlist是我们的播放队列。
+对于怎样维护我们的播放队列，我们的想法是：在导入播放队列后，如果不进行需要切换播放队列的操作（播放全部和双击播放）就都适用最初导入本地音乐顺序的播放队列，并将player->setSource(musicList.begin())；点击播放按钮时，检测player->playBackState()，如果为QMediaPlayer::PlayingState就pause，如果为QMediaPlayer::PausedState或者StoppedState就play。
+接下来是三种播放模式：顺序播放、随机播放、循环播放，其实就是维护一个currentIndex，记录当前播放歌曲在playlist的index，当点击下一首或者上一首时：
+* 顺序播放：currentIndex++ / currentIndex--，再进行边界处理
+* 随机播放：取符合播放队列大小的随机数，其实上下都是取随机数没有区别
+* 循环播放：currentIndex不变即可。
+  
+在完成currentIndex的维护后，通过media方法获取URL设置source即可。
+因为qt6不再支持自动维护音乐队列，所以无法再使用playbackModeChanged信号。采用的想法是当播放模式按钮被点击时，切换维护的宏，当点击上下一首的时候，在按模式进行切换
+
+## 播放所有
+播放所有按钮是在三个commonPage中，每个page又有自己的队列，所以当commmonPage接收到playAll被点击时，发送信号给主界面，包含自己的this指针，这样主界面将全局的musicList和自己的playList传给这个commonPage，通过addMusicToPlaylist方法，就可以获取属于这个页面的播放队列。完成播放队列的更新之后，我们就可以从第一首开始播放了。（默认从第一首开始播放）
+## 双击播放
+当QListWidget中的内容被点击时，QListWidget会发送doubleClick信号，带出被双击的QListWidgetItem信号的index，这样让我们的commonPage再将自己的this指针和我们获得的index传给主界面，这界面就获得了播放那个界面的第几首。这里采取了和播放所有同样的处理方法，将播放队列交给this指针指向的commonPage的addMusicToPlaylist维护，同时因为commonPage就是按照自己的musicOfPage来进行显示的，musicOfPage根据全局的musicList取自己需要的，而我们的主界面中的playlist又是根据commonPage取出符合当前页面的，所以两者是一个相同的队列。这是我们只需要播放主界面播放队列【index】就实现了双击播放并更新播放队列的效果
+## 最近播放同步
+music对象中有一个isRecent属性，我们只需要在所有播放的地方都将该对象isRecent设置为true即可。具体实现方法是，我们的主界面中维护着一个currentPage来记录当前歌曲是在那个commonPage的播放队列中播放，而我们主界面的点击播放又是通过index序号实现的，所以我们通过index获取currentPage中index序号的musicId，在到我们全局的musicList中找到对应的Music对象的迭代器，将其的isRecent更改，再刷新页面即可。
+<p>每个页面中musicOfPage对象存在的意义：不仅是为了展示歌曲信息到commonPage（事实上这一点没有musicOfPage也可以），主要是为了让每个页面知道自己展示的是什么，比如说双击页面时，我们就需要主界面知道是那个音乐被双击了，需要将这个音乐的musicId传给上层，才能进行播放</p>
+
+## 静音的实现
+在构造主页面的时候，也构造我们的volumeTool，在volumeTool中维护是否静音的bool，当弹出窗口静音按钮被点击时，将其取反，再根据结果设置player的muted属性设置player是否静音。
+## 音量框拖动调节音量
+分为两个步骤：一个是volumeTool更新，一个是player信号的调节。
+volumeTool通过eventFilter来实现，分为三个部分：MouseButtonPress, MouseButtonMove, MouseButtonRelease，press时我们只需要更新界面，当release和move时既需要发送信号，又需要更新界面。
+更新界面先获取鼠标的mapFromGlobal，然后让sliderBtn移动上到鼠标的位置（进行边界处理以后的值，为了让小圆点圆心和鼠标齐平，还进行了减去半径处理）；然后更新outLine（绿线），让他的左上角移动到鼠标高度，同时长度为音量框总高度减去鼠标高度，最后更新数值比率。
+在上一步数值比率更新完成后，我们发送信号带出volumeRatio调节player的volume即可。
+## 更新播放歌曲的总时间、当前时间与进度条。
+player可以发送两个信号，一个是durationChanged，另一个是positionChanged，更新总时间采取前者，后者用来更新当前时间。<br>
+更新进度条需要获取两者的比率，再将outline的width设置为inline的width*比率即可
+## 拖动进度条实现播放位置移动
+在release、move、press时更新outline的宽度即可，同时发送其与inLine的比率，这样player获取到后就可以得到目标位置，完成快进后退效果。
+## 更新播放控制区信息
+player可以解析当前文件的属性，歌名和歌手直接解析即可，而歌曲封面需要读取缩略图，得到QVariant，再转化为QString即可（如果解析不出，设置默认的即可）
+## 更新左上角封面
+上面已经解析出了QVariant，再把它交给currentPage处理就可以了，思路同上。
+## 歌词页面的构建与弹出
+歌词区域采取七个label来作为显示。在initUI中构建对象，当点击时show，并开始动画从底部弹出，当点击歌词界面左上角的下拉按钮时，让歌词界面开始下拉动画，动画结束时hide
+## 歌词页面的歌词显示
+当我们更新歌曲控制栏信息时，更新当前歌曲的currentLrcFilePath（让Music对象去做文本替换），随后交给lrcPage完成解析（总时长、每一行的时间和其对应的文本），将其放在一个结构体中，再用一个数组存放，这样就是完成了解析（通过readLine一行行去读）。
+完成解析后，每次player的positionChanged信号出发后，都去更新我们的歌词界面，通过positoin传入的时间与结构体数组的比较，获得当前是哪一行歌词，然后完成中间行显示当前歌词、其余行显示上下三行歌词（index运算后不合法返回空串即可）
