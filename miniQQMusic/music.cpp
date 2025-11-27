@@ -191,11 +191,8 @@ void Music::writeMusicInfo()
             query.bindValue(":duration", duration);
             query.bindValue(":isLike", isLike ? 1 : 0);
             query.bindValue(":isHistroy", isHistroy ? 1 : 0);
-            query.bindValue(":musicUrl", musicUrl.toLocalFile());
-            //qDebug() << "music.toLocalFile" << musicUrl.toLocalFile();
-            //query.bindValue(":musicCover", musicCover);
-            //qDebug() << musicCover;
-            //qDebug() << "$$$$$$$$$$$";
+            //query.bindValue(":musicUrl", musicUrl.toLocalFile());
+            query.bindValue(":musicUrl", musicUrl);
             if(!query.exec())
             {
                 qDebug() << "insert into musicInfoDB fail" << query.lastError().text();

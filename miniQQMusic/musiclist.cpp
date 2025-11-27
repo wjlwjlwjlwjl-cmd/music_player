@@ -96,7 +96,7 @@ void MusicList::readFromMusicListDB()
     {
         QString tmp = query.value(7).toString();
         musicPaths.insert(tmp);
-        tmp.insert(0, "file://");
+        //tmp.insert(0, "file://");
         qDebug() << "***************";
         qDebug() << "musicPaths in read: "<<tmp;
 
